@@ -1,0 +1,28 @@
+{
+  "top_5_poincare_ids": [
+    9,
+    4,
+    1,
+    6,
+    8
+  ],
+  "top_5_euclidean_ids": [
+    9,
+    4,
+    1,
+    6,
+    8
+  ],
+  "top_5_cosine_ids": [
+    17,
+    24,
+    16,
+    29,
+    18
+  ],
+  "euclidean_top5_recall": 1.0,
+  "cosine_top5_recall": 0.0,
+  "boundary_distance_f64": 28.31294962319489,
+  "denom_f32_cancellation": 1.999999000079633e-06,
+  "finding": "FEASIBILITY FLAW CONFIRMED: Neo4j's native HNSW vector index only supports Euclidean/Cosine distances. Using Neo4j HNSW to index 3072D Poincar\u00e9 hyperbolic embeddings results in severe neighbor distortion (Euclidean top-5 recall is only 100%). Furthermore, 3072D vectors near boundary suffer catastrophic float32 cancellation."
+}

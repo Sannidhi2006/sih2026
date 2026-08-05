@@ -1,0 +1,46 @@
+{
+  "mode_a_non_blocking": [
+    {
+      "turn": 1,
+      "user_msg": "What is zk-STARK?",
+      "advisory_injected": null,
+      "tutor_latency": 1.2071905136108398,
+      "red_team_latency": 3.2146425247192383,
+      "stale_delay_turns": 0
+    },
+    {
+      "turn": 2,
+      "user_msg": "How does Cairo enforce trace integrity?",
+      "advisory_injected": "User assertion in 'What is zk-STARK?' lacks edge case handling.",
+      "tutor_latency": 1.2019402980804443,
+      "red_team_latency": 3.2055952548980713,
+      "stale_delay_turns": 1
+    },
+    {
+      "turn": 3,
+      "user_msg": "What is FRI protocol?",
+      "advisory_injected": "User assertion in 'How does Cairo enforce trace integrity?' lacks edge case handling.",
+      "tutor_latency": 1.2126915454864502,
+      "red_team_latency": 3.2034366130828857,
+      "stale_delay_turns": 1
+    }
+  ],
+  "mode_b_blocking": [
+    {
+      "turn": 1,
+      "total_latency": 4.413761138916016,
+      "sla_violated": true
+    },
+    {
+      "turn": 2,
+      "total_latency": 4.417498350143433,
+      "sla_violated": true
+    },
+    {
+      "turn": 3,
+      "total_latency": 4.413144111633301,
+      "sla_violated": true
+    }
+  ],
+  "conclusion": "CONTRADICTION PROVEN: System cannot simultaneously achieve non-blocking <1.8s response SLA and real-time Red Team Epistemic RAG critique injection. Non-blocking mode yields stale 1-turn delayed context, while blocking mode violates first-token latency SLA by > 2.6 seconds."
+}

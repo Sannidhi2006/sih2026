@@ -1,0 +1,13 @@
+{
+  "cyclic_reinforcement_iterations": 7,
+  "zero_stability_division_by_zero": true,
+  "poti_scale_mismatch": {
+    "confirmed": true,
+    "prd_spec": "PoTI >= 85.0",
+    "trd_schema_spec": "demonstrated_score max 1.0"
+  },
+  "cairo_llm_proving_feasibility": {
+    "feasible": false,
+    "reason": "PoTI score calculation relies on LLM Evaluator Node rubric outputs. Proving LLM transformer matrix multiplications inside Cairo zk-STARK trace is computationally impossible inside cloud enclaves (> 10^12 trace cells)."
+  }
+}

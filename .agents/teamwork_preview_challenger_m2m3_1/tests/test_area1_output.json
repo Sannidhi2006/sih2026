@@ -1,0 +1,38 @@
+{
+  "unconstrained_felt_vulnerability": {
+    "status": "CONFIRMED_VULNERABLE",
+    "exploit_input": {
+      "latency_1": 2500,
+      "latency_2": 2500,
+      "latency_3": 2500,
+      "latency_4": 2500,
+      "latency_5": 2500,
+      "correct_1": 5,
+      "correct_2": 0,
+      "correct_3": 0,
+      "correct_4": 0,
+      "correct_5": 0
+    },
+    "achieved_score": 100,
+    "cause": "Missing boolean range constraint correct_i * (correct_i - 1) == 0 in Cairo AIR"
+  },
+  "attestation_decoupling_gap": {
+    "status": "GAP_CONFIRMED",
+    "stark_public_inputs": {
+      "learner_pubkey": "0x1234567890abcdef",
+      "demonstrated_score": 100,
+      "required_threshold": 80
+    },
+    "enclave_attestation_payload": {
+      "pcr0_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wif_jwt_oidc": "eyJhbGciOiJSUzI1NiIs... [simulated GCP WIF token]",
+      "tpm_quote_sig": "0x998877665544332211"
+    },
+    "finding": "STARK proof lacks cryptographic binding to TEE TPM/WIF attestation quote"
+  },
+  "prover_sla_gap": {
+    "status": "SLA_VIOLATED",
+    "target_sla_sec": 3.5,
+    "actual_prover_est_sec": 9.8
+  }
+}
