@@ -1,0 +1,173 @@
+=== PHASE 1: DELIVERABLE COVERAGE & FILE EXISTENCE ===
+  [EXISTS] PRD.md (39142 bytes)
+  [EXISTS] TRD.md (25517 bytes)
+  [EXISTS] architecture.md (48385 bytes)
+  [EXISTS] Roadmap.md (23112 bytes)
+  [EXISTS] ToDo.md (14701 bytes)
+  [EXISTS] State.md (13977 bytes)
+  [EXISTS] context.md (25236 bytes)
+  [EXISTS] docs/consent_architecture.md (13969 bytes)
+  [EXISTS] docs/pedagogical_spec.md (19509 bytes)
+  [EXISTS] docs/math_verification.md (17449 bytes)
+  [EXISTS] docs/efficacy_study_protocol.md (10159 bytes)
+
+=== PHASE 2: ANTI-CHEATING & TEXT VERIFICATION ===
+
+--- Version Headers Check ---
+  [VER OK] PRD.md: Found version 'v2.0'
+  [VER OK] TRD.md: Found version 'v2.0'
+  [VER OK] architecture.md: Found version 'v2.0'
+  [VER OK] Roadmap.md: Found version 'v2.0'
+  [VER OK] ToDo.md: Found version 'v2.0'
+  [VER OK] State.md: Found version 'v2.0'
+  [VER OK] context.md: Found version 'v2.0'
+  [VER OK] docs/consent_architecture.md: Found version 'v2.0'
+  [VER OK] docs/pedagogical_spec.md: Found version 'v2.0'
+  [VER OK] docs/math_verification.md: Found version 'v2.0'
+  [VER OK] docs/efficacy_study_protocol.md: Found version 'v2.0'
+
+--- Zero Placeholders Check ---
+  [ZERO PLACEHOLDERS] PRD.md: CLEAN
+  [ZERO PLACEHOLDERS] TRD.md: CLEAN
+  [PLACEHOLDER FOUND] architecture.md: TODO:1, TBD:1
+  [ZERO PLACEHOLDERS] Roadmap.md: CLEAN
+  [ZERO PLACEHOLDERS] ToDo.md: CLEAN
+  [ZERO PLACEHOLDERS] State.md: CLEAN
+  [ZERO PLACEHOLDERS] context.md: CLEAN
+  [ZERO PLACEHOLDERS] docs/consent_architecture.md: CLEAN
+  [ZERO PLACEHOLDERS] docs/pedagogical_spec.md: CLEAN
+  [ZERO PLACEHOLDERS] docs/math_verification.md: CLEAN
+  [ZERO PLACEHOLDERS] docs/efficacy_study_protocol.md: CLEAN
+
+--- Prohibited Web3 Terms in V1 Main Body Check ---
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'SKP' found 4 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'Bittensor' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'Gensyn' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'Learner Data DAO' found 1 time(s)!
+  [ABSENT] PRD.md: 'EmployerEscrow' not present
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'did:polygon' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'did:ocid' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] PRD.md: 'Human Passport' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'SKP' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'Bittensor' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'Gensyn' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'Learner Data DAO' found 1 time(s)!
+  [ABSENT] TRD.md: 'EmployerEscrow' not present
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'did:polygon' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'did:ocid' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] TRD.md: 'Human Passport' found 1 time(s)!
+  [V2 APPENDIX ONLY] architecture.md: 'SKP' found 3 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] architecture.md: 'Bittensor' found 1 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] architecture.md: 'Gensyn' found 2 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] architecture.md: 'Learner Data DAO' found 2 time(s) strictly in Appendix
+  [ABSENT] architecture.md: 'EmployerEscrow' not present
+  [V2 APPENDIX ONLY] architecture.md: 'did:polygon' found 1 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] architecture.md: 'did:ocid' found 1 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] architecture.md: 'Human Passport' found 2 time(s) strictly in Appendix
+  [PROHIBITED IN V1 MAIN BODY] Roadmap.md: 'SKP' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] Roadmap.md: 'Bittensor' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] Roadmap.md: 'Gensyn' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] Roadmap.md: 'Learner Data DAO' found 1 time(s)!
+  [ABSENT] Roadmap.md: 'EmployerEscrow' not present
+  [V2 APPENDIX ONLY] Roadmap.md: 'did:polygon' found 1 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] Roadmap.md: 'did:ocid' found 1 time(s) strictly in Appendix
+  [ABSENT] Roadmap.md: 'Human Passport' not present
+  [PROHIBITED IN V1 MAIN BODY] ToDo.md: 'SKP' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] ToDo.md: 'Bittensor' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] ToDo.md: 'Gensyn' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] ToDo.md: 'Learner Data DAO' found 2 time(s)!
+  [ABSENT] ToDo.md: 'EmployerEscrow' not present
+  [PROHIBITED IN V1 MAIN BODY] ToDo.md: 'did:polygon' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] ToDo.md: 'did:ocid' found 1 time(s)!
+  [ABSENT] ToDo.md: 'Human Passport' not present
+  [PROHIBITED IN V1 MAIN BODY] State.md: 'SKP' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] State.md: 'Bittensor' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] State.md: 'Gensyn' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] State.md: 'Learner Data DAO' found 1 time(s)!
+  [ABSENT] State.md: 'EmployerEscrow' not present
+  [ABSENT] State.md: 'did:polygon' not present
+  [ABSENT] State.md: 'did:ocid' not present
+  [ABSENT] State.md: 'Human Passport' not present
+  [PROHIBITED IN V1 MAIN BODY] context.md: 'SKP' found 1 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] context.md: 'Bittensor' found 2 time(s)!
+  [PROHIBITED IN V1 MAIN BODY] context.md: 'Gensyn' found 2 time(s)!
+  [V2 APPENDIX ONLY] context.md: 'Learner Data DAO' found 1 time(s) strictly in Appendix
+  [ABSENT] context.md: 'EmployerEscrow' not present
+  [V2 APPENDIX ONLY] context.md: 'did:polygon' found 1 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] context.md: 'did:ocid' found 1 time(s) strictly in Appendix
+  [V2 APPENDIX ONLY] context.md: 'Human Passport' found 1 time(s) strictly in Appendix
+  [ABSENT] docs/consent_architecture.md: 'SKP' not present
+  [ABSENT] docs/consent_architecture.md: 'Bittensor' not present
+  [ABSENT] docs/consent_architecture.md: 'Gensyn' not present
+  [ABSENT] docs/consent_architecture.md: 'Learner Data DAO' not present
+  [ABSENT] docs/consent_architecture.md: 'EmployerEscrow' not present
+  [ABSENT] docs/consent_architecture.md: 'did:polygon' not present
+  [ABSENT] docs/consent_architecture.md: 'did:ocid' not present
+  [ABSENT] docs/consent_architecture.md: 'Human Passport' not present
+  [ABSENT] docs/pedagogical_spec.md: 'SKP' not present
+  [ABSENT] docs/pedagogical_spec.md: 'Bittensor' not present
+  [ABSENT] docs/pedagogical_spec.md: 'Gensyn' not present
+  [ABSENT] docs/pedagogical_spec.md: 'Learner Data DAO' not present
+  [ABSENT] docs/pedagogical_spec.md: 'EmployerEscrow' not present
+  [ABSENT] docs/pedagogical_spec.md: 'did:polygon' not present
+  [ABSENT] docs/pedagogical_spec.md: 'did:ocid' not present
+  [ABSENT] docs/pedagogical_spec.md: 'Human Passport' not present
+  [ABSENT] docs/math_verification.md: 'SKP' not present
+  [ABSENT] docs/math_verification.md: 'Bittensor' not present
+  [ABSENT] docs/math_verification.md: 'Gensyn' not present
+  [ABSENT] docs/math_verification.md: 'Learner Data DAO' not present
+  [ABSENT] docs/math_verification.md: 'EmployerEscrow' not present
+  [ABSENT] docs/math_verification.md: 'did:polygon' not present
+  [ABSENT] docs/math_verification.md: 'did:ocid' not present
+  [ABSENT] docs/math_verification.md: 'Human Passport' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'SKP' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'Bittensor' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'Gensyn' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'Learner Data DAO' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'EmployerEscrow' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'did:polygon' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'did:ocid' not present
+  [ABSENT] docs/efficacy_study_protocol.md: 'Human Passport' not present
+
+=== PHASE 3: TECHNICAL & MATHEMATICAL VERIFICATION ===
+
+--- Document Audit: architecture.md ---
+  [CHECK PASS] TEE/GPU Decoupling (matched 22 times)
+  [CHECK PASS] Latency Budget <=750ms / 1200ms / 1800ms (matched 2 times)
+  [CHECK PASS] Milvus + Log0 Mapping (matched 24 times)
+  [CHECK PASS] Hard Verification Gates (R9a) (matched 17 times)
+  [CHECK PASS] Offline PWA 256kbps (R10) (matched 29 times)
+
+--- Document Audit: TRD.md ---
+  [CHECK FAIL] Latency micro-phases (pattern: t_{first_token}|750\s*ms|1200\s*ms)
+  [CHECK PASS] Hyperbolic Log0/Exp0 Math (matched 9 times)
+  [CHECK PASS] pyKT Mastery Signal & SDS_t (matched 19 times)
+  [CHECK PASS] Milvus Index Config (matched 28 times)
+
+--- Document Audit: docs/consent_architecture.md ---
+  [CHECK PASS] DPDP Act Section 9 & 5 (matched 1 times)
+  [CHECK PASS] Verifiable Parental Consent (VPC) (matched 4 times)
+  [CHECK PASS] Age Gate & Minors Telemetry (matched 14 times)
+  [CHECK PASS] DigiLocker/APAAR Integration (matched 21 times)
+
+--- Document Audit: docs/pedagogical_spec.md ---
+  [CHECK PASS] POMDP Learner Model (matched 5 times)
+  [CHECK PASS] Reward Function Tradeoffs (matched 4 times)
+  [CHECK PASS] ZPD Operationalization (matched 11 times)
+  [CHECK PASS] Failure Mode Taxonomy (matched 4 times)
+  [CHECK PASS] Khanmigo Anti-Cheat Eval Set (~200 prompts) (matched 8 times)
+
+--- Document Audit: docs/math_verification.md ---
+  [CHECK PASS] SymPy Integration (matched 36 times)
+  [CHECK PASS] Step Verification Code (matched 8 times)
+  [CHECK PASS] LaTeX & Implicit Mult Handling (matched 29 times)
+  [CHECK PASS] Socratic Boundary (matched 9 times)
+
+--- Document Audit: docs/efficacy_study_protocol.md ---
+  [CHECK PASS] Small-N RCT Protocol (matched 12 times)
+  [CHECK PASS] Hedges g* Effect Size Math (matched 7 times)
+  [CHECK PASS] IRB Protocols for Minors (matched 10 times)
+
+--- Document Audit: context.md ---
+  [CHECK PASS] Internal Review Process Hardening (matched 9 times)
+  [CHECK PASS] Claim Register Template (matched 9 times)

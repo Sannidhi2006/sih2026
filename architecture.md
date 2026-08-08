@@ -1,474 +1,559 @@
-# System Architecture Document
+# System Architecture Specification v2.0
 
 # Project Title: Self-Sovereign Socratic Engine & Human Capital Economic Protocol
 
-**Document Version**: 1.7.0  
-**Status**: Approved Hardened Production Architecture — Post-25-Claim Hardening & Substrate Consolidation Baseline  
-**Date**: 2026-08-07  
-**Target Cloud Infrastructure**: GCP Confidential Space (AMD SEV-SNP TEE with Gramine/MirageOS Unikernels, SMT Disabled, Intel/AMD CET Shadow Stacks `-fcf-protection=full`) & HyperspaceDB/HyEm Native Hyperbolic Engine  
-**Core Orchestration**: LangGraph Stateful Cyclic Framework (DeltaChannels >= 1.2) with Lock-Free Asynchronous UA-MCTS & Redpanda Event Streaming  
-**Cryptographic Proving Substrate**: Consolidated Single-Engine (StarkWare / Cairo 1.0 Stwo Prover M31 Prime Field $p = 2^{31}-1$, 32-bit AVX-512 SIMD Vectorization) with Hardware TEE PCR0 Binding, TLSNotary Provenance & W3C VC / Open Badges 3.0 Wrapping  
-**Private Vector Retrieval & Quantization**: TEE-ORAM (Path-ORAM / Ring-ORAM sub-100ms) inside SEV-SNP Enclave + RaBitQ Conformal Scaling Adaptation Layer ($\text{Log}_0(u)$ Tangent Mapping + 32-bit Scalar Norm)  
+**Document Version**: 2.0.0  
+**Status**: Approved Production Specification v2.0  
+**Date**: 2026-08-08  
+**Target Cloud Infrastructure**: GCP Confidential Space (AMD SEV-SNP TEE with Gramine/MirageOS Unikernels, SMT Disabled, Intel/AMD CET Shadow Stacks `-fcf-protection=full`) & Decoupled Cloud GPU Inference Clusters (NVIDIA L4 / A10G / H100 Pools)  
+**Vector Database Infrastructure**: Distributed Milvus Cluster with Origin Tangent Space Hyperbolic Mapping Layer ($\text{Log}_0$)  
+**Core Orchestration**: LangGraph Stateful Cyclic Framework (DeltaChannels $\ge 1.2$) with Lock-Free Asynchronous UA-MCTS & Redpanda Event Streaming  
+**Client Target & Connectivity**: Offline-First Progressive Web App (PWA) with Local Curriculum DAG Caching & 256 kbps Low-Bandwidth Budgeting  
+**National DPI Federation**: DigiLocker API Setu HMAC-SHA256 Async Webhook Callbacks (700M+ registered users) & B2B University White-Label Portals  
 
 ---
 
-## Executive Summary & Architecture Overview
+## Executive Summary & Architecture Overview v2.0
 
-The Platform is an omnivorous Socratic learning engine and verifiable economic protocol for human capital. It decouples **private cognitive evaluation** from **public credential verification** to guarantee self-sovereign privacy while delivering personalized learning pathways driven by state-of-the-art multi-agent LLM systems.
+Version 2.0 of the System Architecture Specification establishes a strictly decoupled, highly performant, production-ready enterprise baseline for the Self-Sovereign Socratic Engine. This architecture decouples private cognitive evaluation executed inside secure hardware CPU enclaves from high-throughput GPU model inference and distributed vector storage.
 
-Version 1.7.0 establishes the consolidated, hardened production architecture baseline. It fully integrates 25 technical, cryptographic, and algorithmic advancements:
-1. **Single Proving Substrate**: Complete deprecation of Nexus zkVM in favor of the **Stwo M31 Circle STARK Prover** ($p = 2^{31}-1$), leveraging 32-bit AVX-512 SIMD vectorization for sub-secondCairo 1.0 felt range micro-proof generation.
-2. **Private RAG Retrieval Upgrade**: Complete deprecation of homomorphic SealPIR/OnionPIR (which suffered 14–75s latency SLA violations) in favor of **TEE-ORAM (Path-ORAM / Ring-ORAM)** executing inside GCP Confidential Space AMD SEV-SNP hardware enclaves ($\le 100\text{ms}$ hard ceiling, $\approx 10\text{--}50\text{ms}$ average).
-3. **Hyperbolic Vector Quantization**: Pair RaBitQ Euclidean binary quantization with a **Conformal Scaling Adaptation Layer** ($\text{Log}_0(u) = \text{artanh}(\|u\|) \frac{u}{\|u\|}$ tangent space mapping + 32-bit scalar norm $\|u\|$) to eliminate metric distortion near the Poincaré disk boundary ($\|u\| \to 1$).
-4. **LLM Engine Memory Footprint & Speculative Decoding**: Adoption of **Qwen2.5-32B INT4 AWQ / Q4_K_M** (~18.5–19.8 GB weight memory) as the flagship high-parameter model in 32GB TEE nodes (`n2d-standard-8`), paired with vLLM native Multi-Token Prediction (MTP) or N-gram Prompt Lookup Decoding (`--speculative-model ngram`), completely eliminating the memory footprint of a standalone 1B draft model. Heavy 70B workloads map to 64GB TEE instances (`n2d-standard-16` / `n2d-highmem-8`).
-5. **Hardware Security Hardening (StackWarp Defense)**: Mitigation of AMD SEV-SNP MSR stack engine exploitation (CVE-2025-29943) via mandatory SMT disablement (50% vCPU density penalty compensated by the Hybrid Enclave Model offloading public RAG reranking outside TEE), **Intel/AMD CET Shadow Stacks** (`-fcf-protection=full`), and TPM $PCR_0$ attestation quote verification.
-6. **National DPI Federation & Regulatory Pivot**: Upgrade DigiLocker user addressability metric to **700M+ registered users** and replace synchronous polling with **API Setu HMAC-SHA256 async webhooks** (`X-ApiSetu-Signature`). Gate direct Academic Bank of Credits (ABC) credit deposits behind **B2B University White-Label Portals & Accreditation Adapters** under UGC/NCrF regulations.
-7. **Decentralized AI Evolution & Tokenomics**: Re-route reinforcement learning agent trajectory evolution and competitive evaluation to **Bittensor Subnet 59 (The Agent Arena)** while retaining Subnet 42 strictly for Masa real-time web scraping. Mandate **Gensyn Verde RepOps** bitwise-identical execution wrappers ($d_{\text{grad}} \le 10^{-5}$) for Proof-of-Learning ($\text{PoL}$). Implement Web2.5 fiat API pricing (Stripe) with automated backend SKP token buyback/burn ($\gamma_{\text{skp}} = 3.0\%$) and cross-chain employer escrows (`EmployerEscrowVault.sol`, `employer_escrow.rs`).
-8. **Orchestration, Sybil Gateway & Testing**: LangGraph Core ($\ge 1.2$) with **DeltaChannels** for $O(N)$ differential state serialization over 50+ turns, Async Lock-Free UA-MCTS ($\text{Depth} \le 2, \text{Width} \le 2, \text{Timeout} \le 400\text{ms}$), Human Passport Unique Humanity Score $\ge 20.0$ Sybil gateway with 24h Redis fallback caching, and a comprehensive **Dual-Track 5-Tier E2E Testing Framework**.
+Key architectural shifts in Version 2.0:
+1. **Decoupled TEE / GPU Execution (R1)**: Private session handling, memory-safe state serialization, and verification gates operate inside GCP Confidential Space AMD SEV-SNP CPU TEE nodes. Heavy LLM generation (Qwen2.5-32B INT4 AWQ) is offloaded to scalable, high-throughput Cloud GPU pools via encrypted mTLS gRPC channels, eliminating severe TEE memory constraints and GPU virtualization overheads. An experimental track for NVIDIA H100 Hopper Confidential Computing (CC) mode is formally documented.
+2. **Milvus + Hyperbolic Tangent Mapping ($\text{Log}_0$) (R3)**: Production vector indexing leverages a distributed Milvus cluster paired with an explicit origin tangent space projection ($\text{Log}_0(u) = \text{artanh}(\|u\|)\frac{u}{\|u\|}$). Unquantized 32-bit scalar norms $\|u\|$ are preserved to enable exact Poincaré metric reconstruction while using standardized Euclidean vector indexing engines. Legacy HyperspaceDB is relocated to V2 Appendix.
+3. **Hard Verification Gates (R9a)**: Mandatory two-phase verification gates (file-existence audits and BLAKE3/SHA-256 cryptographic content-hash verification) validate all generated artifacts, model checkpoints, and evaluation results before any pipeline self-certifies as complete.
+4. **Offline-First PWA & 256 kbps Bandwidth Budget (R10)**: Client UX is architected as an offline-first Progressive Web App (PWA) using IndexedDB local storage and Workbox Service Workers. Curriculum DAGs are pre-fetched and cached locally, with differential state sync operating strictly within a 256 kbps low-bandwidth envelope for low-connectivity regions. Vernacular multi-language capabilities are relocated to V2 Appendix.
+5. **Clean V1 Main Body & V2 / Future Work Appendix (R2)**: All decentralized compute, cryptographic proving, custom token, escrow, and legacy protocol extensions are relocated to a dedicated "V2 / Future Work Appendix". V1 production infrastructure operates cleanly using standard cloud and enterprise primitives.
+
+---
+
+## 1. Decoupled TEE / GPU Architecture & Execution Engine (R1)
+
+### 1.1 Decoupled Component Topology & Architectural Rationale
+
+To reconcile strict privacy guarantees with high-throughput LLM inference, Version 2.0 decouples CPU Confidential Computing nodes from GPU Inference clusters. Executing 32B+ parameter models directly inside CPU TEEs creates severe memory starvation (32GB RAM limit on standard TEE VMs) and forces inefficient CPU quantization. Conversely, running unencapsulated LLMs on public endpoints risks prompt/telemetry exposure.
+
+The **Decoupled Architecture** solves this by establishing two distinct execution zones:
+- **CPU Secure TEE Enclave (GCP Confidential Space)**: AMD SEV-SNP memory encryption, SMT disabled (StackWarp mitigation), Intel/AMD CET Shadow Stacks. Houses LangGraph state management, private session keys, TEE-ORAM vector caches, verification gates, and credential signing engines.
+- **GPU Inference Cluster (Un-enclaved Cloud GPU VM Pool)**: Standard NVIDIA L4 / A10G / H100 instances running vLLM with native Multi-Token Prediction (MTP) and N-gram prompt lookup speculative decoding. Communicates with CPU TEE over dedicated, ephemeral mTLS 1.3 channels.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                                 LEARNER CLIENT UI & EXTENSION                                         │
-│  - Web / Mobile App & Ambient Browser Decay UX Extension (M(t) < 0.50 Intervention Trigger)                           │
-│  - TLSNotary 3-Party MPC Web Provenance Client & Biometric Hesitation Telemetry Tracker                               │
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                       OFFLINE-FIRST PWA CLIENT (Browser / Mobile)                                     │
+│  - Service Worker (sw.js) + IndexedDB Local Curriculum DAG Store & Offline Action Queue                               │
+│  - Operates over 256 kbps Low-Bandwidth Envelope (Protobuf/CBOR Delta Streams)                                         │
 └───────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────┘
-                                                            │ Interactive Telemetry Stream & Gateway Auth
+                                                            │ TLS 1.3 / WSS (256 kbps Budget)
                                                             ▼
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                          API GATEWAY & SYBIL RESISTANCE GATEWAY (Human Passport Protocol)                             │
-│  - Evaluates Unique Humanity Score (Threshold >= 20.0 to contribute to Global RL Updates, 24h Redis Fallback Cache)     │
-│  - Routes Open Campus ID (did:key, did:polygon) & DigiLocker API Setu Async Webhooks (700M+ APAAR IDs) Verification  │
+│                                              API GATEWAY & LOAD BALANCER                                              │
+│  - Ingress Rate Limiting, OAuth2/JWT Authentication, IP Reputation Filter                                              │
+│  - Routes Async DigiLocker API Setu Webhooks & Client Dialogue Transcripts                                           │
 └───────────────────────────────┬───────────────────────────────────────────────────────────┬───────────────────────────┘
-                                │ Raw Telemetry Stream                                      │ Offloaded RAG & DAG Queries
+                                │ Raw Telemetry & Transcripts                               │ Vector Search Queries
                                 ▼                                                           ▼
 ┌───────────────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────────┐
-│        REDPANDA EVENT STREAMING LOG (Upstream)            │   │          PUBLIC CLOUD VM UN-ENCLAVED POOL            │
-│  - Immutable, high-throughput telemetry log               │   │ - Epistemic RAG Reranking & Context Indexing          │
-│  - Feeds offline RL, Learner Data DAO, & audit pipeline   │   │ - Public Socratic Deflection DAG Generation           │
+│        REDPANDA EVENT STREAMING LOG (Upstream)            │   │              DISTRIBUTED MILVUS CLUSTER               │
+│  - Immutable telemetry & dialogue audit log               │   │ - Tangent Space Vector Indexing (Log_0 Mapping)       │
+│  - Asynchronous background analytics ingestion            │   │ - Scalar Norm Payload Storage & Rescaled Poincare Search│
 └───────────────────────────────┬───────────────────────────┘   └───────────────────────────┬───────────────────────────┘
-                                │ Telemetry Feed                                            │ Epistemic Context
+                                │ Stream Ingestion                                          │ Vector Context
                                 └───────────────────────────┬───────────────────────────────┘
                                                             ▼
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                            SECURE CLOUD ENCLAVE BOUNDARY                                              │
-│  (GCP Confidential Space: AMD SEV-SNP RAM Encryption, SMT-Disabled StackWarp Defense, CET Shadow Stacks, Gramine)     │
+│                                           SECURE CLOUD CPU TEE BOUNDARY                                               │
+│  (GCP Confidential Space: AMD SEV-SNP RAM Encryption, SMT-Disabled StackWarp Defense, CET Shadow Stacks `-fcf-protection=full`)│
 │                                                                                                                       │
 │  ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  │
-│  │       LANGGRAPH MULTI-AGENT ENGINE (DeltaChannels >= 1.2 Differential State Serialization)                      │  │
-│  │                                                                                                                 │  │
-│  │  ┌─────────────────────────┐ Directives  ┌───────────────────────────────┐ Async Queue ┌───────────────┐        │  │
-│  │  │ System 2 Director RL    ├────────────►│ System 1 Socratic Tutor       │◄────────────┤ Red Team      │        │  │
-│  │  │ (Lock-Free Async        │             │ (vLLM Native MTP / N-gram,    │ Double-Buff │ Agentic BKT   │        │  │
-│  │  │  UA-MCTS Rollout Search)│             │  Qwen2.5-32B INT4 AWQ Target) │ Queue       │ 3-Verifier    │        │  │
-│  │  └─────────────────────────┘             └───────────────┬───────────────┘             └───────────────┘        │  │
-│  └──────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────┘  │
-│                                                             │ Evaluated Telemetry & POMDP State                       │
-│                                                             ▼                                                         │
-│  ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  │
-│  │        TEE-ORAM VECTOR RETRIEVAL ENGINE (Path-ORAM / Ring-ORAM inside Enclave RAM, Latency <= 100ms)           │  │
-│  │  - Oblivious Tree Access Shuffling over Encrypted Vector Chunks (Replacing SealPIR / OnionPIR 14-75s)            │  │
-│  └──────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────┘  │
-│                                                             │ Obliviously Retrieved Context                           │
-│                                                             ▼                                                         │
-│  ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  │
-│  │   CONSOLIDATED SINGLE-ENGINE PROVING SUBSTRATE (StarkWare / Cairo 1.0 Stwo Prover M31 Circle STARKs)            │  │
-│  │  - Mersenne 31 Field (p = 2^31 - 1) over 32-bit AVX-512 SIMD Registers (~100x-125x Proving Speedup)             │  │
-│  │  - Felt Boolean Range Safety: assert correct_i * (1 - correct_i) == 0                                           │  │
-│  │  - Hardware Attestation Binding: AttestationHash = Poseidon(PCR0, PCR1, PCR2, PCR3, WIF_Token)                  │  │
-│  │  - Output: Sub-second Circle STARK Micro-Proof π + Bound Unikernel PCR0 Attestation Digest                      │  │
-│  └──────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────┘  │
-│                                                             │ Signed Proof & W3C VC Envelope                          │
-│                                                             ▼                                                         │
-│  ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  │
-│  │                    W3C VERIFIABLE CREDENTIALS / OPEN BADGES 3.0 PAYLOAD ENVELOPE CONTAINER                      │  │
-│  │  - Standardized JSON-LD Container wrapping Stwo STARK Proof π, TEE Attestation Hash, and Skill Metadata         │  │
-│  └───────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┘
-                                   │ W3C VC / OB3.0 Credential Envelope
-                                   ▼
+│  │       LANGGRAPH MULTI-AGENT STATE ENGINE (DeltaChannels >= 1.2 Differential State Serialization)                 │  │
+│  │  - System 2 Director RL (Lock-Free Async UA-MCTS: Depth <= 2, Width <= 2, Timeout <= 400ms)                    │  │
+│  │  - TEE-ORAM Private RAG Buffer (Path-ORAM / Ring-ORAM inside Enclave RAM, Latency <= 100ms)                      │  │
+│  │  - Hard Verification Gate Engine (File-Existence Audit + SHA-256/BLAKE3 Content-Hash Validation)                 │  │
+│  └──────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┘
+                                                  │ Encrypted mTLS gRPC Channel (Ephemeral Session Keys)
+                                                  ▼
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                           PUBLIC PERMISSIONED SKILL VAULT                                             │
-│  - On-Chain / Decentralized Storage of Verified W3C VC / OB3.0 Micro-Proofs & TEE Hashes                              │
-│  - Cross-Chain Employer Escrow Vaults (EVM Polygon/Ethereum, Solana Anchor Settlement)                                │
-│  - Skill Knowledge Provider (SKP) Tokenization (gamma_skp = 3.0%) & Learner Data DAO Dividend Distribution Engine      │
-└───────────────────────────────▲───────────────────────────────────────────┬───────────────────────────────────────────┘
-                                │ Semantic Vector Verification              │ DigiLocker Setu / Open Campus Federation
-                                │                                           ▼
-┌───────────────────────────────┴───────────────────────────────┐ ┌─────────────────────────────────────────────────────┐
-│ HYPERSPACEDB / HYEM NATIVE HYPERBOLIC ONTOLOGY ENGINE         │ │ DIGILOCKER APAAR DPI & UNIVERSITY ACCREDITATION     │
-│ - Poincaré Disk B^n & RaBitQ Conformal Scaling Layer          │ │ - Pushes credentials to 700M+ APAAR IDs via Setu    │
-│ - Log_0 Tangent Space Mapping + 32-bit Scalar Norm Storage    │ │ - Async HMAC-SHA256 Webhook Callbacks               │
-│ - 3072-bit Hamming Binary Hyperbolic Embeddings (H_b^n)       │ │ - Open Campus ID Federation (did:key, did:polygon)  │
-│ - PDF-to-Curriculum DAG Parsing Engine (Acyclic Proof)        │ │ - B2B University White-Label Accreditation Adapters │
-└───────────────────────────────────────────────────────────────┘ └─────────────────────────────────────────────────────┘
+│                                          HIGH-THROUGHPUT GPU INFERENCE POOL                                           │
+│  (Cloud GPU VM Instances: NVIDIA L4 / A10G / H100 with vLLM Engine)                                                    │
+│  - System 1 Socratic Tutor Model: Qwen2.5-32B-Instruct-AWQ (INT4 Weight Footprint ~18.5-19.8 GB)                      │
+│  - Speculative Decoding: vLLM Native Multi-Token Prediction (MTP) / N-gram Prompt Lookup (--speculative-model ngram)  │
+│  - First-Token Latency SLA <= 450ms, Streaming Speedup 2.09x - 2.45x                                                  │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Dedicated Subsystem Specifications
+### 1.2 End-to-End Data Flow & Communication Protocols
 
-### 1. Multi-Agent Engine Architecture (LangGraph Orchestration, vLLM Native MTP/N-gram, Lock-Free Async UA-MCTS & Redpanda)
-
-The pedagogical engine abandons single-LLM chat loops in favor of a stateful, tri-agent architecture orchestrated by **LangGraph Core** ($\ge 1.2$), utilizing a **stateful sliding-window double-buffered queue** backed by a **Redis Event Bus** for real-time turn synchronization and an upstream **Redpanda Event Bus** for persistent telemetry logging.
-
-```
-                                ┌─────────────────────────┐
-                                │     Learner (User)      │
-                                └────────────┬────────────┘
-                                             │ User Message & Biometric Telemetry
-                                             ▼
-                                ┌─────────────────────────┐
-                                │ Human Passport Gateway  │ (Score >= 20.0 Gate, Redis 24h Fallback)
-                                └────────────┬────────────┘
-                                             │ Filtered Telemetry Stream
-                                             ▼
-                                ┌─────────────────────────┐
-                                │ Redpanda Event Bus Log  │ (Persistent Telemetry Log)
-                                └────────────┬────────────┘
-                                             │ Ephemeral Streaming
-                                             ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ LangGraph State Graph Workflow (DeltaChannels >= 1.2 Differential State Serialization)          │
-│                                                                                                 │
-│  ┌───────────────────────┐  Director Directives   ┌──────────────────────────────────────────┐  │
-│  │   State Injector      ├───────────────────────►│ System 1 Socratic Tutor (vLLM Native     │  │
-│  │ (Double-Buffer Queue) │                        │  MTP / N-gram, Qwen2.5-32B INT4 AWQ Target)│  │
-│  └───────────▲───────────┘                        └────────────────────┬─────────────────────┘  │
-│              │ Double-Buffered                                         │                        │
-│              │ Critique (Turn t-1/t)                                   ▼                        │
-│  ┌───────────┴───────────┐                        ┌──────────────────────────────────────────┐  │
-│  │ Red Team Redis Buffer │                        │ Learner UI Response (t_first_token <=1s) │  │
-│  └───────────▲───────────┘                        └──────────────────────────────────────────┘  │
-└──────────────┼──────────────────────────────────────────────────────────────────────────────────┘
-               │ (Async Pub/Sub Channel)
-               │
-┌──────────────┴──────────────────────────────────────────────────────────────────────────────────┐
-│ Asynchronous Background Worker Pool (Redis Double-Buffering & Redpanda Logging)                  │
-│                                                                                                 │
-│  ┌──────────────────────────────────────────┐     ┌──────────────────────────────────────────┐  │
-│  │     Red Team Agentic BKT Verifiers       │     │ System 2 Director RL (Lock-Free Async    │  │
-│  │  - 3-Agent Detect-Verify-Escalate        │     │   UA-MCTS Rollout Search, Depth/Width <= 2)│  │
-│  │  - Procedural, Conceptual, Logic-Graph   │     │  - POMDP Learner Profile Tracking        │  │
-│  └──────────────────────────────────────────┘     └──────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-#### Tri-Agent Breakdown & Subsystem Upgrades:
-
-1. **System 1 Socratic Tutor with vLLM Native MTP & N-gram Prompt Lookup Decoding**:
-   - Front-facing interactive agent executing inside GCP Confidential Space TEE.
-   - **Target Model Sizing**: Uses `Qwen2.5-32B-Instruct-AWQ` (or `Q4_K_M`), requiring ~18.5–19.8 GB RAM. In a 32GB TEE instance (`n2d-standard-8`), this leaves ~12.2–13.5 GB headroom for KV cache, execution buffers, and Stwo proof memory. (Claims of fitting 70B models into 32GB RAM are eliminated as mathematically impossible; 70B models map to 64GB instances `n2d-standard-16` / `n2d-highmem-8`).
-   - **Speculative Decoding Engine**: Utilizes vLLM native Multi-Token Prediction (MTP) or N-gram Prompt Lookup Decoding (`--speculative-model ngram`). N-gram prompt lookup extracts repeating candidate sequences directly from the prompt context, achieving $2.09\times\text{--}2.45\times$ speculative speedup while incurring **zero parameter weight memory footprint** (eliminating the 2.1 GB RAM required by a separate 1B draft model).
-   - **Speculative Latency Math**: For candidate window $\gamma = 5$ and average acceptance probability $\alpha = 0.75$:
-     $$E[T] = \frac{1 - \alpha^{\gamma + 1}}{1 - \alpha} = \frac{1 - 0.75^6}{1 - 0.75} = 3.288 \text{ tokens/step}$$
-     $$S_{\text{spec}} = \frac{E[T] \cdot L_{\text{target}}}{\gamma \cdot L_{\text{overhead}} + L_{\text{target}}} = \frac{3.288 \cdot 35}{5 \cdot 0.5 + 35} = \frac{115.08}{37.5} = 3.06 \times \text{ speedup}$$
-   - **Configuration Schema (`vLLMNativeSpeculativeConfig`)**:
-     ```json
-     {
-       "$schema": "https://json-schema.org/draft/2020-12/schema",
-       "title": "vLLMNativeSpeculativeConfig",
-       "type": "object",
-       "properties": {
-         "target_model_name": { "type": "string", "enum": ["Qwen/Qwen2.5-32B-Instruct-AWQ", "Qwen/Qwen2.5-32B-Instruct-GGUF"] },
-         "speculative_method": { "type": "string", "enum": ["ngram", "mtp"] },
-         "num_speculative_tokens": { "type": "integer", "minimum": 1, "maximum": 8, "default": 5 },
-         "ngram_prompt_lookup_max": { "type": "integer", "default": 4 },
-         "acceptance_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.75 },
-         "gpu_memory_utilization": { "type": "number", "minimum": 0.5, "maximum": 0.95, "default": 0.90 },
-         "max_model_len": { "type": "integer", "default": 16384 }
-       },
-       "required": ["target_model_name", "speculative_method", "num_speculative_tokens", "acceptance_threshold", "gpu_memory_utilization", "max_model_len"],
-       "additionalProperties": false
-     }
-     ```
-   - **REST Endpoint**: `POST /v1/socratic/speculative-turn`
-
-2. **System 2 Director RL Agent with Lock-Free Asynchronous UA-MCTS**:
-   - Policy engine tracking learner state as a 7-component POMDP vector ($S_t = [\mathbf{v}_{\text{mastery}}, \mathbf{v}_{\text{misconception}}, \text{ErrorRate}_t, \text{Latency}_t, \text{Hesitation}_t, \text{Calibration}_t, \mathbf{v}_{\text{motivation}}]$).
-   - Executes **Lock-Free Asynchronous UA-MCTS** using atomic Compare-And-Swap (`CAS`) operations on node pointers to eliminate thread contention.
-   - **PUCT & Uncertainty Entropy Math**:
-     $$U(s, a) = Q(s, a) + c_{\text{puct}} \cdot P(s, a) \cdot \frac{\sqrt{N(s)}}{1 + N(s, a)} + \gamma \cdot \sigma_{\text{entropy}}(s, a) + \beta \cdot \sigma^2(\text{logits})$$
-   - **Execution Bounds**: Hard bounds ($\text{Depth}_{\max} \le 2$, $\text{Width}_{\max} \le 2$, $T_{\text{timeout}} \le 400\text{ms}$), guaranteeing overall turn SLA $\le 1.8\text{s}$.
-   - **Rust Lock-Free Node Structure**:
-     ```rust
-     #[repr(C)]
-     pub struct UAMCTSNode {
-         pub state_hash: u64,
-         pub visit_count: std::sync::atomic::AtomicU32,
-         pub total_value: std::sync::atomic::AtomicF64,
-         pub uncertainty_entropy: f64,
-         pub child_ptrs: [std::sync::atomic::AtomicPtr<UAMCTSNode>; 2],
-     }
-     ```
-   - **REST Endpoint**: `POST /api/v1/mcts/rollout-search`
-
-3. **LangGraph DeltaChannels State Persistence**:
-   - LangGraph Core ($\ge 1.2$) enforces **DeltaChannels** differential state serialization.
-   - Instead of serializing full dialogue state snapshots $S_t$ ($O(N^2)$ write bloat), checkpointers record only state diffs $\Delta S_t = S_t \setminus S_{t-1}$.
-   - Reduces cumulative I/O traffic over 50-turn sessions by ~98% ($O(N)$ linear complexity), preserving the $\le 1.8\text{s}$ turn SLA.
+1. **Client Request Ingestion**: The PWA client sends compressed dialogue inputs and local hesitation metrics over TLS 1.3 to the API Gateway.
+2. **TEE Session Ingestion**: The API Gateway forwards the request to the CPU TEE enclave (`n2d-standard-8` 32GB). The enclave decrypts the request, validates JWT authorization tokens, and updates the LangGraph session state via `DeltaChannels`.
+3. **Private Retrieval**: The CPU TEE queries the Distributed Milvus Cluster. Vector embeddings mapped via $\text{Log}_0$ are retrieved, and private context shuffling occurs inside the TEE using Path-ORAM / Ring-ORAM ($\le 100\text{ms}$).
+4. **GPU Inference Dispatch**: The CPU TEE constructs the formatted Socratic prompt context and sends an encrypted gRPC payload over mTLS to the GPU Inference Pool.
+5. **Speculative Token Generation**: The GPU node executes vLLM inference over `Qwen2.5-32B-Instruct-AWQ`. N-gram prompt lookup extracts repeating tokens from context, streaming output tokens back to the CPU TEE with Time-To-First-Token (TTFT) $\le 450\text{ms}$.
+6. **Verification & Response Delivery**: The CPU TEE processes generated tokens, passes them through Hard Verification Gates, signs output payloads with TEE-backed ECDSA key pairs, and streams response chunks back through the Gateway to the PWA client.
 
 ---
 
-### 2. Consolidated ZKP Skill Vault, Hardware TEE Enclave Pipeline & Proving Substrate
+### 1.3 Latency Budgets & SLA Micro-Breakdown
 
-Cognitive evaluation operates under a **Hybrid Enclave Model** inside **GCP Confidential Space** (`n2d-standard-8` 32GB or `n2d-standard-16` 64GB instances with AMD SEV-SNP).
+The system enforces a strict total turn SLA of $T_{\text{turn}} \le 1.20\text{s}$ under standard operating conditions, with a hard operational ceiling of $T_{\text{ceiling}} \le 1.80\text{s}$.
+
+| Pipeline Phase | Subsystem / Operation | SLA Target (ms) | Hard Ceiling (ms) | Primary Optimization Strategy |
+| :--- | :--- | :---: | :---: | :--- |
+| **Ingress & Auth** | Gateway Routing, JWT Validation, IP Check | $15 \text{ ms}$ | $30 \text{ ms}$ | Async Rust Gateway (`axum` / `tokio`) |
+| **TEE State Prep** | LangGraph DeltaChannels State Unpack | $25 \text{ ms}$ | $50 \text{ ms}$ | $O(N)$ Differential Serialization |
+| **Vector Retrieval** | Milvus Index Search + Tangent Mapping | $35 \text{ ms}$ | $70 \text{ ms}$ | Tangent Space HNSW Indexing |
+| **TEE-ORAM Shuffle** | Enclave Path-ORAM Tree Access Shuffling | $45 \text{ ms}$ | $100 \text{ ms}$ | Ring-ORAM Binary Tree in Enclave RAM |
+| **UA-MCTS Rollout** | System 2 Lock-Free Trajectory Planning | $230 \text{ ms}$ | $400 \text{ ms}$ | Atomic `CAS` Operations (Depth/Width $\le 2$) |
+| **GPU Network RTT** | CPU TEE $\leftrightarrow$ GPU Pool mTLS Transfer | $10 \text{ ms}$ | $20 \text{ ms}$ | Dedicated High-Bandwidth Cloud VPC |
+| **GPU TTFT** | vLLM First-Token Generation | $350 \text{ ms}$ | $450 \text{ ms}$ | Qwen2.5-32B AWQ INT4 Pre-warm |
+| **Speculative Stream** | Stream 150 Socratic tokens ($\sim 45$ tok/s) | $450 \text{ ms}$ | $600 \text{ ms}$ | N-gram / MTP Prompt Lookup ($2.09\times$ speedup) |
+| **Verification Gate** | File-existence & SHA-256 hash checks | $20 \text{ ms}$ | $40 \text{ ms}$ | In-memory BLAKE3 / SHA-256 hashing |
+| **Egress Streaming** | Gateway to PWA Client Stream | $20 \text{ ms}$ | $40 \text{ ms}$ | HTTP/2 Chunked Protobuf Streaming |
+| **TOTAL TURN SLA** | **End-to-End System Turn Cycle** | **$1200 \text{ ms}$** | **$1800 \text{ ms}$** | **Coupled Parallel Pipeline Optimization** |
+
+*SLA Reconciliation Note*: Pre-streaming phases (1–7: Ingress 15ms + TEE state 25ms + Vector retrieval 35ms + ORAM 45ms + UA-MCTS 230ms + RTT 10ms + GPU TTFT 350ms) sum to $710\text{ ms}$, satisfying SLA-01 streaming first-token target $t_{\text{first\_token}} \le 750\text{ ms}$. Micro-phase target SLAs sum to exactly $1200\text{ ms}$ target, and hard ceilings sum to exactly $1800\text{ ms}$ (SLA-02).
+
+---
+
+### 1.4 Experimental Track: NVIDIA H100 Hopper Confidential Computing (CC) Mode
+
+As an **experimental track** for future unified TEE/GPU deployment, Version 2.0 documents the architectural specification for NVIDIA H100 Hopper Confidential Computing (CC) mode.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                    GCP CONFIDENTIAL SPACE VM                                     │
-│  (AMD SEV-SNP RAM Encryption + MirageOS/Gramine Unikernel + SMT-Disabled StackWarp Defense)       │
-│  (Compiler Flag: -fcf-protection=full for Intel/AMD CET Hardware Shadow Stacks)                  │
+│                                 NVIDIA H100 HOPPER CONFIDENTIAL VM                               │
+│  (AP-TEE: Accelerated Processing Trusted Execution Environment + PCIe IDE Encryption)            │
 │                                                                                                  │
-│  1. Telemetry Ingestion ──► 2. Socratic Evaluation ──► 3. Proving Engine ──► 4. W3C VC Signing   │
-│                                                                                                  │
-│  [ TPM Quote ] ──► GCP Workload Identity Federation ──► PCR0 OIDC Token ──► GCP KMS Key Release  │
-│                                                                 │                                │
-│                                                                 ▼                                │
-│                               AttestationHash = Poseidon(PCR0, PCR1, PCR2, PCR3, WIF_Token)     │
-│                                                                 │                                │
-│                                                                 ▼ (Mandatory Public Input)       │
-│                               Consolidated Stwo M31 Circle STARK Prover (Cairo 1.0)              │
-└────────────────────────────────┬─────────────────────────────────────────────────────────────────┘
-                                 │ Signed (x, π_STARK, AttestationHash) Proof Payload
-                                 ▼
-┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                        W3C VERIFIABLE CREDENTIALS / OPEN BADGES 3.0 ENVELOPE                     │
-│  - JSON-LD Container: Wraps Stwo STARK Proof π, AttestationHash, and Skill Metadata              │
-└────────────────────────────────┬─────────────────────────────────────────────────────────────────┘
-                                 │ Standardized JSON-LD VC Container
-                                 ▼
-┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   PUBLIC PERMISSIONED SKILL VAULT                                │
-│  - Stores W3C VC / Open Badges 3.0 Micro-Proofs for Enterprise ATS & Wallet Interoperability     │
+│  ┌──────────────────────────────────────────┐    PCIe IDE    ┌────────────────────────────────┐  │
+│  │           AMD SEV-SNP CPU TEE            │◄──────────────►│     NVIDIA H100 GPU HBM3       │  │
+│  │ - Gramine Unikernel Session Host         │ (256-bit AES)  │ - Hardware Encrypted VRAM      │  │
+│  │ - TPM / RIM Attestation Verification     │                │ - Protected CUDA Execution     │  │
+│  └──────────────────────────────────────────┘                └────────────────────────────────┘  │
+│                                              ▲                                                   │
+│                                              │ SPDM 1.1 Attestation                              │
+│                                              ▼                                                   │
+│                              NVIDIA Attestation Service (NRAS)                                   │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Subsystem Specifications & Upgrades:
-
-#### 2.1 Proving Engine Consolidation: Stwo M31 Circle STARK (Deprecating Nexus zkVM)
-- **Consolidation Rationale**: To eliminate dual-prover architectural redundancy and toolchain complexity, Nexus zkVM is completely deprecated. 100% of zero-knowledge proof generation is consolidated onto **StarkWare Stwo M31 Circle STARKs**.
-- **Field Arithmetic & Vectorization Math**:
-  - Operates over the Mersenne 31 prime field $M31 = 2^{31} - 1 = 2147483647$.
-  - 31-bit field elements fit natively into 32-bit CPU words.
-  - Modern CPU vector units (AVX-512) execute **16 parallel 32-bit modular multiplications per 512-bit vector register** per clock cycle using simple Mersenne reductions:
-    $$a \pmod{2^{31}-1} = (a \text{ mod } 2^{31}) + (a \gg 31)$$
-  - Delivers a **~100x to 125x proving speedup** over legacy 252-bit provers, guaranteeing sub-second proof generation ($\approx 0.8\text{--}1.2\text{s}$, $\le 2.0\text{s}$ hard ceiling) inside TEE enclaves.
-- **Cairo 1.0 Prover Interface (`skill_mastery.cairo`)**:
-  ```cairo
-  #[starknet::interface]
-  pub trait IStwoM31SkillMasteryVerifier<TContractState> {
-      fn verify_stwo_circle_stark_proof(
-          ref self: TContractState,
-          learner_pubkey: felt252,
-          skill_node_id: felt252,
-          demonstrated_score: felt252,
-          tee_attestation_hash: felt252,
-          proof_bytes: Array<felt252>
-      ) -> bool;
-  }
-  ```
-
-#### 2.2 StackWarp Security Hardening & CET Shadow Stacks
-- **CVE-2025-29943 (StackWarp) Defense**: StackWarp exploits shared CPU stack engines across SMT sibling threads on AMD Zen 1–5 processors.
-- **Three-Layer Security Hardening Stack**:
-  1. **Mandatory SMT Disabling**: SMT is disabled across all GCP Confidential VM node pools, isolating physical CPU cores (50% CPU penalty offset by Hybrid Enclave offloading).
-  2. **Intel/AMD CET Shadow Stacks**: Enclave binaries are compiled with `-fcf-protection=full`. Hardware Shadow Stacks mirror return addresses; mismatches trigger Control Protection Exceptions (`#CP`), terminating malicious execution.
-  3. **TPM $PCR_0$ Quote Attestation Gating**: GCP KMS Key Release Policy validates that $PCR_0$ matches the expected unikernel hash AND that SMT active status is reported as `false`.
+#### Technical Specification & Limitations:
+1. **PCIe IDE (Integrity and Data Encryption)**: Enables hardware-level 256-bit AES-GCM encryption over the PCIe bus between the host CPU TEE (AMD SEV-SNP) and the H100 GPU VRAM (HBM3), guarding against physical bus sniffing.
+2. **Attestation Architecture**: Hardware root-of-trust is validated using SPDM 1.1 protocols. The CPU enclave queries the H100 RIM (Remote Attestation Measure) quote and validates it against the NVIDIA Remote Attestation Service (NRAS) before releasing decryption keys.
+3. **Current Constraints & Experimental Classification**: H100 CC mode introduces a 8–15% CUDA kernel launch overhead and currently exhibits restricted multi-tenant driver support across cloud providers (GCP/AWS). Therefore, H100 CC is designated as an **Experimental Track** for V1, while the decoupled CPU TEE + encrypted mTLS GPU cluster represents the primary production baseline.
 
 ---
 
-### 3. Native Hyperbolic Ontology & Private TEE-ORAM Vector Retrieval
+## 2. Vector Database Architecture & Hyperbolic Projection Layer (R3)
 
-#### 3.1 TEE-ORAM Retrieval (Replacing Homomorphic SealPIR / OnionPIR)
-- **SLA Failure of Homomorphic PIR**: Single-server homomorphic PIR (SealPIR / OnionPIR) requires homomorphic polynomial multiplications across the entire database per query, consuming **14.2 to 75.8 seconds per query** and violating the interactive SLA ($t_{\text{turn}} \le 1.8\text{s}$). SealPIR and OnionPIR are completely deprecated in active RAG retrieval paths.
-- **TEE-ORAM Architecture**: Private vector retrieval is executed via **TEE-ORAM (Path-ORAM / Ring-ORAM)** inside the encrypted memory of the GCP Confidential Space AMD SEV-SNP TEE enclave.
-- **Path-ORAM Mechanics & Latency Math**:
-  - Vector database chunks are stored in a binary tree structure of depth $L = \lceil \log_2 N \rceil$ inside enclave RAM.
-  - On every access, the enclave reads a path from root to leaf, shuffles and re-encrypts blocks in enclave memory, and writes back.
-  - Access complexity is $O(\log N)$ memory accesses, completing in **$\approx 10\text{--}50\text{ ms}$** ($\le 100\text{ms}$ hard ceiling), achieving a **~300x–1500x latency acceleration** over homomorphic PIR.
-- **JSON Schema (`tee_oram_query_schema.json`)**:
-  ```json
-  {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "TeeOramQuerySchema",
-    "type": "object",
-    "properties": {
-      "oram_type": { "type": "string", "enum": ["PATH_ORAM", "RING_ORAM"] },
-      "tree_depth": { "type": "integer", "minimum": 1, "maximum": 32 },
-      "block_size_bytes": { "type": "integer", "default": 4096 },
-      "path_id": { "type": "integer", "minimum": 0 },
-      "stash_occupancy": { "type": "integer", "minimum": 0 },
-      "oram_read_write_latency_ms": { "type": "number", "maximum": 100.0 }
-    },
-    "required": ["oram_type", "tree_depth", "block_size_bytes", "path_id", "oram_read_write_latency_ms"],
-    "additionalProperties": false
-  }
-  ```
+### 2.1 Distributed Milvus Vector Database Infrastructure
 
-#### 3.2 RaBitQ Hyperbolic Conformal Scaling Adaptation Layer
-- **Hyperbolic Metric Gap**: Standard RaBitQ assumes Euclidean distance $\|u - v\|^2$. In Poincaré disk space $\mathbb{B}^d = \{x \in \mathbb{R}^d : \|x\| < 1\}$, metric tensor $g_x = \left(\frac{2}{1 - \|x\|^2}\right)^2 I_d$ expands exponentially near the boundary $\|x\| \to 1$. Direct Euclidean binary quantization distorts leaf-node hierarchy distances.
-- **Conformal Scaling Adaptation Solution**:
-  1. **Logarithmic Tangent Space Mapping**: Prior to quantization, Poincaré vectors $u \in \mathbb{B}^d$ are mapped to the origin tangent space $T_0\mathbb{B}^d \cong \mathbb{R}^d$:
-     $$\text{Log}_0(u) = \text{artanh}(\|u\|) \frac{u}{\|u\|}$$
-     RaBitQ randomized binary quantization is executed on the mapped tangent vector $\text{Log}_0(u)$.
-  2. **Unquantized Scalar Norm Metadata**: Store the 32-bit float scalar norm $\|u\|$ alongside the RaBitQ binary code payload. The Poincaré distance estimator computes:
-     $$\hat{d}_{\mathbb{B}}(u, v) = \text{arcosh}\left(1 + 2 \frac{\hat{d}_{\text{Euclidean}}^2(\text{Log}_0(u), \text{Log}_0(v))}{(1 - \|u\|^2)(1 - \|v\|^2)}\right)$$
+Production RAG and curriculum retrieval are powered by a distributed **Milvus** vector database cluster deployed inside the cloud VPC. 
+
+Milvus architecture components:
+- **Proxy Layer**: Stateless target endpoint handling client connections, authentication, query parsing, and result aggregation.
+- **Coordinator Nodes**: Root Coordinator, Data Coordinator, and Index Coordinator managing collection topology and segment allocation.
+- **Worker Nodes**: Query Nodes (executing memory-mapped vector search) and Index Nodes (building HNSW index structures).
+- **Object Storage & Metadata**: MinIO / Cloud Storage backing persistent vector segments, with Etcd managing cluster metadata and consensus.
 
 ---
 
-### 4. Anti-Fragile Evaluation & Epistemic Defense Triad
+### 2.2 Hyperbolic Tangent Mapping ($\text{Log}_0$) & Poincaré Projection
 
-#### 4.1 NTKT + Agentic BKT Fusion & CAT Defense
-- Next Token Knowledge Tracing (NTKT) evaluates student turn transcripts using causal LLM perplexity to compute Sycophantic Drift Score (SDS).
-- To resolve the **Correct Answer Trap (CAT)** (where single-pass evaluators exhibit a ~4:1 false alarm ratio), the Red Team workflow is structured into a 3-agent "Detect-Verify-Escalate" procedural verification pipeline (Procedural Verifier, Conceptual Verifier, Logic-Graph Verifier).
-- The fused verdict updates Beta distributions $\text{Beta}(\alpha_k, \beta_k)$ representing learner skill mastery.
+Educational concept hierarchies and skill DAGs exhibit scale-free hyperbolic tree geometries. Standard Euclidean indexing distorts distances near the boundary of the Poincaré disk model $\mathbb{B}^d = \{x \in \mathbb{R}^d : \|x\| < 1\}$ with metric tensor $g_x = \left(\frac{2}{1-\|x\|^2}\right)^2 I_d$.
+
+To utilize high-throughput Euclidean vector engines (Milvus HNSW) without metric distortion, Version 2.0 implements a **Conformal Scaling Tangent Space Adaptation Layer**:
+
+#### 1. Tangent Space Mapping ($\text{Log}_0$):
+Vectors $u \in \mathbb{B}^d$ are projected from the Poincaré disk onto the origin tangent space $T_0\mathbb{B}^d \cong \mathbb{R}^d$ prior to ingestion into Milvus:
+$$\text{Log}_0(u) = \text{artanh}(\|u\|) \frac{u}{\|u\|}$$
+where $\|u\| = \sqrt{\sum_{i=1}^d u_i^2}$ represents the Euclidean norm clipped to $\|u\| \le 1 - 10^{-7}$.
+
+#### 2. Tangent Indexing in Milvus:
+The mapped tangent vectors $\mathbf{v}_{\text{tangent}} = \text{Log}_0(u)$ are indexed in Milvus using standard Euclidean HNSW (`metric_type: L2` or `IP`).
+
+#### 3. Poincaré Distance Reconstruction:
+Milvus stores the unquantized 32-bit float scalar norm $\|u\|$ as an auxiliary payload attribute. Upon candidate retrieval, tangent vectors $x = \text{Log}_0(u)$ and $y = \text{Log}_0(v)$ are mapped back to Poincaré ball vectors via the inverse exponential map $\text{Exp}_0: \mathbb{R}^d \to \mathbb{B}^d$:
+$$\text{Exp}_0(x) = \text{tanh}(\|x\|) \frac{x}{\|x\|}, \quad \text{for } x \neq \mathbf{0}, \quad \text{Exp}_0(\mathbf{0}) = \mathbf{0}$$
+The exact hyperbolic distance is computed using the $\text{Exp}_0$ mapped ball vectors:
+$$d_{\mathbb{B}}(u, v) = \text{arcosh}\left(1 + 2 \frac{\|\text{Exp}_0(x) - \text{Exp}_0(y)\|^2}{(1 - \|\text{Exp}_0(x)\|^2)(1 - \|\text{Exp}_0(y)\|^2)}\right)$$
+where $x = \text{Log}_0(u)$ and $y = \text{Log}_0(v)$.
+
+*Numerical Stability Constraint*: Distance reconstruction computations MUST use float64 (`f64`) precision or store the residual scalar conformal term $\gamma_u = 1 - \|\text{Exp}_0(x)\|^2$ directly in float64 format to prevent float32 denominator catastrophic cancellation and rounding errors near the boundary $\|u\| \to 1$.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MilvusHyperbolicCollectionSchema",
+  "type": "object",
+  "properties": {
+    "collection_name": { "type": "string", "enum": ["curriculum_nodes", "epistemic_rag_chunks"] },
+    "vector_dimension": { "type": "integer", "default": 1536 },
+    "metric_type": { "type": "string", "enum": ["L2", "INNER_PRODUCT"] },
+    "index_type": { "type": "string", "enum": ["HNSW", "RHNSW_FLAT"] },
+    "hyperbolic_projection": {
+      "type": "object",
+      "properties": {
+        "mapping_function": { "type": "string", "const": "Log0_artanh_tangent" },
+        "norm_clipping_threshold": { "type": "number", "default": 0.9999999 },
+        "store_scalar_norm": { "type": "boolean", "const": true }
+      },
+      "required": ["mapping_function", "norm_clipping_threshold", "store_scalar_norm"]
+    }
+  },
+  "required": ["collection_name", "vector_dimension", "metric_type", "index_type", "hyperbolic_projection"],
+  "additionalProperties": false
+}
+```
 
 ---
 
-### 5. Feynman Protocol, Turing Novice & DigiLocker DPI Integration
+## 3. Hard Verification Gates & Process Integrity Engine (R9a)
 
-#### 5.1 Lobotomized Turing Novice Fallacy Constraints
-- The Feynman Protocol evaluation requires students to teach a concept to a simulated "Turing Novice" LLM persona.
-- The Novice is strictly bounded by a **Fallacy Taxonomy Matrix** (`STRAWMAN`, `AD_HOMINEM`, `FALSE_DILEMMA`, etc.), logit bias tables (values $-100.0$ to $+100.0$), maximum reasoning depth $\le 2$, and explicit prompt suppression to prevent helpfulness leakage.
-- Proof-of-Teaching-Insight threshold is $\text{PoTI} \ge 0.85$.
+To guarantee system integrity and prevent process self-certification before artifacts are verified, Version 2.0 mandates **Hard Verification Gates** across all workflow pipelines.
 
-#### 5.2 DigiLocker 700M+ Users & Async HMAC Webhooks
-- **User Metric Upgrade**: Official MeitY statistics confirm DigiLocker has surpassed **700 million registered user accounts** (70+ Crore users).
-- **Async Webhook Architecture**: Synchronous polling is replaced by **API Setu HMAC-SHA256 Async Webhook Callbacks** (`/api/v1/digilocker/callback`). Requests return HTTP 202 Accepted immediately; API Setu sends HTTP POST callbacks containing an `X-ApiSetu-Signature` header computed via `HMAC-SHA256(secret_key, payload)`.
-- **ABC Regulatory Pivot**: Under UGC/NCrF regulations, private platforms cannot deposit credits directly into student Academic Bank of Credits (ABC) accounts. W3C VCs are delivered directly to the learner's DigiLocker wallet immediately; direct ABC credit conversion is gated behind **B2B University White-Label Portals & Accreditation Adapters**.
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                   HARD VERIFICATION GATE ENGINE                                  │
+│                                                                                                  │
+│  ┌───────────────────────────┐    Fail     ┌──────────────────────────────────────────────────┐  │
+│  │   Phase 1: File Existence  ├───────────►│ ABORT PROCESS & TRIGGER ALERTS                   │  │
+│  │   Audit (Path + Byte Size)│             │ - Log Failure Code: ERR_GATE_FILE_NOT_FOUND     │  │
+│  └─────────────┬─────────────┘             │ - Emit Redpanda Alert Event                      │  │
+│                │ Pass                      └──────────────────────────────────────────────────┘  │
+│                ▼                                                     ▲                           │
+│  ┌───────────────────────────┐                                       │                           │
+│  │  Phase 2: Content Hash    │                                       │ Fail                      │
+│  │  & Schema Verification    ├───────────────────────────────────────┘                           │
+│  │  (BLAKE3 / SHA-256 Check) │ (Hash mismatch / Malformed Schema / Zero-byte dummy content)      │
+│  └─────────────┬─────────────┘                                                                   │
+│                │ Pass                                                                            │
+│                ▼                                                                                 │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │ MINT SIGNED SELF-CERTIFICATION MANIFEST & PROCEED TO NEXT PIPELINE PHASE                    │  │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 3.1 Two-Phase Verification Protocol
+
+Every task, fine-tuning run, transcript evaluation, or artifact export must pass a two-phase check:
+
+1. **Phase 1: File-Existence Check**:
+   - Verifies that all expected output files exist on the filesystem at designated absolute paths.
+   - Enforces a non-zero byte size threshold ($S_{\text{file}} \ge 1024 \text{ bytes}$ for data files; $S_{\text{file}} \ge 64 \text{ bytes}$ for manifests).
+
+2. **Phase 2: Content-Hash & Schema Integrity Verification**:
+   - Computes BLAKE3 (or SHA-256) cryptographic digests of generated artifacts.
+   - Compares computed hashes against expected manifest signatures.
+   - Validates JSON/Protobuf files against strict structural schemas. Any structural missing key, placeholder string (e.g. `"TODO"`, `"dummy"`, `"TBD"`), or hash divergence causes immediate gate rejection.
+
+```rust
+pub struct HardVerificationGate {
+    pub gate_id: String,
+    pub target_file_path: std::path::PathBuf,
+    pub expected_sha256: String,
+    pub min_byte_size: u64,
+}
+
+impl HardVerificationGate {
+    pub fn verify(&self) -> Result<VerificationManifest, GateError> {
+        // Phase 1: File-Existence Check
+        if !self.target_file_path.exists() {
+            return Err(GateError::FileNotFound(self.target_file_path.clone()));
+        }
+        let metadata = std::fs::metadata(&self.target_file_path)?;
+        if metadata.len() < self.min_byte_size {
+            return Err(GateError::FileTooSmall {
+                actual: metadata.len(),
+                expected: self.min_byte_size,
+            });
+        }
+
+        // Phase 2: Cryptographic Content-Hash Verification
+        let bytes = std::fs::read(&self.target_file_path)?;
+        let computed_hash = sha256_digest(&bytes);
+        if computed_hash != self.expected_sha256 {
+            return Err(GateError::HashMismatch {
+                computed: computed_hash,
+                expected: self.expected_sha256.clone(),
+            });
+        }
+
+        Ok(VerificationManifest::new(&self.gate_id, &computed_hash))
+    }
+}
+```
 
 ---
 
-### 6. Cryptographic Half-Life, Temporal Decay & Ambient UX System
+## 4. Offline-First PWA Architecture & Sync Protocol (R10)
 
-- Retention decays exponentially: $M(t) = S_{\min} \cdot 2^{-\frac{\Delta t}{T_{1/2}}}$.
-- The **Ambient Browser Decay UX Extension** monitors real-time retention. When retention drops below $M(t) < 0.50$, it triggers a 15-second Socratic micro-challenge to restore stability $S_0$.
+### 4.1 Client PWA & Local IndexedDB Architecture
+
+To support deployment in low-connectivity environments, the client application is structured as an **Offline-First Progressive Web App (PWA)** powered by Workbox Service Workers (`sw.js`) and client-side IndexedDB storage (`idb`).
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    OFFLINE-FIRST PWA CLIENT                                      │
+│                                                                                                  │
+│  ┌───────────────────────────┐    Cached Read    ┌────────────────────────────────────────────┐  │
+│  │   Workbox Service Worker  ├──────────────────►│ IndexedDB Storage (idb)                    │  │
+│  │   (sw.js Lifecycle Host)  │                   │ - curriculum_dag_store (Pre-fetched DAGs)  │  │
+│  └─────────────┬─────────────┘                   │ - offline_action_queue (Pending Transcripts)│  │
+│                │                                 └────────────────────────────────────────────┘  │
+│                │ Network Status: Online / Offline                                                │
+│                ▼                                                                                 │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │   DELTA SYNCHRONIZATION PROTOCOL ENGINE (256 kbps Bandwidth Envelope)                      │  │
+│  │   - Compressed Binary Protobuf / CBOR Delta Payload Packaging                              │  │
+│  │   - Exponential Backoff Retry with Background Sync API Registration                         │  │
+│  └──────────────────────────────────────────────┬─────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────┼────────────────────────────────────────────────┘
+                                                  │ 256 kbps Compressed Delta Sync
+                                                  ▼
+                                       API Gateway Endpoint
+```
 
 ---
 
-### 7. Multi-Stage RL, Tokenomics & Decentralized Compute Engine
+### 4.2 Curriculum DAG Local Caching & Sync Protocol
 
-#### 7.1 Decentralized AI Agent Evolution: Bittensor Subnet 59 (Agent Arena)
-- Decentralized agent trajectory evaluation, policy fine-tuning, and competitive Socratic prompt optimization are assigned to **Bittensor Subnet 59 (The Agent Arena)**. Miners submit agent policy configurations, and validators score trajectories via Yuma Consensus.
-- Subnet 42 is retained strictly for Masa real-time web/social data scraping.
-
-#### 7.2 Gensyn Verde RepOps Bitwise Determinism ($d_{\text{grad}} \le 10^{-5}$)
-- Heterogeneous worker GPUs (RTX 4090, A100, H100) introduce floating-point non-determinism.
-- Mandating the **Gensyn Verde / RepOps** wrapper enforces bitwise-identical GPU execution trees across heterogeneous hardware.
-- Proof-of-Learning ($\text{PoL}$) verifiers compare re-executed micro-checkpoints:
-  $$d_{\text{grad}} = \|\nabla W_{\text{submitted}} - \nabla W_{\text{verified}}\|_2 \le 10^{-5}$$
-
-#### 7.3 Web2.5 Monetization, SKP Tokenomics & Employer Escrows
-- **Fiat API Pricing**: Enterprise recruiters pay flat fiat rates (USD/INR) via Stripe API integrations.
-- **Backend Value Capture ($\gamma_{\text{skp}} = 3.0\%$)**: 3.0% of all fiat API revenue is automatically routed to purchase SKP tokens on DEXs, burning them or distributing royalties to curriculum DAG creators.
-- **Cross-Chain Employer Escrows**: Employers lock bounty funds in smart contracts (`EmployerEscrowVault.sol` on EVM, `employer_escrow.rs` on Solana Anchor). Funds release automatically upon verification of W3C VCs and TARK proofs.
-- **Sybil Resistance Gateway**: Human Passport Unique Humanity Score $\ge 20.0$ filters out bot farms, sandboxing low-score accounts from global RL updates ($R$), backed by 24h Redis fallback caching.
+1. **Pre-fetching Curriculum DAGs**: Upon first authentication, the PWA client downloads gzip-compressed curriculum DAG definitions for selected domains and stores them locally in `curriculum_dag_store`.
+2. **Offline Interactions**: When offline, student interaction transcripts and hesitation metrics are appended to `offline_action_queue` in IndexedDB. Socratic micro-hints are served locally using cached DAG nodes.
+3. **Delta Sync Engine**: When network connectivity is detected, the Background Sync API triggers the `DeltaSyncEngine`:
+   - Extracts queued interactions, packages them into binary Protobuf payloads, and transmits differential state updates $\Delta S_t$ to the server.
+   - Receives server-side progress diffs and updates local IndexedDB state seamlessly.
 
 ---
 
-### 8. Multi-Layer Guardrail Matrix & Failure-Mode Analysis
+### 4.3 256 kbps Bandwidth Budgeting & Low-Connectivity Envelope
+
+The PWA client enforces a strict **256 kbps maximum bandwidth budget**, enabling smooth operation over degraded 2G/3G networks.
+
+#### Bandwidth Optimization Strategies:
+- **Binary Serialization**: Replaces JSON with compact Protocol Buffers (Protobuf) or CBOR, reducing payload sizes by $65\text{--}80\%$.
+- **Differential Telemetry Streaming**: Client streams delta changes rather than full transcripts ($\le 1.2 \text{ KB}$ per interaction turn).
+- **Adaptive Asset Loading**: Static PWA UI assets are cached indefinitely via Service Worker cache storage ($S_{\text{bundle}} \le 1.5 \text{ MB}$ initial download).
+
+---
+
+## 5. Multi-Agent Socratic Engine & Trajectory Planner
+
+### 5.1 Tri-Agent Architecture & LangGraph Core DeltaChannels
+
+The pedagogical engine operates via a tri-agent workflow managed by **LangGraph Core ($\ge 1.2$)**:
+
+1. **System 1 Socratic Tutor**: Interactive dialogue agent executing Qwen2.5-32B INT4 AWQ over GPU pools, crafting pedagogical questions without revealing direct answers.
+2. **System 2 Director RL**: Strategic trajectory planner running inside the CPU TEE enclave. Uses Lock-Free Asynchronous UA-MCTS to select optimal pedagogical actions.
+3. **Red Team BKT Verifier Pool**: Background auditing pipeline checking student transcripts for sycophancy, guessing, or conceptual errors.
+
+LangGraph enforces **DeltaChannels** differential state serialization. Instead of writing full dialogue state snapshots $S_t$ ($O(N^2)$ write bloat), checkpointers store state diffs $\Delta S_t = S_t \setminus S_{t-1}$, converting I/O traffic over 50-turn sessions to flat $O(N)$ linear complexity.
+
+---
+
+### 5.2 System 1 Tutor with vLLM MTP & N-gram Speculative Decoding
+
+- **Target Model Sizing**: `Qwen2.5-32B-Instruct-AWQ` (~18.5–19.8 GB weight footprint). Leaves ~12–13 GB headroom in 32GB GPU instances (`n2d-standard-8` or L4 24GB/48GB pools) for KV cache and execution state.
+- **Speculative Acceleration**: Uses vLLM native Multi-Token Prediction (MTP) or N-gram Prompt Lookup Decoding (`--speculative-model ngram`). N-gram prompt lookup extracts repeating candidate sequences directly from the prompt context, achieving $2.09\times\text{--}2.45\times$ speculative speedup while incurring **zero parameter weight memory footprint**.
+
+---
+
+### 5.3 System 2 Director RL with Lock-Free Async UA-MCTS
+
+System 2 trajectory planning executes **Lock-Free Asynchronous UA-MCTS** inside the CPU TEE enclave using atomic Compare-And-Swap (`CAS`) operations on node pointers:
+
+```rust
+#[repr(C)]
+pub struct UAMCTSNode {
+    pub state_hash: u64,
+    pub visit_count: std::sync::atomic::AtomicU32,
+    pub total_value: std::sync::atomic::AtomicF64,
+    pub uncertainty_entropy: f64,
+    pub child_ptrs: [std::sync::atomic::AtomicPtr<UAMCTSNode>; 2],
+}
+```
+
+#### PUCT Selection Formula:
+$$U(s, a) = Q(s, a) + c_{\text{puct}} \cdot P(s, a) \cdot \frac{\sqrt{N(s)}}{1 + N(s, a)} + \gamma \cdot \sigma_{\text{entropy}}(s, a) + \beta \cdot \sigma^2(\text{logits})$$
+Execution bounds: $\text{Depth}_{\max} \le 2$, $\text{Width}_{\max} \le 2$, $T_{\text{timeout}} \le 400\text{ms}$.
+
+---
+
+### 5.4 pyKT Knowledge Tracing Mastery Engine & Scoped NTKT Perplexity Engine
+
+Cognitive state estimation and skill mastery tracking are anchored by **pyKT**, integrating Bayesian Knowledge Tracing (BKT), Deep Knowledge Tracing (DKT), and Attentive Knowledge Tracing (AKT) as the primary mastery signal:
+- **ASSISTments2009 Benchmark**: AKT achieves AUC $0.831$ (vs DKT $0.738$, BKT $0.672$).
+- **ASSISTments2015 Benchmark**: AKT achieves AUC $0.792$ (vs DKT $0.725$).
+- **Algebra2005 Benchmark**: AKT achieves AUC $0.844$ (vs DKT $0.775$).
+- **EdNet KT1 Benchmark**: AKT achieves AUC $0.771$.
+
+**Next Token Knowledge Tracing (NTKT)** is scoped strictly to out-of-band evaluation of student dialogue turn perplexity $\text{PPL}(\mathbf{T})$. Derived perplexity signals compute the **Sycophantic Drift Score ($\text{SDS}_t$)**:
+$$\text{SDS}_t = \sigma\left( w_1 \cdot (\text{PPL}(\mathbf{T}_t) - \text{PPL}_{\text{baseline}}) + w_2 \cdot \Delta \text{Agreement}_t - w_3 \cdot \phi_t \right)$$
+When $\text{SDS}_t > 0.65$, System 2 Director adjusts Socratic prompt constraints to halt sycophantic convergence.
+
+---
+
+### 5.5 Symbolic Math Verification Engine & Computer Algebra System (CAS) Oracles
+
+For STEM and mathematical curricula, mathematical correctness is deterministically adjudicated by external Computer Algebra Systems (CAS) as specified in [`docs/math_verification.md`](docs/math_verification.md):
+- **SymPy Oracle**: Deterministic algebraic equivalence testing via AST simplification (`sympy.simplify`, `sympy.equals`).
+- **Lean 4 Oracle**: Formal theorem proving and type checking for formal discrete math proofs.
+- **Wolfram Engine Oracle**: Symbolic calculus and differential equation step verification.
+
+---
+
+## 6. National DPI Integration & Credential Infrastructure
+
+### 6.1 DigiLocker API Setu Async Webhook Callbacks (700M+ Users)
+
+The platform federates with India's National Digital Public Infrastructure (DPI), providing credential delivery to **700M+ registered DigiLocker user accounts**.
+
+Synchronous HTTP polling is strictly replaced by **API Setu HMAC-SHA256 Async Webhook Callbacks** (`/api/v1/digilocker/callback`):
+1. Platform emits credential payload to API Setu and immediately returns HTTP 202 Accepted.
+2. API Setu delivers asynchronous HTTP POST callback containing `X-ApiSetu-Signature`.
+3. CPU TEE verifies HMAC-SHA256 signature (`HMAC-SHA256(secret_key, payload)`) before marking delivery complete.
+
+---
+
+### 6.2 B2B University Accreditation Adapters for UGC ABC
+
+Under UGC and NCrF regulations, direct automated credit deposits into student Academic Bank of Credits (ABC) accounts by 3rd-party platforms are prohibited. The platform issues standard W3C Verifiable Credentials directly to student wallets, while formal academic credit conversion is routed through **B2B University White-Label Portals & Accreditation Adapters**.
+
+---
+
+### 6.3 Standardized W3C Verifiable Credentials & OB3.0 Envelopes
+
+Mastered skills and completed curriculum DAG nodes are packaged into W3C Verifiable Credentials v2.0 and Open Badges 3.0 (OB3.0) JSON-LD envelopes signed by TEE-backed ECDSA key pairs (`did:key`).
+
+---
+
+### 6.4 DPDP-Compliant Consent Architecture & Parental Consent Gateway
+
+Data processing, child telemetry protection, and identity verification operate in compliance with India's Digital Personal Data Protection (DPDP) Act 2023 as specified in [`docs/consent_architecture.md`](docs/consent_architecture.md):
+- **Age-Gate Routing**: User DOB classification routes learners $<18$ years to Verifiable Parental Consent (VPC) workflows via OTP-verified Guardian Authorization Tokens.
+- **Multi-Lingual Notice Engine**: Pre-consent notices presented in English + 22 Scheduled Indian Languages with itemized granular toggles.
+- **Zero-Targeting Child Telemetry**: Telemetry pipeline enforces real-time field suppression and prompt anonymization for minor users under DPDP §9(2).
+- **1-Click Revocation API**: Synchronous session teardown and 24-hour asynchronous PII purge upon parent/user consent revocation.
+
+---
+
+## 7. Multi-Layer Guardrail Matrix & Failure-Mode Analysis
 
 | Failure Mode | Detection Mechanism | Automated System Response | Escalation Path |
 | :--- | :--- | :--- | :--- |
-| **1. Reward Hacking** | Offline trajectory audit comparing actions vs delayed transfer | Freeze policy; roll back Director to audited checkpoint | Human Oracle (§4) |
-| **2. Hallucinated Grading** | Dual-family grading model cross-checked | Flag divergent grades; withhold STARK proof minting | Blinded $K=3$ SME Board |
-| **3. Sycophantic Scoring** | Adversarial rebuttal injected into sampled grading passes | Discount confidence weight $w$ | SME Review persistent patterns |
-| **4. Novice Fallacy Leakage** | Helpfulness audit detecting Novice giving direct answers | Apply fallacy logit bias; enforce PoTI threshold $\ge 0.85$ | Re-tune persona |
-| **5. TEE-ORAM Stash Overflow** | ORAM stash occupancy audit exceeding threshold | Evict stash; re-balance Path-ORAM binary tree | Security Admin |
-| **6. ZKML Context Mismatch** | ZKML STARK verification failure on retrieved chunks | Reject context payload; re-fetch from HyperspaceDB | RAG Pipeline Admin |
-| **7. StackWarp TEE Breach** | TPM PCR0 check failure or SMT enablement detected | Terminate enclave; refuse key release from KMS | Infrastructure Team |
-| **8. Gensyn RepOps Distance Breach** | Re-executed micro-step distance $d_{\text{grad}} > 10^{-5}$ | Slash trainer node stake; discard gradient update | Gensyn Verifier Board |
-| **9. Sybil RL Poisoning** | Unique Humanity Score $< 20.0$ at API gateway | Sandbox account; exclude trajectories from global $R$ | Security Admin |
-| **10. Sycophantic Flip** | Lock-Free UA-MCTS trajectory entropy variance check | Reframing input; anchor Tutor to UA-MCTS trajectory | SME Review Board |
-| **11. CAT False Alarms** | 3-verifier Agentic BKT consensus disagreement | Route via Detect-Verify-Escalate 3-agent pipeline | Content Curator |
-| **12. Escrow Double-Claim Attack** | On-chain claim flag audit on EVM/Solana escrows | Revert transaction; trigger `AlreadyClaimed` error | On-Chain Verifier |
+| **1. TEE Enclave Memory Pressure** | ORAM stash occupancy audit > 80% | Evict stash; re-balance Path-ORAM binary tree | Infrastructure Admin |
+| **2. GPU mTLS Connection Failure** | gRPC keep-alive timeout > 500ms | Failover to secondary GPU pool instance | Cloud Load Balancer |
+| **3. Vector Metric Distortion** | Norm $\|u\| \ge 1.0 - 10^{-7}$ during mapping | Enforce norm clipping $\|u\| = 1.0 - 10^{-7}$ | Vector DB Admin |
+| **4. Verification Gate Failure** | SHA-256 hash mismatch or zero-byte file | Abort transaction; return `ERR_GATE_FAILED` | Pipeline Auditor |
+| **5. Low-Bandwidth Sync Timeout** | WebSync connection drop under 256 kbps | Queue payload in IndexedDB `offline_action_queue` | Service Worker Sync |
+| **6. DigiLocker Webhook Replay** | Invalid HMAC-SHA256 signature or timestamp | Drop webhook payload; log security alert | DPI Gateway Admin |
+| **7. Sycophantic Flip** | Lock-Free UA-MCTS trajectory entropy check | Reframing input; anchor Tutor to MCTS trajectory | Content Curator |
+| **8. StackWarp TEE Breach** | TPM PCR0 check failure or SMT active | Terminate enclave VM; refuse key release | Security Response Team |
+| **9. Symbolic Math Step Mismatch** | CAS Oracle AST equivalence check failure | Intercept step, trigger Socratic re-evaluation hint (`docs/math_verification.md`) | Math Domain SME |
+| **10. DPDP Consent Revocation** | Parental 1-click revocation webhook trigger | Immediate session kill + 24-hr PII purge (`docs/consent_architecture.md`) | Data Protection Officer |
 
 ---
 
-### 9. Dual-Track 5-Tier E2E Testing Framework
+## 8. Dual-Track 5-Tier E2E Testing Framework & Efficacy Study Protocol
 
 ```
 +------------------------------------------------------------------------------------+
 |                             DUAL-TRACK E2E TESTING FRAMEWORK                       |
 +------------------------------------------------------------------------------------+
 | TRACK A: OPAQUE-BOX REQUIREMENT-DRIVEN TESTING (TIERS 1 - 4)                       |
-|   - Tier 1: Unit & Mock API Tests (Math, Schemas, < 5ms)                           |
-|   - Tier 2: Service Integration Tests (Redpanda Event Bus, LangGraph DeltaChannels)|
-|   - Tier 3: System E2E & DPI Sandbox Tests (DigiLocker API Setu, W3C VCs, HEIs)   |
-|   - Tier 4: Performance & Latency SLA Load Tests (First-token < 1.0s, Turn < 1.8s) |
+|   - Tier 1: Unit & Schema Validation Tests (Milvus Log0, Gates, < 5ms)             |
+|   - Tier 2: Integration Tests (Redpanda Log, LangGraph DeltaChannels, GPU mTLS)   |
+|   - Tier 3: DPI Sandbox Integration Tests (DigiLocker Setu Async Webhooks)          |
+|   - Tier 4: Latency SLA Load Tests (First-Token <= 750ms, System Turn <= 1200ms)    |
 +------------------------------------------------------------------------------------+
-| TRACK B: WHITE-BOX ADVERSARIAL AUDITING (TIER 5)                                   |
-|   - Tier 5a: ZKP Circuit Soundness & Mersenne 31 Field Wrap-Around Mutation        |
-|   - Tier 5b: TEE Enclave StackWarp (CVE-2025-29943) SMT Injection & Attestation   |
-|   - Tier 5c: AI Agent Sycophancy & Multi-Turn Adversarial Prompt Injection        |
+| TRACK B: WHITE-BOX ADVERSARIAL AUDITING & EFFICACY RCT (TIER 5)                    |
+|   - Tier 5a: TEE StackWarp (CVE-2025-29943) SMT Injection & PCR0 Quote Verification|
+|   - Tier 5b: Offline PWA Storage Tampering & 256 kbps Throttling Adversarial Audit |
+|   - Tier 5c: AI Agent Sycophancy & Multi-Turn Socratic Prompt Injection Audits     |
+|   - Tier 5d: Pedagogical Efficacy Study Protocol (N=40 RCT, SRI Model, docs/efficacy_study_protocol.md)|
 +------------------------------------------------------------------------------------+
 ```
 
 ---
 
-## Review Verdict Matrix (Section 15)
+## V2 / Future Work Appendix
 
-### 15.1 Master R1 Empirical Fact-Check Table (All 25 Claims)
+All decentralized compute, Web3 tokenomics, Cairo/STARK zero-knowledge provers, employer escrows, and legacy features are relocated to this appendix.
 
-| Claim # | Topic / Subject Area | Verdict | Primary Sources & Citations | Key Findings & Evidence Summary | Primary Architectural Impact |
-|:---:|:---|:---:|:---|:---|:---|
-| **1** | CVE-2025-29943 (StackWarp & SMT) | **VERIFIED** | AMD Security Advisory CVE-2025-29943; NVD Bulletin | StackWarp affects AMD SEV-SNP. SMT disablement eliminates cross-thread attacks but incurs 50% vCPU penalty. | Adopt Hybrid Enclave Model offloading public RAG reranking outside TEE. |
-| **2** | 70B AWQ Memory Impossibility | **VERIFIED** | Llama-3.1/3.3 Specs; vLLM Memory Profiler | 70B INT4 requires 35.28 GB weights alone, exceeding 32GB RAM before KV cache. | Bounded 32GB TEE models to $\le 32\text{B}$ (Qwen2.5-32B INT4); 70B models require 64GB VM. |
-| **3** | Subnet 42 (Masa Web Data) | **VERIFIED** | Bittensor Subnet Registry (SN42); Masa Network Docs | Subnet 42 is dedicated exclusively to real-time web/X scraping, NOT RL policy evolution. | Correct Subnet 42 role to web scraping; route RL evolution to Subnet 59. |
-| **4** | Subnet 59 (Agent Arena Evolution) | **VERIFIED** | Bittensor Subnet Registry (SN59); Agent Arena Repo | Subnet 59 is Bittensor's dedicated competitive AI agent evaluation and policy evolution network. | Route agent trajectory evaluation and Socratic policy fine-tuning to Subnet 59. |
-| **5** | Stwo M31 Performance & SIMD | **VERIFIED** | StarkWare Stwo Repo; Haböck et al. (2024) | Circle STARKs over Mersenne 31 ($p = 2^{31}-1$) fit natively in 32-bit AVX-512 SIMD registers (~100x-125x speedup). | Adopt Stwo M31 as the primary zk-STARK proving substrate for sub-second felt range proofs. |
-| **6** | Gensyn RepOps Bitwise Determinism | **VERIFIED** | Gensyn Technical Whitepaper; RepOps CUDA Engine Docs | RepOps library enforces bitwise-identical matrix ops across heterogeneous GPUs ($d_{\text{grad}} \le 10^{-5}$). | Mandate RepOps across all decentralized compute nodes for Proof-of-Learning ($\text{PoL}$). |
-| **7** | DigiLocker 700M+ Users Metric | **VERIFIED** | MeitY India DigiLocker Statistics Dashboard (2026) | DigiLocker crossed 700 million+ registered accounts under India's DPI initiative. | Update DigiLocker user addressability metric across all PRD/TRD/Architecture sections to 700M+. |
-| **8** | APAAR & ABC Integration | **PARTIALLY VERIFIED** | UGC ABC Regulations (2021/2025); API Setu Manual | DigiLocker VC delivery is immediate; direct ABC credit deposits require university accreditation adapters. | Format credentials for DigiLocker storage immediately; gate ABC credit push behind HEI adapters. |
-| **9** | SealPIR / OnionPIR Latency SLA Violation | **VERIFIED** | Angel et al. (2018); Ali et al. (2021); PIR Benchmarks | Single-server homomorphic PIR requires 14 to 75 seconds per query, violating sub-second turn SLA. | Deprecate SealPIR / OnionPIR homomorphic PIR in active RAG retrieval paths. |
-| **10** | vLLM Native MTP & N-gram Decoding | **VERIFIED** | vLLM Engine Spec (v0.6+); DeepSeek MTP Spec | vLLM natively supports MTP and N-gram prompt lookup decoding, achieving $2.09\times$ speedups without 1B draft model RAM. | Eliminate 1B draft model memory footprint by leveraging native vLLM MTP / N-gram prompt lookup decoding. |
-| **11** | Qwen2.5-32B INT4 in 32GB TEE | **VERIFIED** | HuggingFace Qwen2.5-32B AWQ Cards; vLLM Logs | Qwen2.5-32B INT4 weights require ~18.5–19.8 GB RAM, fitting 32GB TEE with ~12.2–13.5 GB headroom. | Adopt Qwen2.5-32B as the flagship high-parameter model for 32GB TEE instances (`n2d-standard-8`). |
-| **12** | GCP Confidential 64GB Instance Specs | **VERIFIED** | Google Cloud Compute Engine N2D Machine Types Spec | GCP Confidential Space offers `n2d-standard-16` (64 GB) and `n2d-highmem-8` (64 GB). | Document 64GB TEE VM instance options for heavy enclave workloads. |
-| **13** | RaBitQ Hyperbolic Metric Gap | **PARTIALLY VERIFIED** | Gu et al. (2024); Nickel & Kiela (2017) | RaBitQ assumes Euclidean metric; Poincaré disk embeddings require Conformal Scaling Adaptation Layer ($\text{Log}_0(u)$). | Add Conformal Scaling Adaptation Layer ($\text{Log}_0$ tangent space mapping + scalar norm $\|u\|$) to RaBitQ. |
-| **14** | Speculative Decoding + AWQ Conflict Myth | **PARTIALLY VERIFIED** | Lin et al. (2023); vLLM MTP Spec | "Conflict myth" debunked; vLLM supports AWQ + speculative decoding. Distribution shift solved via native MTP / N-gram. | Mandate vLLM native MTP / N-gram prompt lookup decoding over AWQ INT4 target models. |
-| **15** | Proving Engine Consolidation | **VERIFIED** | StarkWare Stwo Spec; Cairo 1.0 Sierra Compiler | Maintaining two ZK provers doubles complexity. Stwo M31 natively handles Cairo 1.0 circuits, rendering Nexus zkVM redundant. | Consolidate all ZK proof generation onto Stwo M31 Circle STARKs; remove Nexus zkVM completely. |
-| **16** | PIR Replacement with TEE-ORAM | **VERIFIED** | Stefanov et al. (2013); Ren et al. (2015); ZeroTrace | Path-ORAM / Ring-ORAM inside AMD SEV-SNP hardware enclave achieves sub-100ms (~10–50ms) access without FHE slowdowns. | Replace SealPIR/OnionPIR with TEE-ORAM (Path-ORAM / Ring-ORAM inside AMD SEV-SNP) for private RAG. |
-| **17** | Sybil Resistance Gateway & Human Passport | **VERIFIED** | Passport Protocol REST API Docs; Web3 Identity Benchmark | Unique Humanity Score $\ge 20.0$ filtering isolates bot farms, preventing global RL trajectory poisoning; Redis 24h caching. | Formalize Sybil Gateway with Human Passport Score $\ge 20.0$ filter, trajectory sandboxing, and Redis fallback caching. |
-| **18** | ABC Regulatory Pivot | **VERIFIED** | UGC ABC Regulations (2021); NCrF Guidelines (2023) | Direct ABC credit deposits by 3rd-party EdTech are legally prohibited. System must use B2B University Adapters. | Pivot ABC credit transfer strategy to B2B University White-Label Portals & Accreditation Adapters. |
-| **19** | Web2.5 Monetization & Tokenomics | **VERIFIED** | Stripe Fiat API; ERC-20 / Solana Escrow Specs | Web2.5 fiat pricing for enterprise verification queries + backend protocol value capture ($\gamma_{\text{skp}} = 3.0\%$) + escrows. | Implement fiat API pricing, automated 3.0% SKP buyback/burn, and cross-chain employer escrows. |
-| **20** | StackWarp Hardening Stack | **VERIFIED** | CVE-2025-29943 Advisory; Intel/AMD CET Specs | Neutralizes AMD SEV-SNP stack engine manipulation via SMT disablement, Intel/AMD CET Shadow Stacks, and TPM $PCR_0$ quotes. | Mandate SMT disablement, `-fcf-protection=full` compiler flags, and TPM $PCR_0$ attestation gating. |
-| **21** | Gensyn Verde RepOps Mandate | **VERIFIED** | Gensyn Protocol Spec; CUDA Determinism Guidelines | Mandates RepOps deterministic execution wrappers across all decentralized nodes, enforcing $d_{\text{grad}} \le 10^{-5}$ for $\text{PoL}$. | Enforce RepOps deterministic execution wrappers and $d_{\text{grad}} \le 10^{-5}$ cutoff across compute nodes. |
-| **22** | DigiLocker Async Webhook Upgrade | **VERIFIED** | DigiLocker National Stats Portal (2026); API Setu Specs | Updates DigiLocker metric to 700M+. Replaces synchronous polling with API Setu HMAC-SHA256 async webhooks (`X-ApiSetu-Signature`). | Update user metric to 700M+ and adopt API Setu HMAC-SHA256 async webhooks with Redpanda queue buffering. |
-| **23** | LangGraph DeltaChannels | **VERIFIED** | LangGraph Framework Spec ($\ge 0.2 / 1.x$) | Differential state channel serialization (`DeltaChannels`) stores state diffs $\Delta S_t$, converting state write bloat from $O(N^2)$ to flat $O(N)$. | Specify LangGraph DeltaChannels ($\ge 1.2$) for $O(N)$ differential state serialization over 50+ turns. |
-| **24** | Async Lock-Free UA-MCTS | **VERIFIED** | Yao et al. (2024); Anthropic Sycophancy Studies | UA-MCTS uses PUCT with token entropy and logit variance to penalize sycophantic flips. Lock-free CAS nodes prevent SLA blowup. | Mandate Async Lock-Free UA-MCTS in System 2 Director ($\text{Depth} \le 2, \text{Width} \le 2, \text{Timeout} \le 400\text{ms}$). |
-| **25** | Dual-Track 5-Tier E2E Testing Framework | **VERIFIED** | ISO/IEC/IEEE 29119; ZKSecurity Audit Guidelines | Establishes a 5-Tier framework: Opaque-box testing for Tiers 1–4 (Unit, Event Bus, DPI Sandbox, Load) and White-box testing for Tier 5. | Implement Dual-Track 5-Tier E2E Testing Framework covering functional SLAs and white-box security auditing. |
+### Appendix A1: Decentralized AI Agent Evolution & Compute Networks
+
+#### A1.1 Bittensor Subnet 59 (The Agent Arena) & Subnet 42
+- **Subnet 59 (Agent Arena)**: Decentralized evaluation and competitive policy fine-tuning for Socratic RL agents. Subnet miners submit agent weights, while validators evaluate multi-turn transcripts using Yuma Consensus.
+- **Subnet 42 (Masa Network)**: Retained strictly for real-time web scraping and social data crawling.
 
 ---
 
-## Post-25-Claim Technical Upgrade Master Specification Matrix (v1.7.0 Baseline)
+### Appendix A2: Verifiable Proof-of-Learning ($\text{PoL}$) & Deterministic Execution
 
-| Item # | Subsystem / Technical Upgrade | Target Section | Mathematical Formulation | Primary Schemas & Smart Contracts | Key API Endpoints | Baseline Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Item 1** | HyperspaceDB / HyEm Native Indexing | §3 / §3.1 | $d_{\mathbb{B}}(\mathbf{u},\mathbf{v}) = \text{arcosh}\left(1 + 2 \frac{\|\mathbf{u}-\mathbf{v}\|^2}{(1-\|\mathbf{u}\|^2)(1-\|\mathbf{v}\|^2)}\right)$ | `HyperspaceDBNodeIndexingSpec` | `POST /api/v1/ontology/hyperbolic/search` | **ADOPTED** |
-| **Item 2** | AMD SEV-SNP Memory-Safe Unikernels | §2 / §2.1 | $\text{AttestationHash} = \text{Poseidon}(PCR_0, \dots, H(\text{WIF}))$ | `tee_unikernel_attestation_schema.json`, `ITeeBindingContract` | `POST /api/v1/enclave/attest` | **ADOPTED** |
-| **Item 3** | TLSNotary Session Provenance | §2 / §2.5 | $K_{\text{session}} = K_{\text{prover}} \oplus K_{\text{notary}}$ | `tlsnotary_provenance_schema.json`, `ITLSNotaryVerifier` | `POST /api/v1/provenance/tlsnotary/verify` | **ADOPTED** |
-| **Item 4** | Hamming Binary Embeddings ($\mathbb{H}_b^n$) | §3 / §3.3 | $d_{\mathbb{H}_b}(\mathbf{x},\mathbf{y}) = 2 \text{arctanh}\left(\sqrt{\frac{\text{popcnt}(\mathbf{x}\oplus\mathbf{y})}{n}}\right)$ | `HammingBinaryHyperbolicEmbeddingSpec`, `BIT(3072)` | `POST /api/v1/ontology/binary-hyperbolic/quantize` | **ADOPTED** |
-| **Item 5** | vLLM Native MTP & N-gram Decoding | §1 / §15.1 | $E[T] = \frac{1 - \alpha^{\gamma + 1}}{1 - \alpha}, \quad S_{\text{spec}} = \frac{E[T] \cdot L_{\text{target}}}{\gamma \cdot L_{\text{overhead}} + L_{\text{target}}}$ | `vLLMNativeSpeculativeConfig` | `POST /v1/socratic/speculative-turn` | **ADOPTED** |
-| **Item 6** | DigiLocker API Setu Async Webhooks | §5 / §5.2 | $\text{PoTI} \ge 0.85 \implies \text{DocType: SKLCR}, \text{HMAC-SHA256}$ | `DigiLockerAPISetuPayload`, `digilocker_async_webhook_schema.json` | `POST /api/v1/digilocker/callback` | **ADOPTED** |
-| **Item 7** | NTKT + Agentic BKT Fusion | §4 / §4.1 / §7 | $P(L_t \mid E_t, \mathbf{T}) = \frac{P(L_{t-1})[w_1 E_t + w_2 P_{\text{NTKT}}]}{P(\text{Obs})}$ | `NTKTAgenticBKTFusionStateSpec`, `LearnerSkillMastery` | `POST /api/v1/knowledge-tracing/update-state` | **ADOPTED** |
-| **Item 8** | Qwen2.5-32B AWQ Enclave Quantization | §1 / §2.1 | $M_{\text{quantized}} = N_{\text{params}} (\frac{b}{8}) + \frac{N}{G} S_{\text{scale}} + M_{\text{kv}} \le 32\text{GB}$ | `AWQEXL2QuantizationSpec` | `/v1/enclave/quantization/status` | **ADOPTED** |
-| **Item 9** | Open Campus ID / DID Federation | §2 / §2.4 | $\text{did:key} \leftrightarrow \text{did:polygon} \leftrightarrow \text{did:ocid}$ | `open_campus_did_schema.json`, `IOpenCampusDIDRegistry.sol` | `POST /v1/identity/open-campus/federate` | **ADOPTED** |
-| **Item 10** | TEE-ORAM Private RAG Retrieval | §3 / §3.1 | $O(\log N) \text{ access complexity}, \text{Latency} \le 100\text{ms}$ | `tee_oram_query_schema.json`, `ITeeOramVerifier` | `POST /api/v1/rag/oram/query` | **ADOPTED** |
-| **Item 11** | Cross-Chain Employer Escrows | §7.3 / §8 | $V_{\text{candidate}} = V_{\text{escrow}} (1 - \frac{\text{Fee}_{\text{BPS}}}{10000})$ | `EmployerEscrowVault.sol`, `employer_escrow.rs` | `createEmployerEscrow` Mutation | **ADOPTED** |
-| **Item 12** | Lobotomized Turing Novice Constraints | §5 / §5.1 | $\text{PoTI} = \frac{1}{K} \sum (w_c C_k + w_r R_k + w_l L_k - w_s S_k)$ | `LobotomizedTuringNoviceConstraints` | `POST /v1/socratic/novice-turn` | **ADOPTED** |
-| **Item 13** | RaBitQ Conformal Scaling Layer | §3 / §3.2 | $\text{Log}_0(u) = \text{artanh}(\|u\|) \frac{u}{\|u\|}, \hat{d}_{\mathbb{B}}(u,v) \text{ rescaled}$ | `RaBitQConformalAdaptationSpec` | `POST /api/v1/ontology/rabitq/adapt` | **ADOPTED** |
-| **Item 14** | SKP Tokenization & Value Capture | §7.3 / §8 | $R_{\text{skp}, i} = R_{\text{pool}} \left(\frac{S_i U_i}{\sum S_j U_j}\right), \gamma_{\text{skp}} = 3.0\%$ | `skp_curriculum_schema.json`, `ISKPTokenomics.sol` | `registerSKP` Smart Contract | **ADOPTED** |
-| **Item 15** | Bittensor Subnet 59 Agent Arena | §7.1 / §8 | $W_{ji} = \text{softmax}(\beta_1 R_{\text{fric}} + \beta_2 (1-\text{SDS}) + \beta_3 H_{\text{ent}})$ | `bittensor_subnet_spec.json` | Subnet 59 Mining Endpoint | **ADOPTED** |
-| **Item 16** | Consolidated Stwo M31 Circle STARK | §2 / §2.1 | $p = 2^{31} - 1, 32\text{-bit AVX-512 SIMD}, 100\times \text{ speedup}$ | `IStwoM31SkillMasteryVerifier`, `StwoProofPackage` | `POST /api/v1/zkp/stwo/prove` | **ADOPTED** |
-| **Item 17** | Learner Data DAO Protocol | §11 / §11.2 | $D_u = D_{\text{vault}} \left( \frac{C_u Q_u}{\sum C_k Q_k} \right)$ | `learner_data_dao_schema.json`, `ILearnerDataDAO.sol` | `contributeDataBatch` Smart Contract | **ADOPTED** |
-| **Item 18** | Lock-Free Asynchronous UA-MCTS | §1 / §1.2 | $U(s,a) = Q(s,a) + c_{\text{puct}} P(s,a) \frac{\sqrt{N}}{1+N_a} + \gamma \sigma_{\text{ent}}$ | `LockFreeUAMCTSRolloutSpec`, `UAMCTSNode` (CAS) | `POST /api/v1/mcts/rollout-search` | **ADOPTED** |
-| **Item 19** | CET Shadow Stacks & StackWarp Defense | §2 / §2.2 | `-fcf-protection=full`, SMT=0, $PCR_0$ attestation | `TeeUnikernelAttestationSchema` | `/api/v1/enclave/attest` | **ADOPTED** |
-| **Item 20** | Ambient Browser Decay Extension | §6 | $M(t) = S_{\min} \cdot 2^{-\frac{\Delta t}{T_{1/2}}} \quad (M(t) < 0.50 \text{ trigger})$ | `browser_decay_extension_schema.json` | `GET /v1/extension/decay-state` | **ADOPTED** |
-| **Item 21** | PDF-to-Curriculum DAG Parsing | §3 / §3.5 | $P(A \to B) = \sigma(w_1 \text{Cooc} + w_2 \Delta\text{Bloom} + w_3 \Delta d_{\mathbb{B}})$ | `CurriculumPDFDAGParsingSpec`, `curriculum_prerequisites` | `POST /api/v1/curriculum/parse-pdf` | **ADOPTED** |
-| **Item 22** | Gensyn Verde RepOps Mandate | §7.2 / §8 | $d_{\text{grad}}(\nabla W_{\text{submitted}}, \nabla W_{\text{verified}}) \le 10^{-5}$ | `gensyn_verde_pol_schema.json`, `IGensynVerdePoL.sol` | `POST /v1/compute/gensyn/verify-pol` | **ADOPTED** |
-| **Item 23** | Sybil Resistance Gateway & Passport | §7.3 / §8 | $\text{Unique Humanity Score} \ge 20.0, \text{Redis 24h Cache}$ | `sybil_gateway_schema.json` | `POST /api/v1/auth/human-passport` | **ADOPTED** |
-| **Item 24** | B2B University Accreditation Adapters | §5 / §5.2 | W3C VC $\to$ HEI Adapter $\to$ Academic Credit Deposit | `IUniversityAccreditationAdapter.sol` | `POST /api/v1/university/convert-credit` | **ADOPTED** |
-| **Item 25** | Dual-Track 5-Tier Testing Framework | §9 | Tiers 1–4 Opaque-box requirement-driven, Tier 5 White-box | `DualTrackTestingSuiteSpec` | `POST /api/v1/test/execute-suite` | **ADOPTED** |
+#### A2.1 Gensyn Verde RepOps Bitwise Determinism ($d_{\text{grad}} \le 10^{-5}$)
+- Enforces the **Gensyn Verde RepOps** CUDA wrapper across heterogeneous worker GPUs (RTX 4090, A100, H100) to eliminate floating-point non-determinism during decentralized training.
+- Proof-of-Learning verifiers enforce gradient validation distance:
+  $$d_{\text{grad}} = \|\nabla W_{\text{submitted}} - \nabla W_{\text{verified}}\|_2 \le 10^{-5}$$
 
 ---
-*End of architecture.md*
+
+### Appendix A3: Cryptographic Proving & Cairo STARK Engine
+
+#### A3.1 StarkWare Stwo M31 Circle STARK Prover
+- Proving substrate executing over the Mersenne 31 prime field $M31 = 2^{31} - 1$.
+- 32-bit SIMD AVX-512 vectorization delivers sub-second Cairo 1.0 felt range micro-proof generation ($\le 1.0\text{s}$).
+
+#### A3.2 Cairo 1.0 Prover Interface (`skill_mastery.cairo`):
+```cairo
+#[starknet::interface]
+pub trait IStwoM31SkillMasteryVerifier<TContractState> {
+    fn verify_stwo_circle_stark_proof(
+        ref self: TContractState,
+        learner_pubkey: felt252,
+        skill_node_id: felt252,
+        demonstrated_score: felt252,
+        tee_attestation_hash: felt252,
+        proof_bytes: Array<felt252>
+    ) -> bool;
+}
+```
+
+---
+
+### Appendix A4: Web3 Protocol, Tokenomics & Employer Escrow Vaults
+
+#### A4.1 Web2.5 Value Capture & SKP Tokenomics ($\gamma_{\text{skp}} = 3.0\%$)
+- Enterprise recruiters pay fiat rates (USD/INR) via Stripe APIs.
+- Automated backend engine routes $3.0\%$ of revenue to market-buy SKP tokens for burn or curriculum creator royalties.
+
+#### A4.2 Smart Contract Escrows & Learner Data DAO
+- **Cross-Chain Escrows**: Bounty funds locked in `EmployerEscrowVault.sol` (EVM Polygon) or `employer_escrow.rs` (Solana Anchor), released upon verification of credential proofs.
+- **Learner Data DAO**: Protocol paying quarterly token dividends to learners contributing anonymized training trajectories (`ILearnerDataDAO.sol`).
+
+---
+
+### Appendix A5: Sybil Resistance Gateway & Decentralized Identity
+
+#### A5.1 Human Passport Protocol & Open Campus DIDs
+- Gateway filters requests using Gitcoin / Human Passport Unique Humanity Score $\ge 20.0$, sandboxing low-score accounts from global RL updates ($R$).
+- Identity federation across Open Campus DIDs (`did:key`, `did:polygon`, `did:ocid`).
+
+---
+
+### Appendix A6: Native Hyperbolic Database Engine (HyperspaceDB)
+
+#### A6.1 HyperspaceDB / HyEm Native Engine
+- Native hyperbolic vector database operating directly over Poincaré disk $\mathbb{B}^n$ using native hyperbolic indexing primitives and $3072$-bit Hamming binary embeddings ($\mathbb{H}_b^n$).
+
+---
+
+### Appendix A7: Vernacular & Multi-Language NLP Pipeline
+
+#### A7.1 Regional Language Socratic Models & Speech Adapters
+- Multi-lingual fine-tuning adapters (Indic-BERT, Llama-3-Indic) and low-latency speech-to-text models (Whisper-v3-small) enabling Socratic dialogues in regional languages (Hindi, Tamil, Telugu, Kannada, Marathi, Bengali).
+
+---
+
+*End of System Architecture Specification v2.0*

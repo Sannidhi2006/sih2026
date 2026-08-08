@@ -1,0 +1,85 @@
+=== PLACEHOLDER LOCATIONS IN ARCHITECTURE.MD ===
+architecture.md:250: - Validates JSON/Protobuf files against strict structural schemas. Any structural missing key, placeholder string (e.g. `"TODO"`, `"dummy"`, `"TBD"`), or hash divergence causes immediate gate rejection.
+
+=== PROHIBITED TERM LOCATIONS ACROSS CORE DOCS ===
+
+--- PRD.md (V2 Appendix starts at line 330) ---
+  [MAIN BODY (V1)] Line 310: SKP -> ### 10.1 Web3 Tokenomics & SKP Protocol Specifications
+  [MAIN BODY (V1)] Line 311: SKP -> - **Skill Knowledge Provider (SKP) Token (`ISKPTokenomics.sol`)**: ERC-20 protocol utility token powering decentralized 
+  [MAIN BODY (V1)] Line 312: SKP -> - **SKP NFT Curricula (`ISkillKnowledgeProviderNFT.sol`)**: ERC-721 tokenization of open-source curricula allowing conte
+  [MAIN BODY (V1)] Line 316: Bittensor -> - **Bittensor Subnet 59 (Agent Arena)**: Decentralized RL subnet for competitive policy search and evaluation of System 
+  [MAIN BODY (V1)] Line 317: Bittensor -> - **Bittensor Subnet 42 (Masa Data Subnet)**: Decentralized web-scraping subnet feeding real-time technical documentatio
+  [MAIN BODY (V1)] Line 318: Gensyn -> - **Gensyn Verde RepOps & Proof-of-Learning ($\text{PoL}$)**: Deterministic execution wrappers verifying GPU gradient st
+  [MAIN BODY (V1)] Line 319: Learner Data DAO -> - **Learner Data DAO**: Decentralized data pooling mechanism allowing learners to pool differentially private anonymized
+  [MAIN BODY (V1)] Line 322: did:polygon -> - **Open Campus ID Federation (`IOpenCampusDIDRegistry.sol`)**: Decentralized identity resolution federating learner cre
+  [MAIN BODY (V1)] Line 322: did:ocid -> - **Open Campus ID Federation (`IOpenCampusDIDRegistry.sol`)**: Decentralized identity resolution federating learner cre
+  [MAIN BODY (V1)] Line 323: Human Passport -> - **Gitcoin / Human Passport Sybil Resistance**: Unique Humanity Score gating ($\text{Score} \ge 20.0$) preventing bot f
+
+--- TRD.md (V2 Appendix starts at line 362) ---
+  [MAIN BODY (V1)] Line 310: SKP -> #### 1. SKP Tokenomics Contract Interface (`ISKPTokenomics.sol`)
+  [MAIN BODY (V1)] Line 353: Bittensor -> - **Bittensor Subnet 59 (Agent Arena)**: Decentralized RL policy search math and reward formulas.
+  [MAIN BODY (V1)] Line 354: Bittensor -> - **Bittensor Subnet 42 (Masa Data Subnet)**: Real-time documentation scraping protocol schemas.
+  [MAIN BODY (V1)] Line 355: Gensyn -> - **Gensyn Verde RepOps**: Proof-of-Learning ($\text{PoL}$) deterministic execution wrappers verifying gradient updates 
+  [MAIN BODY (V1)] Line 356: Learner Data DAO -> - **Learner Data DAO**: Differential privacy ($\epsilon = 0.5, \delta = 10^{-6}$) data pooling algorithms and yield divi
+  [MAIN BODY (V1)] Line 357: did:polygon -> - **Open Campus ID DID Bridge**: `did:key`, `did:polygon`, and `did:ocid` resolution specs.
+  [MAIN BODY (V1)] Line 357: did:ocid -> - **Open Campus ID DID Bridge**: `did:key`, `did:polygon`, and `did:ocid` resolution specs.
+  [MAIN BODY (V1)] Line 358: Human Passport -> - **Gitcoin / Human Passport Sybil Resistance**: Unique Humanity Score ($\text{Score} \ge 20.0$) verification logic.
+
+--- architecture.md (V2 Appendix starts at line 481) ---
+  [APPENDIX (V2)] Line 487: Bittensor -> #### A1.1 Bittensor Subnet 59 (The Agent Arena) & Subnet 42
+  [APPENDIX (V2)] Line 495: Gensyn -> #### A2.1 Gensyn Verde RepOps Bitwise Determinism ($d_{\text{grad}} \le 10^{-5}$)
+  [APPENDIX (V2)] Line 496: Gensyn -> - Enforces the **Gensyn Verde RepOps** CUDA wrapper across heterogeneous worker GPUs (RTX 4090, A100, H100) to eliminate
+  [APPENDIX (V2)] Line 527: SKP -> #### A4.1 Web2.5 Value Capture & SKP Tokenomics ($\gamma_{\text{skp}} = 3.0\%$)
+  [APPENDIX (V2)] Line 529: SKP -> - Automated backend engine routes $3.0\%$ of revenue to market-buy SKP tokens for burn or curriculum creator royalties.
+  [APPENDIX (V2)] Line 531: Learner Data DAO -> #### A4.2 Smart Contract Escrows & Learner Data DAO
+  [APPENDIX (V2)] Line 533: Learner Data DAO -> - **Learner Data DAO**: Protocol paying quarterly token dividends to learners contributing anonymized training trajector
+  [APPENDIX (V2)] Line 539: Human Passport -> #### A5.1 Human Passport Protocol & Open Campus DIDs
+  [APPENDIX (V2)] Line 540: Human Passport -> - Gateway filters requests using Gitcoin / Human Passport Unique Humanity Score $\ge 20.0$, sandboxing low-score account
+  [APPENDIX (V2)] Line 541: did:polygon -> - Identity federation across Open Campus DIDs (`did:key`, `did:polygon`, `did:ocid`).
+  [APPENDIX (V2)] Line 541: did:ocid -> - Identity federation across Open Campus DIDs (`did:key`, `did:polygon`, `did:ocid`).
+
+--- Roadmap.md (V2 Appendix starts at line 178) ---
+  [MAIN BODY (V1)] Line 32: SKP -> │  - SKP Tokenomics & 3.0% Buyback/Burn  - Gensyn Verde RepOps & Bittensor Subnets (59/42)                   │
+  [MAIN BODY (V1)] Line 32: Bittensor -> │  - SKP Tokenomics & 3.0% Buyback/Burn  - Gensyn Verde RepOps & Bittensor Subnets (59/42)                   │
+  [MAIN BODY (V1)] Line 32: Gensyn -> │  - SKP Tokenomics & 3.0% Buyback/Burn  - Gensyn Verde RepOps & Bittensor Subnets (59/42)                   │
+  [MAIN BODY (V1)] Line 33: Learner Data DAO -> │  - Cross-Chain Employer Escrows        - Learner Data DAO, Open Campus ID & FHE Linear Probing               │
+  [APPENDIX (V2)] Line 182: SKP -> ### Section A.1: Skill Knowledge Provider (SKP) Tokenomics & Protocol Value Capture
+  [APPENDIX (V2)] Line 183: SKP -> - **Deferred Artifacts**: `ISkillKnowledgeProviderNFT.sol`, `ISKPTokenomics.sol`, ERC-1155 curriculum tokenization, $3.0
+  [APPENDIX (V2)] Line 191: Bittensor -> - **Deferred Artifacts**: Gensyn Verde RepOps Proof-of-Learning ($\text{PoL}$) gradient verification ($d_{\text{grad}} \
+  [APPENDIX (V2)] Line 191: Gensyn -> - **Deferred Artifacts**: Gensyn Verde RepOps Proof-of-Learning ($\text{PoL}$) gradient verification ($d_{\text{grad}} \
+  [APPENDIX (V2)] Line 195: Learner Data DAO -> - **Deferred Artifacts**: Open Campus ID DID Federation (`did:key`, `did:polygon`, `did:ocid`), Learner Data DAO telemet
+  [APPENDIX (V2)] Line 195: did:polygon -> - **Deferred Artifacts**: Open Campus ID DID Federation (`did:key`, `did:polygon`, `did:ocid`), Learner Data DAO telemet
+  [APPENDIX (V2)] Line 195: did:ocid -> - **Deferred Artifacts**: Open Campus ID DID Federation (`did:key`, `did:polygon`, `did:ocid`), Learner Data DAO telemet
+
+--- ToDo.md (V2 Appendix starts at line 220) ---
+  [MAIN BODY (V1)] Line 201: SKP -> - [ ] **Task V2.1: SKP NFT Tokenization & Protocol Royalty Contracts (D-V2.1)**
+  [MAIN BODY (V1)] Line 203: SKP -> - [ ] Build automated $3.0\%$ buyback/burn protocol fee routing mechanism ($\gamma_{\text{skp}} = 3.0\%$).
+  [MAIN BODY (V1)] Line 209: Bittensor -> - [ ] **Task V2.3: Gensyn Verde RepOps & Bittensor Subnet Integrations (D-V2.3)**
+  [MAIN BODY (V1)] Line 209: Gensyn -> - [ ] **Task V2.3: Gensyn Verde RepOps & Bittensor Subnet Integrations (D-V2.3)**
+  [MAIN BODY (V1)] Line 210: Gensyn -> - [ ] Implement Gensyn RepOps gradient divergence verifier ($d_{\text{grad}} \le 10^{-5}$).
+  [MAIN BODY (V1)] Line 211: Bittensor -> - [ ] Connect agent trajectory evolution to Bittensor Subnet 59 ("The Agent Arena") and web scraping to Subnet 42 ("Masa
+  [MAIN BODY (V1)] Line 213: Learner Data DAO -> - [ ] **Task V2.4: Learner Data DAO, Open Campus ID & FHE Probing (D-V2.4)**
+  [MAIN BODY (V1)] Line 214: Learner Data DAO -> - [ ] Build Learner Data DAO telemetry pooling and dividend distribution smart contract.
+  [MAIN BODY (V1)] Line 215: did:polygon -> - [ ] Implement Open Campus ID DID resolution (`did:key`, `did:polygon`, `did:ocid`).
+  [MAIN BODY (V1)] Line 215: did:ocid -> - [ ] Implement Open Campus ID DID resolution (`did:key`, `did:polygon`, `did:ocid`).
+
+--- State.md (V2 Appendix starts at line 97) ---
+  [MAIN BODY (V1)] Line 72: SKP -> | **SKP Tokenomics & SKP NFTs** | `DEFERRED_TO_V2` | V2 Appendix A.1 | Replaced in V1 by standard Stripe fiat SaaS billi
+  [MAIN BODY (V1)] Line 74: Gensyn -> | **Gensyn Verde RepOps PoL** | `DEFERRED_TO_V2` | V2 Appendix A.3 | Replaced in V1 by GCP managed GPU infrastructure fo
+  [MAIN BODY (V1)] Line 75: Bittensor -> | **Bittensor Subnets (SN59 & SN42)** | `DEFERRED_TO_V2` | V2 Appendix A.3 | Decentralized agent arena and web scraping 
+  [MAIN BODY (V1)] Line 76: Learner Data DAO -> | **Learner Data DAO** | `DEFERRED_TO_V2` | V2 Appendix A.4 | Telemetry pooling and data dividend distribution deferred 
+  [MAIN BODY (V1)] Line 88: Bittensor -> 3. **Blockchain & Tokenomics Relocation (R2)**: Removed all Web3, smart contract (`ISKPTokenomics.sol`, `EmployerEscrowV
+  [MAIN BODY (V1)] Line 88: Gensyn -> 3. **Blockchain & Tokenomics Relocation (R2)**: Removed all Web3, smart contract (`ISKPTokenomics.sol`, `EmployerEscrowV
+
+--- context.md (V2 Appendix starts at line 206) ---
+  [MAIN BODY (V1)] Line 170: Gensyn -> | `CLM-008` | Gensyn RepOps Deterministic PoL | Architecture Appendix A2 | Gensyn Whitepaper; CUDA Determinism Spec | **
+  [MAIN BODY (V1)] Line 171: Bittensor -> | `CLM-009` | Bittensor Subnet 59 Agent Arena | Architecture Appendix A1 | Bittensor Registry (SN59); Agent Arena Repo |
+  [MAIN BODY (V1)] Line 173: SKP -> | `CLM-011` | SKP Token Buyback & Employer Escrow | Architecture Appendix A4 | ERC-20 / Solana Anchor Escrow Specs | **D
+  [APPENDIX (V2)] Line 211: Bittensor -> - **Bittensor Subnet 59 (Agent Arena)**: Competitive AI agent trajectory evaluation and policy evolution.
+  [APPENDIX (V2)] Line 212: Bittensor -> - **Bittensor Subnet 42 (Masa Network)**: Real-time web scraping and social data crawling.
+  [APPENDIX (V2)] Line 213: Gensyn -> - **Gensyn Verde RepOps**: Bitwise-identical CUDA execution wrappers for Proof-of-Learning validation ($d_{\text{grad}} 
+  [APPENDIX (V2)] Line 223: SKP -> - **SKP Tokenomics ($\gamma_{\text{skp}} = 3.0\%$)**: Backend fiat API value capture engine routing $3.0\%$ of revenue t
+  [APPENDIX (V2)] Line 225: Learner Data DAO -> - **Learner Data DAO**: Dividend distribution engine for anonymized trajectory contributors (`ILearnerDataDAO.sol`).
+  [APPENDIX (V2)] Line 230: Human Passport -> - **Human Passport Protocol**: Gateway Sybil filtering enforcing Unique Humanity Score $\ge 20.0$, backed by 24h Redis s
+  [APPENDIX (V2)] Line 231: did:polygon -> - **Open Campus DIDs**: Decentralized identity federation (`did:key`, `did:polygon`, `did:ocid`).
+  [APPENDIX (V2)] Line 231: did:ocid -> - **Open Campus DIDs**: Decentralized identity federation (`did:key`, `did:polygon`, `did:ocid`).
