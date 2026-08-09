@@ -1,67 +1,73 @@
-# Handoff Report: R2 Cryptographic & Security Layer Enhancement
+# Handoff Report: Milestone 1 — R1 VRAM Budget vs. GPU Hardware Inconsistency
 
-**Author**: Explorer 1 (Cryptographic & Security Layer Specialist)  
-**Working Directory**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_1`  
-**Date**: 2026-08-07  
-**Handoff Type**: Hard Handoff (Task Complete)  
+**Agent**: Explorer Agent (`teamwork_preview_explorer_m1_1`)  
+**Date**: 2026-08-09  
+**Handoff Type**: Hard Handoff  
+**Target Files**: `TRD.md`, `architecture.md`, `State.md`, `PRD.md`  
 
 ---
 
 ## 1. Observation
 
-1. **Specification Baseline Documents**:
-   - `architecture.md` (v1.6.0 Baseline): §2 (ZKP & TEE Pipeline), §2.1 (Memory-Safe Unikernels), §2.2 (Nexus zkVM v3.0), §2.5 (TLSNotary), §3.6 (FHE Probing), §3.7 (PIR & ZKML Context Integrity).
-   - `PRD.md` (v1.5.0 Baseline): Feature 18 (F18.1 Unikernel TEE, F18.2 TLSNotary), Feature 21 (F21.1 PIR RAG, F21.2 ZKML Context Integrity, F21.3 FHE Linear Probing), Feature 22 (F22.1 Nexus zkVM v3.0).
-   - `TRD.md` (v1.5.0 Baseline): §1.1 (Component Matrix), §2.1 (Hardware Enclave Pipeline), §2.2 (Nexus zkVM Proving), §2.5 (TLSNotary MPC), §3.6 (NTKT & FHE Probing), §3.7 (PIR & ZKML RAG Integrity), §4.7 (TLSNotary Schema).
-   - `Roadmap.md` (v1.4.0 Baseline): Phase 1 (D1.1 Unikernel TEE, D1.3 Nexus zkVM, D1.4 PIR RAG), Phase 3 (D3.4 ZKML RAG Integrity), Phase 4 (D4.3 TLSNotary), Phase 7 (D7.2 FHE Probing).
-   - `State.md` (v1.6.0 Baseline): Subsystem 1 (TEE Memory-Safe Unikernels), Subsystem 4 (Nexus zkVM v3.0), Subsystem 17 (TLSNotary), Subsystem 19 (PIR & ZKML RAG Integrity), Subsystem 21 (FHE Linear Probing).
-   - `context.md` (v1.6.0 Baseline): Decision 1 (AMD SEV-SNP Unikernels), Decision 4 (Nexus zkVM v3.0), Decision 13/21 (FHE Linear Probing), Decision 14 (TLSNotary), Decision 20 (PIR RAG), Decision 21 (ZKML RAG Integrity).
+Direct examination of the 4 core documents (`TRD.md`, `architecture.md`, `State.md`, `PRD.md`) revealed the following exact line content and inconsistencies:
 
-2. **Core Artifact Created**:
-   - `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_1\analysis.md`: Contains complete technical blueprints, single-dollar $...$ LaTeX equations, Cairo 1.0 traits, Rust structs/functions, JSON schemas, API endpoints, and a 6-document mapping matrix.
+1. **TRD.md Line 55**:
+   - *Verbatim text*: `$$M_{\text{GPU\_total}} = 18.50 + 7.00 + 2.50 = 28.00 \text{ GB} \le 32.00 \text{ GB (Fits in 1x NVIDIA A10G 24GB [70B requires A100 80GB])}$$`
+   - *Observation*: The arithmetic sum $18.50 + 7.00 + 2.50 = 28.00 \text{ GB}$ is correct, but claiming $28.00 \text{ GB} \le 32.00 \text{ GB}$ and "Fits in 1x NVIDIA A10G 24GB" is a direct contradiction because an NVIDIA A10G has only 24 GB of VRAM ($28.00 > 24.00$).
+
+2. **architecture.md Line 354**:
+   - *Verbatim text*: `- **Target Model Sizing**: Qwen2.5-32B-Instruct-AWQ (~18.5–19.8 GB weight footprint). Leaves ~12–13 GB headroom in 32GB GPU instances (n2d-standard-8 or L4 24GB/48GB pools) for KV cache and execution state.`
+   - *Observation*: Contains 4 errors:
+     a) `"L4 24GB/48GB pools"` refers to a nonexistent product (NVIDIA L4 only exists in 24 GB).
+     b) `"n2d-standard-8"` is a GCP CPU VM type (AMD EPYC) used for TEE enclaves, not a GPU instance.
+     c) `"32GB GPU instances"` refers to a non-existent GPU instance tier.
+     d) Ignores that 28.00 GB total VRAM exceeds 24GB GPUs (L4 / A10G).
+
+3. **State.md Line 17 & Line 87**:
+   - *Verbatim text (Line 17)*: `Decoupled architecture: Qwen2.5-32B INT4 LLM inference running on standard GCP GPU pools (g2-standard-8), while Stwo M31 proof generation executes in GCP Confidential Space (AMD SEV-SNP TEE)...`
+   - *Verbatim text (Line 87)*: `Heavy inference (Qwen2.5-32B INT4) maps to standard GCP GPU pools (g2-standard-8), while TEE enclaves...`
+   - *Observation*: GCP `g2-standard-8` is a single 24GB L4 GPU instance. 32B model inference requires 28.00 GB VRAM, so `g2-standard-8` alone cannot host 32B model inference.
+
+4. **PRD.md Line 90**:
+   - *Verbatim text*: `| **SLA-01** | **Standard GPU LLM Streaming Latency** | $t_{\text{first\_token}} \le 750\text{ms}$ streaming target (NVIDIA L4/A100/H100) | $> 1160 \text{ milliseconds}$ |`
+   - *Observation*: Omits `A10G` in the parenthetical listing compared to lines 8, 29, 115, and 248.
 
 ---
 
 ## 2. Logic Chain
 
-1. **Requirement Analysis**:
-   - The user requested exact specification blueprints, JSON schemas, Cairo/Rust signatures, single-dollar $...$ LaTeX formulas, and API endpoints for Items 2, 3, 10, 16, 19, and 24, along with exact cross-document mapping across `architecture.md`, `PRD.md`, `TRD.md`, `Roadmap.md`, `State.md`, and `context.md`.
-
-2. **Blueprint Synthesis**:
-   - **Item 2 (TEE Memory-Safe Unikernels)**: Synthesized Gramine/MirageOS unikernel specs running on AMD SEV-SNP (`n2d-standard-8`), eliminating Linux kernel attack surface, enforcing `$PCR_0$` & `$SMT_{\text{active}} == \text{false}$` KMS policies, and binding attestation hash $\text{AttestationHash} = \text{Poseidon}(PCR_0^{\text{high}}, PCR_0^{\text{low}}, PCR_1, PCR_2, PCR_3, H(\text{WIF Token}))$ into Cairo public inputs.
-   - **Item 3 (TLSNotary Session Provenance)**: Formulated 3-party MPC protocol specs, garbled circuit key sharing $K_{\text{session}} = K_{\text{prover}} \oplus K_{\text{notary}}$, notarized transcript commitment $C_{\text{transcript}}$, selective redactions, ECDSA notary signature verification, and `tlsnotary_provenance_schema.json`.
-   - **Item 10 (PIR for Offloaded RAG)**: Designed SealPIR / OnionPIR BFV homomorphic query generation $\mathbf{c}_j = \text{BFV.Encrypt}_{pk}(\Delta \cdot e_{j, i_{\text{target}}})$ over $r \times c$ RAG chunk matrix, preserving learner search privacy against untrusted public cloud nodes.
-   - **Item 16 (Nexus zkVM v3.0 Compilation)**: Specified dual zk-proving architecture pairing Stwo M31 sub-second felt range micro-proofs with Nexus zkVM v3.0 RISC-V ELF execution trace folding ($U_{k+1} = U_k + r_k \cdot W_k$) for complex Rust logic.
-   - **Item 19 (FHE Linear Probing)**: Defined TFHE / Concrete homomorphic activation vector probes $\mathbf{c}_i = \text{TFHE.Enc}_{sk}(h_i)$, linear combination $c_{\text{out}, j} = \sum w_{j,i} \mathbf{c}_i \oplus b_j$, and Programmable Bootstrapping (PBS) for latent state scoring without decrypting hidden states.
-   - **Item 24 (ZKML STARK Verification of RAG Context)**: Formulated ZKML circuits asserting fixed-point Poincaré vector distance $d_{\mathbb{B}}(\mathbf{u}, \mathbf{v}) \le d_{\text{threshold}}$, Merkle membership $H(\text{Chunk}_i) \in \text{MerkleTree}(\text{IndexRoot})$, and prompt context commitment binding $\text{ContextCommitment} = \text{Poseidon}(H(\text{Chunk}_1) \parallel \dots \parallel H(\text{Chunk}_k))$.
-
-3. **Multi-Document Mapping**:
-   - Mapped all 6 items to exact section headers and deliverable codes in `architecture.md` (v1.6.0), `PRD.md` (v1.5.0), `TRD.md` (v1.5.0), `Roadmap.md` (v1.4.0), `State.md` (v1.6.0), and `context.md` (v1.6.0).
-
-4. **Zero Placeholder Compliance**:
-   - Confirmed all JSON schemas are syntactically valid JSON Draft 2020-12 schemas with regex patterns, enum values, and explicit types. Confirmed all math uses single-dollar $...$ LaTeX notation.
+1. **Step 1**: From TRD.md lines 50–54, total VRAM for `Qwen2.5-32B-Instruct-AWQ` is calculated as $M_{\text{weights\_total}} (18.50\text{ GB}) + M_{\text{KV\_cache}} (7.00\text{ GB}) + M_{\text{vLLM\_runtime}} (2.50\text{ GB}) = 28.00\text{ GB}$.
+2. **Step 2**: An NVIDIA A10G GPU has 24 GB VRAM. An NVIDIA L4 GPU has 24 GB VRAM (`g2-standard-8`). Since $28.00\text{ GB} > 24.00\text{ GB}$, 32B model inference cannot fit into a single 24 GB GPU instance.
+3. **Step 3**: The GPU hardware pool defined across all 4 documents contains: 24 GB GPUs (L4, A10G) and 80 GB GPUs (A100 80GB, H100 80GB).
+4. **Step 4**: Therefore, 32B model inference (28.00 GB total VRAM) requires an 80 GB GPU instance (such as 1x NVIDIA A100 80GB or 1x H100 80GB) from the pool or multi-GPU (e.g. 2x L4 24GB / 2x A10G 24GB), leaving ~52 GB headroom out of 80 GB.
+5. **Step 5**: 24 GB GPUs (L4 24GB / A10G 24GB / `g2-standard-8`) must be explicitly designated for lighter workloads, vector/embedding generation, speculative N-gram lookup, or multi-GPU nodes.
+6. **Step 6**: Nonexistent product references (`L4 48GB`, `n2d-standard-8 as GPU`, `32GB GPU`) and inconsistent pool listings must be surgically corrected while leaving all un-impacted formulas (such as 70B VRAM calculation of 57.00 GB on Line 57-62 of TRD.md) completely intact.
 
 ---
 
 ## 3. Caveats
 
-- **FHE Latent Probing Hardware Horizon**: As documented in `architecture.md` §15.4 and `analysis.md` §2.5, full FHE for LLM forward inference remains computationally unviable ($10,000\times+$ slowdown); FHE linear probing is restricted to shallow hidden state activation vector probes (Phase 7 / experimental watchlist), while TEE enclaves (AMD SEV-SNP) handle core model inference.
-- **PIR Memory Footprint**: SealPIR query expansion requires ~1.2MB of galois keys per query request; bandwidth optimization relies on batching RAG vector lookups.
+- **Scope Limits**: This investigation focused exclusively on GPU VRAM calculations, GPU hardware listings, and GPU pool references in `TRD.md`, `architecture.md`, `State.md`, and `PRD.md`.
+- **Implementation Scope**: As an Explorer agent, no direct modifications were made to the 4 core files. Surgical edit plans are provided in `analysis.md` and this handoff for execution by the Implementer agent.
 
 ---
 
 ## 4. Conclusion
 
-All 6 cryptographic and security layer enhancement items (Items 2, 3, 10, 16, 19, 24) are fully analyzed, mathematically specified, interfaced with Cairo 1.0 and Rust signatures, schema-validated, and mapped across all 6 core project specification documents in `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_1\analysis.md`. The design is 100% hardened, production-ready, and free of placeholders or stubs.
+The core documents contain mathematical and hardware classification errors regarding 32B model VRAM requirements vs. GPU pool hardware. 
+A surgical edit plan has been formulated for all 4 files:
+- **TRD.md Line 55**: Correct comparison to $\le 80.00 \text{ GB (Requires 1x NVIDIA A100 80GB or 1x H100 80GB, or Multi-GPU 2x L4 24GB / 2x A10G 24GB...)}$
+- **architecture.md Line 354 & Pool Listings**: Remove "L4 48GB", "n2d-standard-8 as GPU", "32GB GPU", and harmonize pool listings to `(NVIDIA L4 / A10G / A100 / H100)`.
+- **State.md Lines 17 & 87**: Clarify 80GB GPU pools (`a2-highgpu-1g` A100 80GB / H100 80GB) or multi-GPU for 32B model inference (28.00 GB VRAM), reserving `g2-standard-8` (24GB L4) for lighter workloads/embeddings/speculative lookup.
+- **PRD.md Line 90**: Harmonize SLA-01 GPU string to `(NVIDIA L4 / A10G / A100 / H100)`.
+
+Detailed analysis report is written to `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_1\analysis.md`.
 
 ---
 
 ## 5. Verification Method
 
-1. **File Inspection**:
-   - Inspect `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_1\analysis.md` for complete blueprints, formulas ($...$), Cairo/Rust signatures, JSON schemas, API endpoints, and mapping matrix.
-2. **Schema & Math Validation**:
-   - Validate JSON schemas using any standard JSON Schema Draft 2020-12 validator.
-   - Verify single-dollar $...$ LaTeX formatting across all mathematical equations in `analysis.md`.
-3. **Invalidation Conditions**:
-   - Any presence of `// TODO`, `unimplemented!()` stubs in schema definitions, or double-dollar `$$` LaTeX syntax invalidates compliance.
+To verify:
+1. View `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_1\analysis.md` for full line-by-line diffs and rationale.
+2. Inpect lines 50–55 in `TRD.md`, line 354 in `architecture.md`, lines 17 and 87 in `State.md`, and line 90 in `PRD.md`.
+3. Invalidation condition: If any text in `TRD.md` still asserts that 28.00 GB fits in a 24GB GPU or 32GB GPU, or if `architecture.md` still references "L4 48GB" or "n2d-standard-8" as a GPU, the fix is incomplete.

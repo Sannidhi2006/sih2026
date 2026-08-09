@@ -18,7 +18,7 @@
 | **Phase 3** | Multi-Agent LangGraph Engine, vLLM Speculative & Turing Novice | Weeks 8–11 | 4 | 0 | 0 | 4 | ⏳ Backlog |
 | **Phase 4** | pyKT Mastery Engine, ZPD Operationalization & Anti-Cheat Suite | Weeks 12–15 | 4 | 0 | 0 | 4 | ⏳ Backlog |
 | **Phase 5** | Symbolic Math Verification Engine & PDF Curriculum DAG | Weeks 16–19 | 3 | 0 | 0 | 3 | ⏳ Backlog |
-| **Phase 6** | Offline-First PWA Support & 256 kbps Low-Bandwidth Sync | Weeks 20–22 | 3 | 0 | 0 | 3 | ⏳ Backlog |
+| **Phase 6** | Single Adaptive PWA Dual-Tier & 256 kbps Low-Bandwidth Sync | Weeks 20–22 | 5 | 0 | 0 | 5 | ⏳ Backlog |
 | **Phase 7** | W3C VC / OB3.0 Envelopes, DigiLocker Setu & Stripe Fiat SaaS | Weeks 23–25 | 3 | 0 | 0 | 3 | ⏳ Backlog |
 | **Phase 8** | Efficacy Study Execution, Hard Verification Gates & Auditing | Weeks 26–28 | 3 | 0 | 0 | 3 | ⏳ Backlog |
 | **V2 Section**| Deferred Blockchain, Decentralized Compute & Smart Contracts | V2 Appendix | 4 | 0 | 0 | 4 | 🛑 Deferred V2 |
@@ -28,7 +28,7 @@
 ## 2. Phase 1: Decoupled TEE & GPU Infrastructure, Milvus Vector Store & Hyperbolic Projection Layer (Weeks 1–4)
 
 - [ ] **Task 1.1: Decoupled GPU & Confidential TEE Provisioning (D1.1)**
-  - [ ] Write Terraform automation scripts launching standard GCP GPU instances (`g2-standard-8` NVIDIA L4) for LLM inference.
+  - [ ] Write Terraform automation scripts launching standard GCP GPU instances (80GB A100/H100 or multi-GPU 2x L4 24GB for Qwen2.5-32B vLLM inference; single `g2-standard-8` L4 24GB for embeddings/lightweight tasks).
   - [ ] Write Terraform scripts launching GCP Confidential Space `n2d-standard-8` (32 GB) AMD SEV-SNP Confidential VMs for ZK proof generation.
   - [ ] Enforce hardware SMT disablement (`threads_per_core = 1`) inside TEE enclaves.
   - [ ] Compile minimal Gramine libOS / MirageOS unikernels with Intel/AMD CET Shadow Stacks enabled (`-fcf-protection=full`).
@@ -80,7 +80,7 @@
   - [ ] Verify flat $O(N)$ state write complexity scaling across 50+ turn sessions.
 
 - [ ] **Task 3.2: vLLM Speculative Decoding on GPU Pool (D3.2)**
-  - [ ] Deploy Qwen2.5-32B INT4 AWQ model on standard GCP GPU pool (`g2-standard-8`).
+  - [ ] Deploy Qwen2.5-32B INT4 AWQ model on standard GCP GPU pool (80GB A100/H100 or multi-GPU 2x L4 24GB).
   - [ ] Configure vLLM native Multi-Token Prediction (MTP) and N-gram prompt lookup decoding (`--speculative-model ngram`).
   - [ ] Verify $t_{\text{first\_token}} \le 1.0\text{s}$, prompt lookup acceptance rate $\alpha \ge 0.75$, and overall turn SLA $\le 1.8\text{s}$.
 
@@ -131,19 +131,27 @@
 
 ---
 
-## 7. Phase 6: Offline-First PWA Support & Low-Bandwidth Infrastructure (Weeks 20–22)
+## 7. Phase 6: Single Adaptive PWA Dual-Tier Support & Low-Bandwidth Infrastructure (Weeks 20–22)
 
 - [ ] **Task 6.1: Service Worker & IndexedDB Client Storage (D6.1)**
-  - [ ] Develop Progressive Web App (PWA) service worker caching curriculum nodes and local dialogue state.
-  - [ ] Integrate WASM SQLite / IndexedDB client database for offline interaction storage.
+  - [ ] Develop unified Workbox Service Worker caching DAG nodes and dialogue state.
+  - [ ] Integrate IndexedDB client database for offline interaction storage.
 
-- [ ] **Task 6.2: Low-Bandwidth RPC Protocol (256 kbps Budget) (D6.2)**
-  - [ ] Build Protobuf serialization & Brotli compression layer constraining turn payload size to $\le 8 \text{ KB}$.
+- [ ] **Task 6.2: Low-Bandwidth Transport Engine (256 kbps Budget) (D6.2)**
+  - [ ] Build Protobuf serialization constraining turn payload size to $\le 1.2 \text{ KB}$.
   - [ ] Test communication SLA under simulated 256 kbps cellular network throttling.
 
 - [ ] **Task 6.3: Resilient Offline Re-Synchronization Protocol (D6.3)**
-  - [ ] Implement offline interaction queue manager handling automatic background synchronization upon reconnection.
-  - [ ] Implement vector clock state conflict resolution for offline/online turn merging.
+  - [ ] Implement offline interaction queue manager executing background sync in $\le 2.0\text{s}$.
+
+- [ ] **Task 6.4: Dynamic Tier Detection Engine (D6.4)**
+  - [ ] Implement `NetworkInformation` API, Data Saver, and screen width evaluation hooks.
+  - [ ] Implement 1-click user override toggle syncing preference to `localStorage`.
+  - [ ] Configure Vite dynamic imports separating Mobile Lite ($\le 150\text{ KB}$) from Desktop Studio ($\sim 1.2\text{ MB}$).
+
+- [ ] **Task 6.5: Dual-Track CI Performance Gates (D6.5)**
+  - [ ] Setup Playwright & Lighthouse CI for Profile A (Mobile 256 kbps, JS payload assertion).
+  - [ ] Setup Playwright & Lighthouse CI for Profile B (Desktop WebGL 60FPS render test).
 
 ---
 
@@ -185,7 +193,7 @@
 | Priority | Task ID | Description | Target Deliverable | Lead Component |
 | :---: | :---: | :--- | :---: | :--- |
 | 🔴 P0 | `TASK-001` | Scaffold `src/` directory layout with Rust, Cairo 1.0, and Python package stubs | Foundation | Core Repo Structure |
-| 🔴 P0 | `TASK-002` | Author Terraform modules for GPU pool (`g2-standard-8`) & GCP Confidential Space (`n2d-standard-8`) | D1.1 | Decoupled Compute Infra |
+| 🔴 P0 | `TASK-002` | Author Terraform modules for GPU pools (80GB A100/H100 & 24GB L4/A10G) & GCP Confidential Space (`n2d-standard-8`) | D1.1 | Decoupled Compute Infra |
 | 🔴 P0 | `TASK-003` | Deploy Milvus vector database Docker container & author Python `Log₀` tangent mapping adapter | D1.2 | Milvus Vector Store |
 | 🔴 P0 | `TASK-004` | Setup StarkWare Stwo M31 CLI and build test Cairo 1.0 AIR felt boolean circuit | D1.3 | ZK-STARK Substrate |
 | 🟡 P1 | `TASK-005` | Implement GCP KMS PCR attestation binding and WIF token validation adapter | D1.4 | Attestation Engine |

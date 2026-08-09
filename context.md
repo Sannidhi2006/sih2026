@@ -100,6 +100,10 @@ Vector search utilizes a distributed **Milvus** vector database cluster paired w
 ### Decision 15: Small-N (N=40) RCT Efficacy Study Protocol
 - **Description**: Establishes a standardized experimental protocol adapted from SRI International (`docs/efficacy_study_protocol.md`) to evaluate Socratic AI tutoring gains, learning efficiency, metacognitive calibration error reduction, and persistence.
 
+### Decision 16: Single Adaptive PWA with Dynamic Tier Loading & Asymmetric Budgets
+- **Description**: Frontend is a unified codebase serving a Mobile Lite tier ($\le 150\text{ KB}$ gzip) for 256 kbps environments and lazily loading a Desktop Studio chunk ($\sim 1.2\text{ MB}$) based on multi-signal `NetworkInformation` API detection and user overrides.
+- **Offline Parity**: Both tiers share the identical IndexedDB `curriculum_dag_store` and sync via $\le 1.2\text{ KB}$ Protobuf deltas.
+
 ---
 
 ## 3. Internal Review Process Hardening & Governance (R11)
@@ -175,6 +179,7 @@ The Architectural Claim Register tracks all technical claims, their empirical ev
 | `CLM-013` | Symbolic Math Verification Engine | Architecture §5.5 / TRD §1.1 | CAS Oracles SymPy/Lean4/Wolfram (`docs/math_verification.md`) | **ACCEPTED** | V1 Baseline | 2026-08-08T18:30:00Z |
 | `CLM-014` | DPDP Consent Architecture | Architecture §6.4 / TRD §1.1 | India DPDP Act 2023 §9 (`docs/consent_architecture.md`) | **ACCEPTED** | V1 Baseline | 2026-08-08T18:30:00Z |
 | `CLM-015` | Efficacy Study Protocol | Architecture §8 / TRD §1.1 | SRI International AI Tutor Framework (`docs/efficacy_study_protocol.md`) | **ACCEPTED** | V1 Baseline | 2026-08-08T18:30:00Z |
+| `CLM-016` | Single Adaptive PWA Dual-Tier | Architecture §4 / Context §2 | NetworkInformation API; Vite dynamic import benchmarks | **ACCEPTED** | V1 Baseline | 2026-08-08T18:57:00Z |
 
 ---
 

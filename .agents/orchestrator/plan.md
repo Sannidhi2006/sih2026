@@ -1,63 +1,35 @@
-# Master Plan: SIH Project v2.0 Major Specification Cleanup & De-Risking
+# Master Plan: SIH Educational Platform Documentation Update (R1, R2, R3)
 
 ## Objective
-Execute the major specification cleanup and de-risk the Self-Sovereign Socratic Engine & Human Capital Economic Protocol (v2.0) across all 12 Requirements (R1-R12) and produce/update 11 document artifacts.
+Execute the documentation updates for SIH Educational Platform:
+1. R1: Fix VRAM Budget vs. GPU Hardware Inconsistency across `TRD.md`, `architecture.md`, `State.md`, and `PRD.md`.
+2. R2: Document Review Process Blind Spots as a Formal Analysis in `.agents/review_blind_spots_analysis.md`.
+3. R3: Convert Roadmap Phase Diagram in `Roadmap.md` from horizontal table layout to vertical stacked layout.
 
-## Phased Strategy
+## Phased Execution Strategy
 
-### Milestone 1: Standalone Specification Documents (R5, R6, R7, R8, R9b)
-Dispatch a Worker subagent to create:
-1. `docs/consent_architecture.md` (R5: DPDP Act 2023 compliance, parental consent, under-18 telemetry)
-2. `docs/pedagogical_spec.md` (R6 & R9b: 5 pedagogical sections + Anti-Cheat Eval Set of ~200 prompts taxonomy + 10-15 examples)
-3. `docs/math_verification.md` (R7: CAS symbolic verification oracle pipeline, SymPy/Lean 4/Wolfram, integration)
-4. `docs/efficacy_study_protocol.md` (R8: SRI Khanmigo style small-N 30-50 evaluation, statistical plan, IRB/ethics)
+### Phase 1: Exploration & Investigation
+Dispatch 3 Explorer agents in parallel:
+- **Explorer 1 (R1 VRAM/GPU)**: Inspect `TRD.md`, `architecture.md`, `State.md`, `PRD.md` to identify all line numbers, formulas, and references to VRAM budgets (28.00 GB), A10G 24GB claims, "L4 24GB/48GB", and GPU pool definitions.
+- **Explorer 2 (R2 Review Blind Spots)**: Inspect past review artifacts (`.agents/reviewer_v2`, `.agents/challenger_v2`, `.agents/auditor_v2`, `.agents/reviewer_recheck`, `.agents/challenger_recheck`), perform greps for "reject", check VRAM cross-check absence, and collect evidence for matrix.
+- **Explorer 3 (R3 Roadmap Diagram)**: Inspect lines 18-34 of `Roadmap.md` to analyze horizontal layout ASCII diagram, phase descriptions, week ranges, and V2 Appendix box.
 
-### Milestone 2: Product & Technical Specs Rewrites (R1, R2, R3, R4, R10)
-Dispatch a Worker subagent to update:
-1. `PRD.md` to v2.0:
-   - Decoupled TEE/GPU (H100 CC experimental, GPU inference in V1, TEE for proof/signing).
-   - Relocate ALL blockchain/tokenomics/Cairo/Bittensor/Gensyn/Data DAO to V2 Appendix. Stripe billing for V1. OAuth/DigiLocker identity only.
-   - Milvus + Hyperbolic projection layer.
-   - pyKT (DKT/AKT) primary mastery signal; NTKT scoped to Sycophantic Drift Score.
-   - Offline-first PWA architecture (256 kbps budget). Vernacular to V2 Appendix.
-2. `TRD.md` to v2.0:
-   - Technical formulas, memory budgets, decoupled TEE/GPU latency SLAs.
-   - Smart contracts & tokenomics formulas to V2 Appendix.
-   - Milvus vector database & hyperbolic projection specs.
-   - pyKT benchmark citations & NTKT Sycophantic Drift Score equations.
-   - Offline sync protocol and low-bandwidth spec.
+### Phase 2: Implementation & Creation
+Dispatch Worker agents based on Explorer findings:
+- **Worker 1 (R1 Fixes)**: Update `TRD.md`, `architecture.md`, `State.md`, `PRD.md` to mathematically align 28GB VRAM budget with 80GB GPU hardware (A100/H100), remove nonexistent L4 48GB references, and harmonize GPU pools.
+- **Worker 2 (R2 Analysis Doc)**: Create `.agents/review_blind_spots_analysis.md` with scope matrix, blind spot 1 & 2 analysis, file/line evidence, and scope expansion proposals.
+- **Worker 3 (R3 Roadmap Conversion)**: Re-layout `Roadmap.md` phase diagram from horizontal to vertical stacked structure while preserving all phase content and V2 Appendix box.
 
-### Milestone 3: Core Architecture & Governance Specs Rewrites (R1, R2, R3, R9a, R10, R11)
-Dispatch a Worker subagent to update:
-1. `architecture.md` to v2.0:
-   - Decoupled TEE/GPU architecture diagrams and data flows.
-   - Relocate all decentralized compute to V2 Appendix.
-   - Milvus vector database architecture + hyperbolic projection layer.
-   - Hard Verification Gates (R9a).
-   - Offline-first PWA architecture and sync protocol (R10).
-2. `context.md` to v2.0:
-   - Decision log updated to v2.0 choices.
-   - Internal Review Process Hardening (R11): claim register template (accepted / deferred / rejected), review criteria, escalation process.
-   - Relocate V1 blockchain mentions to V2 Appendix.
+### Phase 3: Verification & Quality Gate
+Dispatch verification subagents:
+- **Reviewer (`teamwork_preview_reviewer`)**: Verify cross-document consistency of GPU/VRAM terminology across all core docs and verify layout completeness.
+- **Challenger (`teamwork_preview_challenger`)**: Verify mathematical precision of VRAM budget vs hardware capacity, grep checks for zero "A10G 24GB" false fits, and vertical diagram completeness.
+- **Forensic Auditor (`teamwork_preview_auditor`)**: Perform forensic integrity audit across all updated files and `.agents/review_blind_spots_analysis.md`.
 
-### Milestone 4: Roadmap, Task & State Synchronization (R12)
-Dispatch a Worker subagent to update:
-1. `Roadmap.md` to v2.0:
-   - Defer blockchain phases (Phase 6, parts of 5 & 7 to V2).
-   - Add new phases for consent architecture, pedagogical validation, math verification, efficacy study, offline support, verification gates.
-2. `ToDo.md` to v2.0:
-   - Task list matched to v2.0 Roadmap.
-3. `State.md` to v2.0:
-   - System Readiness Index reset to reflect actual readiness (0% for unbuilt components).
-
-### Milestone 5: Verification & Quality Gate
-Dispatch subagents to audit:
-1. Reviewer (`teamwork_preview_reviewer`): Cross-document consistency check across all 11 files, zero leftover V1 blockchain terms in main bodies, version headers v2.0+.
-2. Challenger (`teamwork_preview_challenger`): Verify mathematical correctness, pyKT formulations, latency budgets, and anti-cheat taxonomy.
-3. Forensic Auditor (`teamwork_preview_auditor`): Forensic integrity verification across all 11 files.
-
-## Completion Criteria
-- 11 files exist and are fully populated.
-- Zero V1 blockchain/tokenomics terms in main bodies (relocated to V2 Appendices).
-- All technical accuracy, document quality, and consistency checks passed.
-- Forensic Auditor verdict CLEAN.
+## Acceptance Criteria
+- [ ] TRD.md VRAM comparison reflects A100/H100 80GB capacity for 28.00 GB total budget.
+- [ ] architecture.md, State.md, PRD.md are harmonized with zero "L4 48GB" references and consistent GPU pools.
+- [ ] Grep for "A10G 24GB" near 28GB budget yields zero false-fit claims.
+- [ ] `.agents/review_blind_spots_analysis.md` created with matrix, blind spots 1 & 2, evidence citations, and scope expansions.
+- [ ] `Roadmap.md` phase diagram is vertical, preserving all 8 phase names/weeks/topics and V2 Appendix box.
+- [ ] Multi-agent verification passed with CLEAN audit verdict.

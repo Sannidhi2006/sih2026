@@ -18,19 +18,94 @@ The Version 2.0 Implementation Roadmap structures system development into **8 se
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                     8-PHASE V1 IMPLEMENTATION ROADMAP                                       │
-├───────────────────┬───────────────────┬───────────────────┬───────────────────┬─────────┬─────────┬─────────┤
-│     PHASE 1       │     PHASE 2       │     PHASE 3       │     PHASE 4       │ PHASE 5 │ PHASE 6 │ PHASE 7 │ PHASE 8 │
-│ Decoupled TEE/GPU │ DPDP Consent      │ LangGraph Core,   │ pyKT Mastery      │ Symbolic│ Offline │ W3C VC, │ Efficacy│
-│ Infra, Milvus +   │ Architecture,     │ vLLM Speculative, │ Engine, ZPD &     │ Math    │ PWA 256k│ DigiLckr│ Study & │
-│ Hyperbolic Layer, │ Parental Consent, │ Turing Novice,    │ Anti-Cheat        │ Verification,│ Sync,│ Setu,   │ Hard Ver│
-│ Stwo M31 Prover   │ Under-18 Privacy  │ Redpanda Bus      │ Prompt Eval Set   │ PDF DAG │ Low-BW  │ Stripe  │ Gates   │
-└───────────────────┴───────────────────┴───────────────────┴───────────────────┴─────────┴─────────┴─────────┘
-                                                  │
-                                                  ▼
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 1: Decoupled TEE & GPU Infrastructure, Milvus & Hyperbolic Layer (Weeks 1 – 4)                        │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • Decoupled TEE/GPU Infra (GCP GPU Pools + GCP Confidential Space AMD SEV-SNP TEE)                          │
+│ • Milvus Vector Store & Hyperbolic Projection Preprocessing Layer (Log₀ Tangent Mapping & Norm Storage)     │
+│ • Stwo M31 zk-STARK Prover (p = 2³¹ - 1, felt boolean range assertions, AVX-512 SIMD)                       │
+│ • TEE Attestation & TPM 2.0 PCR0-PCR3 Binding Engine                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 2: DPDP Consent Architecture & Learner Privacy Management (Weeks 5 – 7)                              │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • DPDP Act 2023 Consent Architecture & Purpose-Bound Consent Ledger                                         │
+│ • Verifiable Parental Consent (VPC) & Dual-Auth OTP/DigiLocker Identity for Under-18 Learners               │
+│ • Under-18 Privacy & Differential Privacy Noise Insertion (ε = 0.5, δ = 10⁻⁶) on Minor Logs                 │
+│ • Instant Data Revocation Service & Cryptographic Audit Trail                                               │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 3: Multi-Agent Engine, vLLM Speculative Inference & Socratic Scaffolding (Weeks 8 – 11)                │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • LangGraph Core Cyclic Framework with DeltaChannels (ΔChannels ≥ 1.2, flat O(N) memory writes)             │
+│ • vLLM Speculative Decoding Engine (Qwen2.5-32B INT4, MTP / N-gram Prompt Lookup, sub-second latency)       │
+│ • Lobotomized Turing Novice Persona (Feynman Reverse-Teaching, Stubbornness σ ∈ [0.1, 0.9])                 │
+│ • Redpanda C++ Telemetry Event Bus & Async Double-Buffered Red Team Queue (≤ 300ms)                          │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 4: Pedagogical Spec Validation, pyKT Mastery Engine & Anti-Cheat Suite (Weeks 12 – 15)               │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • pyKT Deep Knowledge Tracing Integration (DKT / AKT Models, Real-Time P(L_t) Skill Mastery)               │
+│ • Dialogue-Native NTKT & Sycophantic Drift Score (SDS_t ∈ [0, 1])                                           │
+│ • ZPD Operationalization Engine (Cognitive Friction Bounds ϕ ∈ [0.45, 0.65], Failure-Mode Taxonomy)         │
+│ • Anti-Cheat Prompt Evaluation Suite (~200 Adversarial Prompts across 8 Attack Categories)                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 5: Symbolic Math Verification Integration & Curriculum DAG Generator (Weeks 16 – 19)                │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • Symbolic CAS Verification Pipeline (SymPy Oracle + Lean 4 Formal Prover Bindings, ≤ 500ms)                │
+│ • Multimodal PDF-to-Curriculum DAG Generator (LayoutLMv3, PyMuPDF, Kahn's Acyclicity Check O(V+E))         │
+│ • Epistemic RAG Citation & Factuality Defense (Strict Grounding against Milvus Textbooks, 100% Coverage)    │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 6: Offline-First PWA Support & Low-Bandwidth Infrastructure (Weeks 20 – 22)                          │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • Service Worker & IndexedDB Client Storage Engine                                                          │
+│ • Low-Bandwidth RPC Transport Protocol (Protobuf Compression, ≤ 1.2 KB turn payload for 256 kbps)          │
+│ • Resilient Offline Re-Synchronization Protocol (Background sync queue ≤ 2.0s upon reconnect)               │
+│ • Dynamic Tier Detection Engine (Mobile Lite ≤ 150 KB vs Desktop Studio ~ 1.2 MB)                          │
+│ • Dual-Track CI Performance Gates (Playwright & Lighthouse CI Profile A & B)                                │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 7: Credential Envelope, Identity Federation & DigiLocker Setu Gateway (Weeks 23 – 25)                │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • W3C Verifiable Credentials (VC v2.0) & Open Badges 3.0 Payload Engine (Stwo M31 proof wrapping)           │
+│ • DigiLocker API Setu Gateway (700M+ Student APAAR IDs, HMAC-SHA256 authenticated webhooks)                 │
+│ • Stripe Fiat SaaS Monetization Gateway (Subscriptions, usage billing, recruiter API keys)                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 8: Efficacy Study Execution, Verification Gates & System Auditing (Weeks 26 – 28)                    │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • SRI-Style Small-N (30–50 Student) Efficacy Study Harness (Normalized Gain g ≥ 0.35, Cohen's d ≥ 0.60)     │
+│ • Hard Verification Gates Subsystem (verify_files_exist.py & SHA-256 verify_content_hashes.py)             │
+│ • Dual-Track 5-Tier Final System Integration Audit (Tiers 1–4 Opaque-box + Tier 5 White-box security)       │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                   │
+                                                   ▼
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                   V2 APPENDIX (DEFERRED FEATURES)                                           │
-│  - SKP Tokenomics & 3.0% Buyback/Burn  - Gensyn Verde RepOps & Bittensor Subnets (59/42)                   │
-│  - Cross-Chain Employer Escrows        - Learner Data DAO, Open Campus ID & FHE Linear Probing               │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ • Section A.1: SKP Tokenomics & Protocol Value Capture (3.0% Buyback/Burn, 10,000 TOKEN Staking)           │
+│ • Section A.2: Cross-Chain Employer Escrows (EVM Polygon/Ethereum, Solana Anchor, Aptos Move)               │
+│ • Section A.3: Decentralized Compute & RL Evolution (Gensyn Verde RepOps PoL, Bittensor Subnets 59 & 42)     │
+│ • Section A.4: Advanced Web3 Identity, Data DAO & FHE Probing (Open Campus ID, FHE Probing, TLSNotary)      │
 └─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -130,14 +205,16 @@ Integrate a computer algebra system (CAS) symbolic math verification pipeline (*
 Deploy an **Offline-First Progressive Web App (PWA)** architecture enabling continuous local interaction caching, client-side state execution, compressed delta sync, and reliable operation within a strict **256 kbps low-bandwidth budget**.
 
 ### 6.2 Deliverables
-- **D6.1 Service Worker & Client Storage Engine**: PWA service worker with IndexedDB / WASM SQLite storage caching curriculum nodes, offline dialogue turns, and local pyKT model parameters on client devices.
-- **D6.2 Low-Bandwidth Transport Engine**: High-compression RPC protocol utilizing Protocol Buffers and Brotli compression, constraining per-turn payload size to $\le 8 \text{ KB}$ to guarantee performance over 256 kbps cellular connections.
-- **D6.3 Resilient Offline Re-Synchronization Protocol**: Offline interaction queue manager executing background sync when network connectivity is restored, resolving state conflicts via vector clocks and deterministic state merging.
+- **D6.1 Service Worker & Client Storage Engine**: PWA service worker with IndexedDB storage caching curriculum nodes and offline dialogue turns on client devices.
+- **D6.2 Low-Bandwidth Transport Engine**: High-compression RPC protocol utilizing Protocol Buffers, constraining per-turn payload size to $\le 1.2 \text{ KB}$ to guarantee performance over 256 kbps cellular connections.
+- **D6.3 Resilient Offline Re-Synchronization Protocol**: Offline interaction queue manager executing background sync when network connectivity is restored, syncing $\le 2.0\text{s}$.
+- **D6.4 Dynamic Tier Detection Engine**: NetworkInformation API hooks, screen width detectors, and a 1-click user override toggle to conditionally lazy-load the Desktop Studio chunk ($\sim 1.2\text{ MB}$) vs Mobile Lite shell ($\le 150\text{ KB}$).
+- **D6.5 Dual-Track CI Performance Gates**: Playwright & Lighthouse CI setup enforcing Profile A (Mobile 256 kbps, JS payload assertion) and Profile B (Desktop WebGL 60FPS render test).
 
 ### 6.3 Phase 6 Acceptance Tests
-1. **Offline Mode Functional Test**: Disconnect client network interface during Socratic dialogue session. Verify learner can complete 10 offline turns using cached client state and IndexedDB storage.
-2. **256 kbps Bandwidth SLA Test**: Throttle network link to 256 kbps with 200ms latency. Verify turn transmission completes in $\le 1.2$ seconds and payload size is $\le 8 \text{ KB}$.
-3. **Background Sync Reconnection Test**: Queue 5 offline interaction turns, then restore network link. Confirm background sync successfully syncs state to server without data loss or duplicate turns.
+1. **Offline Mode Functional Test**: Disconnect client network interface. Verify learner can complete offline turns using cached DAG nodes and sync via Protobuf deltas in $\le 2.0\text{s}$ upon reconnect.
+2. **256 kbps Asymmetric Bandwidth SLA Test**: Throttle network link to 256 kbps (Mobile Profile A). Verify initial JS payload is $\le 150\text{ KB}$ and turn payload is $\le 1.2\text{ KB}$.
+3. **Dynamic Tier Switching Test**: Simulate `navigator.connection.effectiveType = '4g'` and screen width $>1024\text{px}$. Verify dynamic import of the `desktop-studio.chunk.js`. Switch to `saveData=true` and verify fallback to Lite mode.
 
 ---
 

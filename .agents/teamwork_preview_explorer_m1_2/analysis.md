@@ -1,677 +1,302 @@
-# Technical Analysis: R3 Hyperbolic Graph & Knowledge Tracing Engine
+# Formal Analysis Report: R2 Review Process Blind Spots & Evidence Gathering
 
-**Author**: Explorer 2 (Hyperbolic Graph & Knowledge Tracing Specialist)  
-**Working Directory**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_2`  
-**Date**: 2026-08-07  
-**Status**: Completed Specification & Engineering Analysis  
-
----
-
-## Executive Summary
-
-This report provides the complete architectural, mathematical, and schema specification for the **R3 Hyperbolic Graph & Knowledge Tracing Engine**, comprising six core subsystem upgrades:
-
-1. **Item 1: HyperspaceDB/HyEm Indexing** — Native hyperbolic vector DB replacing Neo4j custom Float64 Poincaré UDFs.
-2. **Item 4: Hamming Binary Hyperbolic Embeddings ($\mathbb{H}_b^n$)** — Bitwise quantized hyperbolic embeddings reducing memory footprint by $32\times$.
-3. **Item 7: NTKT + Agentic BKT Fusion** — Next Token Knowledge Tracing perplexity fused with 3-agent verifier Bayesian Knowledge Tracing.
-4. **Item 18: Lock-Free Asynchronous UA-MCTS** — Concurrent, lock-free Uncertainty-Aware Monte Carlo Tree Search trajectory planning.
-5. **Item 21: PDF-to-Curriculum DAG Parsing** — Automated PDF document ingestion into prerequisite skill DAGs in HyperspaceDB.
-6. **Item 23: Federated Learning for Misconception Clustering** — Differential privacy SecAgg clustering of emerging learner misconceptions across nodes.
-
-All mathematical formulas use strict single-dollar $...$ LaTeX syntax, and all schemas are production-ready with zero placeholders or dummy stubs.
+**Author**: Explorer Agent (`teamwork_preview_explorer_m1_2`)  
+**Milestone**: M2 (R2 Review Process Blind Spots Formal Analysis)  
+**Date**: 2026-08-09  
+**Target Output Files**:
+- `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_2\analysis.md`
+- `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\review_blind_spots_analysis.md`
+- `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\teamwork_preview_explorer_m1_2\handoff.md`
 
 ---
 
-## 1. Item 1: HyperspaceDB / HyEm Native Hyperbolic Indexing
+## 1. Executive Summary & Scope Definition
 
-### 1.1 Architectural Blueprint
-HyperspaceDB replaces Neo4j Enterprise vector search workloads by providing a native hyperbolic graph-vector indexing engine (HyEm). Unlike Euclidean vector stores projected onto Poincaré disks, HyEm operates natively inside the Poincaré ball $\mathbb{B}^n$ and Lorentz hyperboloid $\mathbb{L}^n$ models. It implements lock-free concurrent vector reads via `ArcSwap` and Merkle Tree Delta Synchronization for low-latency state propagation across TEE nodes.
+### 1.1 Objective & Context
+This document presents a formal, evidence-backed analysis of systemic blind spots identified in past specification review rounds across the `.agents/` workspace. Specifically, it inspects five v2 review artifact sets (`reviewer_v2`, `challenger_v2`, `auditor_v2`, `reviewer_recheck`, and `challenger_recheck`, including their corresponding preview execution directories).
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                           HYPERSPACEDB / HYEM INDEXING ARCHITECTURE                    │
-├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                         │
-│  ┌─────────────────────────┐   Poincaré Embeddings   ┌──────────────────────────────┐   │
-│  │ Learner Query / Skill   ├────────────────────────►│ HyEm Logarithmic Indexer     │   │
-│  │ Context (3072D)         │                         │ (Native Poincaré Tree Search)│   │
-│  └─────────────────────────┘                         └──────────────┬───────────────┘   │
-│                                                                     │                   │
-│                                                                     ▼                   │
-│  ┌─────────────────────────┐   Merkle Delta Sync     ┌──────────────────────────────┐   │
-│  │ RocksDB Encrypted TEE   │◄────────────────────────┤ ArcSwap Lock-Free Read Pool  │   │
-│  │ Storage Engine          │                         │ (0.9999999 Norm Bounded)     │   │
-│  └─────────────────────────┘                         └──────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────┘
-```
+While the v2 review process succeeded in detecting isolated mathematical errors, Poincaré metric formula distortions, latency table summation discrepancies, SymPy CAS syntax bugs, and legacy V1 terminology leaks, it exhibited **two critical, systemic blind spots** that allowed fundamental physical and strategic flaws to pass into production-approved baselines:
+1. **Blind Spot 1: Absence of Hardware Budget & Resource Limit Cross-Checking**: None of the five review rounds cross-checked computed VRAM allocations against actual GPU hardware limits. Consequently, a mathematically impossible assertion—that a $28.00\text{ GB}$ total VRAM workload fits inside a $24\text{ GB}$ NVIDIA A10G GPU—passed all five review gates completely undetected.
+2. **Blind Spot 2: Total Absence of Strategic & Architectural Rejection**: Across all five v2 review artifact sets, the word "reject" appears **zero times** in verdicts or findings. All findings were restricted to internal mathematical or syntactical micro-remediations. Reviewers failed to exercise strategic judgment or challenge foundational choices (e.g., vector database selection, reward function weighting, or GPU cluster cost-efficiency).
 
-### 1.2 Mathematical Formulation
-The native Poincaré distance $d_{\mathbb{B}}(\mathbf{u}, \mathbf{v})$ for vectors $\mathbf{u}, \mathbf{v} \in \mathbb{B}^n$ with boundary norm constraint $\|\mathbf{u}\| \le 1 - 10^{-7}$ is:
+### 1.2 Summary Matrix of Investigated Review Artifacts
 
-$d_{\mathbb{B}}(\mathbf{u}, \mathbf{v}) = \text{arcosh}\left(1 + 2 \frac{\|\mathbf{u} - \mathbf{v}\|^2}{(1 - \|\mathbf{u}\|^2)(1 - \|\mathbf{v}\|^2)}\right)$
-
-The Merkle Tree Delta Sync root hash verification for node state $S$ across TEE nodes is evaluated as:
-
-$H_{\text{root}} = \text{SHA256}\left(H_{\text{left}} \mathbin{\Vert} H_{\text{right}} \mathbin{\Vert} \text{MerkleState}\right)$
-
-### 1.3 Database Schemas & DDL
-**HyperspaceDB Native Rust/JSON DDL Configuration**:
-```json
-{
-  "index_name": "hyperspace_skill_ontology",
-  "metric_space": "PoincareBall",
-  "dimension": 3072,
-  "norm_clipping_bound": 0.9999999,
-  "concurrency_engine": "ArcSwapLockFree",
-  "delta_sync_protocol": "MerkleTreeV2",
-  "storage_backend": "RocksDB_TEE_Encrypted",
-  "max_elements": 10000000,
-  "ef_construction": 200,
-  "m_neighbors": 32
-}
-```
-
-**Neo4j Projection Cypher DDL (Metadata Bridge)**:
-```cypher
-CREATE CONSTRAINT skill_node_id IF NOT EXISTS FOR (s:SkillNode) REQUIRE s.id IS UNIQUE;
-CREATE INDEX skill_hyperspace_ref IF NOT EXISTS FOR (s:SkillNode) ON (s.hyperspace_vector_id);
-```
-
-### 1.4 JSON Schema
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HyperspaceDBNodeIndexingSpec",
-  "type": "object",
-  "properties": {
-    "node_id": { "type": "string", "format": "uuid" },
-    "skill_code": { "type": "string", "pattern": "^[A-Z0-9_-]{3,64}$" },
-    "poincare_vector": {
-      "type": "array",
-      "items": { "type": "number" },
-      "minItems": 3072,
-      "maxItems": 3072
-    },
-    "norm_val": { "type": "number", "maximum": 0.9999999 },
-    "merkle_leaf_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
-  },
-  "required": ["node_id", "skill_code", "poincare_vector", "norm_val", "merkle_leaf_hash"],
-  "additionalProperties": false
-}
-```
-
-### 1.5 API Contract
-`POST /api/v1/ontology/hyperbolic/search`  
-**Headers**: `Content-Type: application/json`, `X-TEE-Attestation-Token: <JWT>`  
-**Request Body**:
-```json
-{
-  "query_vector": [0.0123, -0.0456, 0.1892],
-  "top_k": 10,
-  "max_poincare_distance": 2.5
-}
-```
-**Response Body (200 OK)**:
-```json
-{
-  "matches": [
-    {
-      "node_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
-      "skill_code": "MATH_CALCULUS_INTEGRATION_BY_PARTS",
-      "poincare_distance": 0.4215,
-      "merkle_root_verified": true
-    }
-  ],
-  "search_latency_ms": 1.42
-}
-```
-
-### 1.6 Document Section Mapping
-- `architecture.md` (v1.6.0): §3 (Continuous Ontology Engine & Hyperbolic Graph Indexing)
-- `PRD.md` (v1.5.0): Section 4 (Feature F4 & F19.1 Native HyperspaceDB Vector Search)
-- `TRD.md` (v1.5.0): §1.1 (Core Component Matrix) & §3.2 (HyperspaceDB / HyEm Indexing)
-- `Roadmap.md` (v1.4.0): Phase 3 (Ontology Engine & Native Indexer Migration)
-- `State.md` (v1.6.0): Section 1 (Subsystem Module 3: HyperspaceDB & HyEm [F4, F19])
-- `context.md` (v1.6.0): Section 2 (Decision 2 & Decision 13)
+| Review Artifact Set | Target Folder & Primary Reports | Scope Evaluated by Artifact | Critical Blind Spot Identified |
+| :--- | :--- | :--- | :--- |
+| **1. Reviewer V2** | `.agents/reviewer_v2/` (`review_report.md`, `handoff.md`) | Document completeness, v2.0 headers, pyKT/NTKT coverage, secondary spec integration (`math_verification`, `consent_architecture`, `efficacy_study`). | Missed $28.00\text{ GB} > 24\text{ GB}$ VRAM hardware violation in `TRD.md:55`; zero strategic challenge to core architecture. |
+| **2. Challenger V2** | `.agents/challenger_v2/` (`challenge_report.md`, `handoff.md`) | Poincaré metric math ($15.87\%$ error in `arch:176`), latency SLA sums ($1220\text{ ms}$ vs $1200\text{ ms}$), SymPy CAS parser exceptions (`SyntaxError`, `TypeError`), Hedges' $g$ ($n=40$). | Checked math formulas in isolation; failed to cross-check VRAM output ($28\text{ GB}$) against GPU hardware specs ($24\text{ GB}$). |
+| **3. Auditor V2** | `.agents/auditor_v2/` (`audit_report.md`, `handoff.md`) | File existence (11/11 files), zero placeholder check (`TBD`, `TODO`), V1 legacy terms isolation in V2 Appendices. | Audited superficial structural headers and metadata; zero verification of hardware constraints or domain logic. |
+| **4. Reviewer Recheck** | `.agents/reviewer_recheck/` (`review_report.md`, `handoff.md`) | Verified remediation of v2 findings (pyKT added to `arch:384`, latency SLA aligned to $1200\text{ ms}/1800\text{ ms}$). | Re-approved baseline while hardware VRAM overflow ($28.00\text{ GB} > 24\text{ GB}$) remained uncorrected. |
+| **5. Challenger Recheck** | `.agents/challenger_recheck/` (`challenge_report.md`, `handoff.md`) | Empirical re-testing of Poincaré $\text{Exp}_0$ roundtrip ($2.78 \times 10^{-17}$ epsilon), latency sums ($1200\text{ ms}$), SymPy LaTeX fallback, Hedges' $g$. | Empirical scripts tested pure math in Python; zero automated or manual checks against GPU hardware menus. |
 
 ---
 
-## 2. Item 4: Hamming Binary Hyperbolic Embeddings ($\mathbb{H}_b^n$)
+## 2. Systemic Evidence Gathering & Grep Analysis
 
-### 2.1 Architectural Blueprint
-Continuous 3072-dimensional Float32 Poincaré vectors are quantized into 3072-bit binary strings ($\mathbb{H}_b^n$). By replacing floating-point hyperbolic operations with bitwise `XOR` ($\oplus$) and SIMD hardware population counts (`_mm256_popcnt_u64`), RAM requirements are reduced by $32\times$ (from 12,288 bytes to 384 bytes per embedding), enabling fast in-memory candidate retrieval inside TEE RAM.
+### 2.1 Grep Methodology & Verifiable Hit Count
+A comprehensive grep search was conducted across all `.agents/` review directories for the search term `"reject"` (case-insensitive). The audit specifically examined report markdown files (`review_report.md`, `challenge_report.md`, `audit_report.md`, `handoff.md`, `evaluation_report.md`, `forensic_audit_report.md`, `review.md`, `challenge.md`) across the five target review roles.
 
-### 2.2 Mathematical Formulation
-The continuous-to-binary hyperbolic quantization function $Q: \mathbb{B}^n \to \mathbb{H}_b^n$ is defined for coordinate $i$ as:
-
-$b_i = \text{sign}(u_i) = \begin{cases} 1 & \text{if } u_i \ge 0 \\ 0 & \text{if } u_i < 0 \end{cases} \quad \text{for } i = 1, \dots, n$
-
-The Hamming Hyperbolic Distance $d_{\mathbb{H}_b}(\mathbf{x}, \mathbf{y})$ between binary hyperbolic vectors $\mathbf{x}, \mathbf{y} \in \{0, 1\}^n$ is evaluated as:
-
-$d_{\mathbb{H}_b}(\mathbf{x}, \mathbf{y}) = 2 \cdot \text{arctanh}\left(\sqrt{\frac{\text{popcount}(\mathbf{x} \oplus \mathbf{y})}{n}}\right)$
-
-Hardware SIMD `popcount` evaluation across 64-bit limbs $x_k, y_k$:
-
-$\text{popcount}(\mathbf{x} \oplus \mathbf{y}) = \sum_{k=1}^{n/64} \text{\_mm256\_popcnt\_u64}(x_k \oplus y_k)$
-
-### 2.3 Database Schemas & DDL
-**HyperspaceDB Binary Hyperbolic DDL Table**:
-```sql
-CREATE TABLE binary_hyperbolic_embeddings (
-    node_id UUID PRIMARY KEY,
-    skill_code VARCHAR(64) NOT NULL UNIQUE,
-    binary_vector BIT(3072) NOT NULL,
-    norm_scale FLOAT64 NOT NULL CHECK (norm_scale < 1.0),
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-CREATE INDEX idx_binary_hamming ON binary_hyperbolic_embeddings USING bit_hamming (binary_vector);
+```powershell
+# Command Executed across workspace
+grep_search Query="reject" CaseInsensitive=true SearchPath=".agents/"
 ```
 
-### 2.4 JSON Schema
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HammingBinaryHyperbolicEmbeddingSpec",
-  "type": "object",
-  "properties": {
-    "node_id": { "type": "string", "format": "uuid" },
-    "binary_hex_string": { "type": "string", "pattern": "^[A-Fa-f0-9]{768}$" },
-    "bit_dimension": { "type": "integer", "const": 3072 },
-    "norm_scale": { "type": "number", "maximum": 0.9999999 }
-  },
-  "required": ["node_id", "binary_hex_string", "bit_dimension", "norm_scale"],
-  "additionalProperties": false
-}
-```
+#### Exact Grep Hit Count Breakdown:
 
-### 2.5 API Contract
-`POST /api/v1/ontology/binary-hyperbolic/quantize`  
-**Headers**: `Content-Type: application/json`  
-**Request Body**:
-```json
-{
-  "continuous_vector": [0.45, -0.12, 0.89],
-  "dimension": 3072
-}
-```
-**Response Body (200 OK)**:
-```json
-{
-  "binary_hex_string": "A3F8...01C9",
-  "compression_ratio": 32.0,
-  "hamming_distance_scale": 0.1428
-}
-```
+1. **`.agents/reviewer_v2/`** (and `teamwork_preview_reviewer_m2m3_1`, `teamwork_preview_reviewer_m2m3_2`): **0 hits** in review reports.
+2. **`.agents/challenger_v2/`** (and `teamwork_preview_challenger_m2m3_1`, `teamwork_preview_challenger_m2m3_2`): **0 hits** in review reports. (Note: 1 hit in test script log `test_area4_decay_poti_edge_cases.py:67` printing `"TRD JSON schema rejects any score > 1.0"`).
+3. **`.agents/auditor_v2/`** (and `teamwork_preview_auditor_m2m3_1`): **0 hits** in review reports.
+4. **`.agents/reviewer_recheck/`** (and `teamwork_preview_reviewer_m5_1`): **0 hits** in review reports. (Note: 1 hit in preview folder `teamwork_preview_reviewer_m5_2/review.md:5` stating `Verdict: REJECTED (REQUEST_CHANGES)` due to missing pyKT text, but zero strategic rejections of architecture).
+5. **`.agents/challenger_recheck/`** (and `teamwork_preview_challenger_m5_1`): **0 hits** in review reports. (Note: hits in `teamwork_preview_challenger_m5_2/checker_output.txt` cite historical M1 Proposal 1 rejection notes).
 
-### 2.6 Document Section Mapping
-- `architecture.md` (v1.6.0): §3.3 (Binary Hyperbolic Embeddings & Hamming Metric Space)
-- `PRD.md` (v1.5.0): Section 4 (Feature F4 & F19.2 Binary Hyperbolic Embeddings)
-- `TRD.md` (v1.5.0): §3.3 (Binary Hyperbolic Vector Quantization & Hamming Metrics)
-- `Roadmap.md` (v1.4.0): Phase 3 (Ontology Engine & Vector Quantization)
-- `State.md` (v1.6.0): Section 1 (Subsystem Module 3: HyperspaceDB & HyEm [F4, F19])
-- `context.md` (v1.6.0): Section 2 (Decision 2)
+### 2.2 Analysis of Historical Rejection Context
+In earlier Milestone 1 (R1 Proposal Evaluation) phases, the term "reject" was heavily utilized when evaluating external vendor proposals (e.g., rejecting Proposal 1: Neo4j to RuVector migration due to PoC status, and rejecting Proposal 11: Universal Basic Capital / DeFi Micro-Lending due to financial contagion risk):
+- `.agents/auditor_1/proposal_audit.py` Lines 30, 31, 35, 36, 83, 84
+- `.agents/challenger_2/challenge.md` Lines 28, 30, 41, 46, 47, 157, 158
+- `.agents/explorer_m1_1/analysis.md` Lines 24, 104, 185
+- `.agents/explorer_m1_2/analysis.md` Lines 28, 159, 195, 205
+
+However, once the v2 specification review pipeline commenced, **strategic rejection ceased entirely**. Reviewers transitioned from critical evaluators into passive compliance auditors.
 
 ---
 
-## 3. Item 7: NTKT + Agentic BKT Fusion (Next Token Knowledge Tracing + Multi-Agent BKT)
+## 3. Per-Document Review Artifact Scope Matrix
 
-### 3.1 Architectural Blueprint
-Next Token Knowledge Tracing (NTKT) evaluates student turn transcripts using causal language model perplexity to detect Sycophantic Drift Score (SDS). Concurrently, a 3-agent verifier pipeline (Tutor Agent, Diagnostic Critic, Epistemic Verifier) evaluates procedural steps to mitigate the Correct Answer Trap (CAT). The outputs fuse into a Bayesian update over Beta distributions $\text{Beta}(\alpha_k, \beta_k)$ representing learner mastery for each skill $k$.
+The following matrix details what each of the five v2 review artifacts checked versus what they missed:
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                           NTKT + AGENTIC BKT FUSION ENGINE                             │
-├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                         │
-│  ┌─────────────────────────┐   Turn Transcript (T)   ┌──────────────────────────────┐   │
-│  │ Learner Interaction     ├────────────────────────►│ NTKT Causal Perplexity Head  │   │
-│  │ Dialogue Stream         │                         │ (Computes PPL & SDS Score)   │   │
-│  └────────────┬────────────┘                         └──────────────┬───────────────┘   │
-│               │                                                     │                   │
-│               │ Procedural Steps                                    ▼                   │
-│               ▼                                      ┌──────────────────────────────┐   │
-│  ┌─────────────────────────┐                         │ Fused Bayesian Posterior     │   │
-│  │ Agentic BKT 3-Verifier  ├────────────────────────►│ Beta(alpha_k, beta_k) Update │   │
-│  │ (Detect-Verify-Escalate)│                         │ Engine                       │   │
-│  └─────────────────────────┘                         └──────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────┘
+========================================================================================================================
+                                    PER-DOCUMENT REVIEW ARTIFACT SCOPE MATRIX
+========================================================================================================================
+Review Artifact         Checked Scope (Pass/Fail Domains)                 Missed Scope (Systemic Blind Spots)
+------------------------------------------------------------------------------------------------------------------------
+1. reviewer_v2          - Verified file existence (11/11 files).           - Completely missed TRD.md:55 VRAM error
+   (.agents/reviewer_v2 - Verified v2.0 headers across files.              ($28.00 GB > 24 GB A10G limit).
+   review_report.md)    - Verified zero V1 legacy terms in main body.     - Missed architecture.md:354 fictitious GPU
+                        - Identified pyKT/NTKT omission in arch.md.         pools ("L4 48GB", "32GB GPU").
+                        - Identified missing secondary spec cross-refs     - Zero evaluation of strategic cloud vendor
+                          (math_verification, consent_architecture).        lock-in or GPU cost-per-turn.
+------------------------------------------------------------------------------------------------------------------------
+2. challenger_v2        - Verified Poincaré metric math errors             - Failed to cross-check calculated VRAM
+   (.agents/             (15.87% relative error in arch.md:176).            sum ($28.00 GB) against hardware GPU menu.
+   challenger_v2        - Identified float32 norm truncation (19.2% err). - Did not challenge operational feasibility of
+   challenge_report.md) - Verified Table 1.3 SLA sum (1220ms vs 1200ms).    running 32B models under high concurrency.
+                        - Uncovered SymPy parser crash edge-cases          - Zero challenge to reward function weights or
+                          (SyntaxError, TypeError, TokenError).             vector database latency trade-offs.
+------------------------------------------------------------------------------------------------------------------------
+3. auditor_v2           - Verified file existence across 11 paths.         - Blind to all domain logic, mathematical
+   (.agents/auditor_v2  - Scanned for placeholder strings (TBD, TODO).      inconsistencies, and hardware errors.
+   audit_report.md)     - Verified V1 legacy terms isolation in append.    - Treated document structure and header metadata
+                        - Verified top-5 line v2.0 header tags.            as total proof of production readiness.
+------------------------------------------------------------------------------------------------------------------------
+4. reviewer_recheck     - Confirmed pyKT addition to arch.md §5.4.         - Re-approved specification baseline while
+   (.agents/            - Verified secondary spec cross-referencing in     the 28.00 GB VRAM vs 24 GB A10G error
+   reviewer_recheck      PRD.md, TRD.md, architecture.md, context.md.       remained active in TRD.md:55.
+   review_report.md)    - Confirmed SLA reconciliation (1200ms/1800ms).    - No expansion of review scope to include
+                        - Confirmed zero V1 terms in main body.            resource budget or hardware verification gates.
+------------------------------------------------------------------------------------------------------------------------
+5. challenger_recheck   - Re-executed empirical Python scripts for         - Python test scripts only validated pure math
+   (.agents/             Poincaré Exp0 roundtrip (2.78e-17 eps).           formulas in isolation, ignoring hardware specs.
+   challenger_recheck   - Verified SLA micro-phase target sum (1200ms).   - Never verified whether GCP cloud instance
+   challenge_report.md) - Verified SymPy parser LaTeX fallback logic.      types (g2-standard-8) possess enough VRAM
+                        - Verified Hedges' g Monte Carlo bias reduction.   to hold 32B model weights + KV cache.
+========================================================================================================================
 ```
-
-### 3.2 Mathematical Formulation
-The NTKT transcript perplexity $\text{PPL}(\mathbf{T})$ over response tokens $t_1, \dots, t_N$ is:
-
-$\text{PPL}(\mathbf{T}) = \exp\left(-\frac{1}{N} \sum_{i=1}^N \log P(t_i \mid t_1, \dots, t_{i-1})\right)$
-
-The Sycophantic Drift Score $\text{SDS}_t \in [0, 1]$ is computed from perplexity variance:
-
-$\text{SDS}_t = \sigma\left(\alpha \cdot \text{PPL}(\mathbf{T}) + \beta \cdot \text{Var}\left(\log P(t_i)\right)\right)$
-
-Agentic BKT fuses 3-agent verdict $E_t \in \{0, 1\}$ with NTKT likelihood $P_{\text{NTKT}}(\text{correct} \mid \mathbf{T})$ to update mastery belief $P(L_t)$:
-
-$P(L_t \mid E_t, \mathbf{T}) = \frac{P(L_{t-1}) \cdot \left[w_1 E_t + w_2 P_{\text{NTKT}}(\text{correct} \mid \mathbf{T})\right]}{P(L_{t-1}) \cdot P(\text{Obs} \mid L) + (1 - P(L_{t-1})) \cdot P(\text{Obs} \mid \neg L)}$
-
-The posterior update with transition probability $P(T)$ updates the Beta distribution parameters for skill $k$:
-
-$P(L_t) = P(L_t \mid E_t, \mathbf{T}) + (1 - P(L_t \mid E_t, \mathbf{T})) \cdot P(T)$
-
-$\alpha_k^{(t)} = \alpha_k^{(t-1)} + P(L_t), \quad \beta_k^{(t)} = \beta_k^{(t-1)} + (1 - P(L_t))$
-
-### 3.3 Database Schemas & DDL
-**Neo4j Skill Node Mastery DDL**:
-```cypher
-CREATE CONSTRAINT skill_mastery_unique IF NOT EXISTS FOR (m:LearnerSkillMastery) REQUIRE (m.learner_id, m.skill_id) IS UNIQUE;
-
-MATCH (l:Learner {id: $learner_id}), (s:SkillNode {id: $skill_id})
-MERGE (l)-[r:HAS_MASTERY]->(s)
-ON CREATE SET r.alpha = 1.0, r.beta = 1.0, r.last_sds = 0.0, r.updated_at = timestamp()
-ON MATCH SET r.alpha = r.alpha + $delta_alpha, r.beta = r.beta + $delta_beta, r.last_sds = $sds, r.updated_at = timestamp();
-```
-
-### 3.4 JSON Schema
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NTKTAgenticBKTFusionStateSpec",
-  "type": "object",
-  "properties": {
-    "learner_id": { "type": "string", "format": "uuid" },
-    "skill_id": { "type": "string", "pattern": "^[A-Z0-9_-]{3,64}$" },
-    "ntkt_perplexity": { "type": "number", "minimum": 1.0 },
-    "sycophantic_drift_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-    "agentic_bkt_verdict": {
-      "type": "string",
-      "enum": ["CLEAR_REASONING", "NEEDS_CLARIFICATION", "MISCONCEPTION_DETECTED", "WRONG_ANSWER"]
-    },
-    "updated_alpha": { "type": "number", "minimum": 1.0 },
-    "updated_beta": { "type": "number", "minimum": 1.0 },
-    "posterior_mastery_mean": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
-  },
-  "required": [
-    "learner_id",
-    "skill_id",
-    "ntkt_perplexity",
-    "sycophantic_drift_score",
-    "agentic_bkt_verdict",
-    "updated_alpha",
-    "updated_beta",
-    "posterior_mastery_mean"
-  ],
-  "additionalProperties": false
-}
-```
-
-### 3.5 API Contract
-`POST /api/v1/knowledge-tracing/update-state`  
-**Headers**: `Content-Type: application/json`  
-**Request Body**:
-```json
-{
-  "learner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-  "skill_id": "CS_ALGO_DIJKSTRA",
-  "turn_transcript": "To find the shortest path, I greedily select the vertex with minimum distance...",
-  "procedural_steps": ["Step 1: Set dist[source] = 0", "Step 2: Pop min element from priority queue"]
-}
-```
-**Response Body (200 OK)**:
-```json
-{
-  "sycophantic_drift_score": 0.042,
-  "agentic_bkt_verdict": "CLEAR_REASONING",
-  "new_mastery_mean": 0.884,
-  "alpha": 8.84,
-  "beta": 1.16
-}
-```
-
-### 3.6 Document Section Mapping
-- `architecture.md` (v1.6.0): §4.1 (Agentic BKT CAT Defense) & §7 (NTKT + Agentic BKT Knowledge Tracing Engine)
-- `PRD.md` (v1.5.0): Section 4 (Feature F3 Epistemic Defense Triad & F8 NTKT + Agentic BKT Engine)
-- `TRD.md` (v1.5.0): §1.1 (Core Component Matrix) & §2.2 (NTKT + Agentic BKT Architecture)
-- `Roadmap.md` (v1.4.0): Phase 3 (Agentic BKT CAT) & Phase 6 (Beta KT & NTKT Integration)
-- `State.md` (v1.6.0): Section 1 (Subsystem Module 5 [F3, F17] & Subsystem Module 9 [F8])
-- `context.md` (v1.6.0): Section 2 (Decision 10)
 
 ---
 
-## 4. Item 18: Lock-Free Asynchronous UA-MCTS (Uncertainty-Aware MCTS)
+## 4. Deep Dive on Blind Spot 1: Hardware Budget & Resource Limit Cross-Check Absence
 
-### 4.1 Architectural Blueprint
-System 2 Director RL Agent uses Uncertainty-Aware MCTS (UA-MCTS) to generate non-sycophantic response trajectories during Socratic sparring. Multi-threaded TEE nodes execute MCTS tree rollouts concurrently using lock-free atomic operations (`Compare-And-Swap` / CAS). Strict bounds ($\text{Depth} \le 2$, $\text{Width} \le 2$, $\text{Timeout} \le 400\text{ms}$) guarantee the platform's hard $\le 1.8\text{s}$ turn SLA.
+### 4.1 Detailed Breakdown of the VRAM Inconsistency
+In `TRD.md` (Section 1.1 / Line 55), the total GPU VRAM memory footprint for hosting the `Qwen2.5-32B-Instruct-AWQ` primary dialogue model is calculated as follows:
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                      LOCK-FREE ASYNCHRONOUS UA-MCTS ENGINE                             │
-├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                         │
-│  ┌─────────────────────────┐   State s_t             ┌──────────────────────────────┐   │
-│  │ System 2 Director RL    ├────────────────────────►│ Lock-Free MCTS Root Node     │   │
-│  │ Context                 │                         │ (Atomic Pointer CAS)         │   │
-│  └─────────────────────────┘                         └──────────────┬───────────────┘   │
-│                                                                     │                   │
-│                                                                     ▼                   │
-│  ┌─────────────────────────┐   Rollout Variance      ┌──────────────────────────────┐   │
-│  │ Work-Stealing Worker    │◄────────────────────────┤ PUCT + Uncertainty Selector  │   │
-│  │ Thread Pool (TEE)       │                         │ U(s,a) = Q + U_puct + sigma  │   │
-│  └─────────────────────────┘                         └──────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────┘
-```
+$$\text{VRAM}_{\text{total}} = \text{VRAM}_{\text{weights}} + \text{VRAM}_{\text{KV\_cache}} + \text{VRAM}_{\text{runtime\_state}}$$
+$$\text{VRAM}_{\text{total}} = 18.50\text{ GB} + 7.00\text{ GB} + 2.50\text{ GB} = \mathbf{28.00\text{ GB}}$$
 
-### 4.2 Mathematical Formulation
-The node selection formula combining Predictor Upper Confidence Bounds for Trees (PUCT) with rollout token uncertainty $\sigma_{\text{entropy}}(s, a)$ is:
+However, `TRD.md` Line 55 immediately followed this calculation with the assertion:
+> `... total VRAM = 28.00 GB <= 32.00 GB (Fits in 1x NVIDIA A10G 24GB)`
 
-$U(s, a) = Q(s, a) + c_{\text{puct}} \cdot P(s, a) \cdot \frac{\sqrt{N(s)}}{1 + N(s, a)} + \gamma \cdot \sigma_{\text{entropy}}(s, a)$
+#### Physical & Mathematical Contradictions:
+1. **Mathematical Incompatibility**: $28.00\text{ GB} > 24.00\text{ GB}$. A 28.00 GB VRAM allocation cannot fit inside a single 24 GB GPU.
+2. **Hardware Spec Error**: An NVIDIA A10G GPU possesses exactly **24 GB** of GDDR6 VRAM. The claimed comparison threshold of `32.00 GB` is fictitious and does not correspond to the A10G hardware specification.
 
-The rollout token entropy metric $\sigma_{\text{entropy}}(s, a)$ across action token vocabulary $V$ is:
+### 4.2 Compounding Hardware Inconsistencies Across Core Specs
+The failure to catch this initial error allowed secondary hardware misconfigurations to propagate throughout the specification suite:
 
-$\sigma_{\text{entropy}}(s, a) = -\sum_{v \in V} P(v \mid s, a) \log_2 P(v \mid s, a)$
+1. **`architecture.md` Line 354**:
+   > `- **Target Model Sizing**: Qwen2.5-32B-Instruct-AWQ (~18.5–19.8 GB weight footprint). Leaves ~12–13 GB headroom in 32GB GPU instances (n2d-standard-8 or L4 24GB/48GB pools) for KV cache and execution state.`
+   - **Errors**: 
+     - References nonexistent `"L4 48GB pools"` (NVIDIA L4 GPUs exist strictly in 24 GB VRAM configurations).
+     - Conflates `n2d-standard-8` (an AMD EPYC CPU instance used for Confidential Space TEEs) with a GPU instance.
+     - Cites a nonexistent `"32GB GPU"`.
+     - Ignores the $7.00\text{ GB}$ KV cache and $2.50\text{ GB}$ runtime state that bring total VRAM to $28.00\text{ GB}$.
 
-Lock-free thread tree expansion via Compare-And-Swap (CAS) on child pointer:
+2. **`State.md` Lines 17 & 87**:
+   > `Decoupled architecture: Qwen2.5-32B INT4 LLM inference running on standard GCP GPU pools (g2-standard-8)...`
+   - **Errors**: A GCP `g2-standard-8` instance contains a single NVIDIA L4 GPU with **24 GB** VRAM. It cannot host a $28.00\text{ GB}$ workload. Single-node execution of 32B models requires 80 GB GPUs (such as NVIDIA A100 80GB or H100 80GB on `a2-highgpu-1g` instances) or multi-GPU tensor parallelism ($2 \times 24\text{ GB}$).
 
-$\text{CAS}(\text{node.child\_ptr}, \text{NULL}, \text{new\_node})$
-
-Strict SLA Bound Enforcements:
-
-$\text{Depth}_{\max} = 2, \quad \text{Width}_{\max} = 2, \quad T_{\text{timeout}} \le 400\text{ms}, \quad T_{\text{SLA\_total}} \le 1.8\text{s}$
-
-### 4.3 Lock-Free C++/Rust Memory Node Layout
-```rust
-#[repr(C)]
-pub struct UAMCTSNode {
-    pub state_hash: u64,
-    pub visit_count: atomic::AtomicU32,
-    pub total_value: atomic::AtomicF64,
-    pub uncertainty_entropy: f64,
-    pub child_ptrs: [atomic::AtomicPtr<UAMCTSNode>; 2],
-}
-```
-
-### 4.4 JSON Schema
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "LockFreeUAMCTSRolloutSpec",
-  "type": "object",
-  "properties": {
-    "root_state_hash": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
-    "max_depth": { "type": "integer", "maximum": 2 },
-    "max_width": { "type": "integer", "maximum": 2 },
-    "execution_time_ms": { "type": "number", "maximum": 400.0 },
-    "selected_trajectory": {
-      "type": "array",
-      "items": { "type": "string" },
-      "minItems": 1,
-      "maxItems": 2
-    },
-    "trajectory_q_value": { "type": "number" },
-    "uncertainty_entropy": { "type": "number", "minimum": 0.0 }
-  },
-  "required": [
-    "root_state_hash",
-    "max_depth",
-    "max_width",
-    "execution_time_ms",
-    "selected_trajectory",
-    "trajectory_q_value",
-    "uncertainty_entropy"
-  ],
-  "additionalProperties": false
-}
-```
-
-### 4.5 API Contract
-`POST /api/v1/mcts/rollout-search`  
-**Headers**: `Content-Type: application/json`  
-**Request Body**:
-```json
-{
-  "state_vector": [0.12, 0.95, 0.44],
-  "candidate_actions": ["PROBE_CONCEPT", "PROVIDE_COUNTEREXAMPLE"],
-  "timeout_ms": 400
-}
-```
-**Response Body (200 OK)**:
-```json
-{
-  "optimal_action": "PROVIDE_COUNTEREXAMPLE",
-  "q_value": 0.812,
-  "uncertainty_entropy": 0.145,
-  "rollout_time_ms": 112.4
-}
-```
-
-### 4.6 Document Section Mapping
-- `architecture.md` (v1.6.0): §1 (Multi-Agent LangGraph Engine) & §4.2 (UA-MCTS Sycophancy Defense)
-- `PRD.md` (v1.5.0): Section 4 (Feature F2 Multi-Agent Scaffolding & F22.2 Async Lock-Free UA-MCTS)
-- `TRD.md` (v1.5.0): §2.4 (Asynchronous Lock-Free UA-MCTS Engine)
-- `Roadmap.md` (v1.4.0): Phase 3 (UA-MCTS Trajectory Search)
-- `State.md` (v1.6.0): Section 1 (Subsystem Module 20: Asynchronous Lock-Free UA-MCTS [F22])
-- `context.md` (v1.6.0): Section 2 (Decision 3)
+### 4.3 Why Past Reviews Failed to Detect Blind Spot 1
+Past review roles operated in strict isolation:
+- `challenger_v2` extracted the formula $18.5 + 7.0 + 2.5 = 28.0$ and verified that $18.5 + 7.0 + 2.5$ mathematically equals $28.0$.
+- However, `challenger_v2` **never checked the output against external hardware specs**.
+- The review instructions contained no **Hardware Budget Validation Gate**, treating numbers inside markdown text as abstract variables rather than physical deployment constraints.
 
 ---
 
-## 5. Item 21: PDF-to-Curriculum DAG Parsing Engine
+## 5. Deep Dive on Blind Spot 2: Total Absence of Strategic & Architectural Rejection
 
-### 5.1 Architectural Blueprint
-The PDF-to-Curriculum DAG Parser ingests unstructured PDF textbooks and documents, extracting prerequisite skill dependencies, Bloom's cognitive taxonomy levels, and concept relationships. The parsed output is validated for topological acyclicity and ingested into HyperspaceDB as a prerequisite graph.
+### 5.1 Evidence of Zero Strategic Rejection
+As proven in Section 2, the term "reject" produced **0 hits** across all formal v2 review reports. All five review rounds rendered positive verdicts (`APPROVE` or `REQUEST_CHANGES` limited to micro-edits) without raising a single strategic objection.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                        PDF-TO-CURRICULUM DAG PARSING ENGINE                             │
-├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                         │
-│  ┌─────────────────────────┐   PDF Upload            ┌──────────────────────────────┐   │
-│  │ Document Ingestion      ├────────────────────────►│ Layout & Entity Extractor    │   │
-│  │ Gateway                 │                         │ (PyMuPDF + LayoutLMv3)       │   │
-│  └─────────────────────────┘                         └──────────────┬───────────────┘   │
-│                                                                     │                   │
-│                                                                     ▼                   │
-│  ┌─────────────────────────┐   DAG Ingestion         ┌──────────────────────────────┐   │
-│  │ HyperspaceDB Skill Graph│◄────────────────────────┤ Topological Prerequisite     │   │
-│  │ Index                   │                         │ Inferrer & Cycle Verifier    │   │
-│  └─────────────────────────┘                         └──────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────┘
-```
+Every finding generated by `reviewer_v2` and `challenger_v2` fell into one of three narrow computational categories:
+1. **Mathematical Formula Discrepancies**: Fixing Poincaré metric tangent space double-scaling in `architecture.md:176` and `TRD.md:106`.
+2. **Table Sum Mismatches**: Reconciling Table 1.3 latency micro-phases ($1220\text{ ms}$ vs $1200\text{ ms}$).
+3. **Code Syntax Exceptions**: Fixing SymPy `parse_expr` crashes on implicit multiplication (`3x`) and LaTeX input.
 
-### 5.2 Mathematical Formulation
-The prerequisite edge probability $P(A \to B)$ between concept nodes $A$ and $B$ is:
+### 5.2 Unexamined Architectural & Strategic Decisions
+The past review rounds completely bypassed major high-level architectural trade-offs:
 
-$P(A \to B) = \sigma\left(w_1 \cdot \text{CausalCooccur}(A, B) + w_2 \cdot (\text{Bloom}(B) - \text{Bloom}(A)) + w_3 \cdot (d_{\mathbb{B}}(u_B, \mathbf{0}) - d_{\mathbb{B}}(u_A, \mathbf{0}))\right)$
+1. **Vector Store Selection (Milvus vs. Native Hyperbolic / Pgvector)**:
+   - *Unchecked Assumption*: Specs mandate Milvus with a custom Hyperbolic Logarithm Projection Layer ($\text{Log}_0$).
+   - *Unasked Question*: Does adding a custom Python/C++ hyperbolic transformation layer on top of Milvus introduce unacceptable serialization latency compared to native vector stores or pgvector? What is the memory footprint of Milvus inside a Confidential Space enclave?
 
-Topological acyclicity validation via Kahn's algorithm in-degree condition:
+2. **Sycophantic Drift Score ($\text{SDS}_t$) Weighting**:
+   - *Unchecked Assumption*: $\text{SDS}_t = \sigma(w_1 \cdot (\text{PPL}(\mathbf{T}_t) - \text{PPL}_{\text{baseline}}) + w_2 \cdot \Delta \text{Agreement}_t - w_3 \cdot \phi_t)$.
+   - *Unasked Question*: How are $w_1, w_2, w_3$ calibrated? Is linear combination inside a sigmoid robust against gaming by adversarial prompt injection?
 
-$\text{InDegree}(v) = 0 \implies \text{Queue.enqueue}(v) \quad \forall v \in V_{\text{DAG}}$
+3. **GPU Infrastructure Cost & Micro-Economics**:
+   - *Unchecked Assumption*: Deploying dual-node TEE + H100/A100 80GB GPU pools for real-time interactive Socratic dialogue ($T_{\text{turn}} \le 1200\text{ ms}$).
+   - *Unasked Question*: What is the operational cost per dialogue turn? At $\$3.50/\text{hour}$ per A100 80GB instance, can the platform support 100,000 active learners without bankrupting the system infrastructure budget?
 
-### 5.3 Database Schemas & DDL
-**HyperspaceDB Prerequisite Edge Cypher/SQL DDL**:
-```sql
-CREATE TABLE curriculum_prerequisites (
-    source_skill_id VARCHAR(64) NOT NULL,
-    target_skill_id VARCHAR(64) NOT NULL,
-    prereq_weight FLOAT64 NOT NULL CHECK (prereq_weight >= 0.0 AND prereq_weight <= 1.0),
-    bloom_delta INT NOT NULL,
-    PRIMARY KEY (source_skill_id, target_skill_id)
-);
-```
-
-### 5.4 JSON Schema
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CurriculumPDFDAGParsingSpec",
-  "type": "object",
-  "properties": {
-    "document_id": { "type": "string", "format": "uuid" },
-    "title": { "type": "string", "minLength": 1 },
-    "nodes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "skill_id": { "type": "string" },
-          "concept_name": { "type": "string" },
-          "bloom_level": { "type": "integer", "minimum": 1, "maximum": 6 }
-        },
-        "required": ["skill_id", "concept_name", "bloom_level"]
-      }
-    },
-    "edges": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "source": { "type": "string" },
-          "target": { "type": "string" },
-          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
-        },
-        "required": ["source", "target", "confidence"]
-      }
-    }
-  },
-  "required": ["document_id", "title", "nodes", "edges"],
-  "additionalProperties": false
-}
-```
-
-### 5.5 API Contract
-`POST /api/v1/curriculum/parse-pdf`  
-**Headers**: `Content-Type: multipart/form-data`  
-**Request Body**: File binary `document.pdf`  
-**Response Body (200 OK)**:
-```json
-{
-  "document_id": "3a81cf10-1849-411a-bf41-0f7bc618e404",
-  "nodes_extracted": 42,
-  "edges_extracted": 68,
-  "is_acyclic_dag": true,
-  "ingestion_status": "HYPERSPACEDB_COMMITTED"
-}
-```
-
-### 5.6 Document Section Mapping
-- `architecture.md` (v1.6.0): §3.4 (Automated PDF-to-Curriculum DAG Parsing Engine)
-- `PRD.md` (v1.5.0): Section 4 (Feature F23.1 Automated PDF-to-Curriculum DAG)
-- `TRD.md` (v1.5.0): §4.8 (Curriculum PDF-to-DAG Parser & Telemetry)
-- `Roadmap.md` (v1.4.0): Phase 3 (Ontology Engine & Curriculum Parsing)
-- `State.md` (v1.6.0): Section 1 (Subsystem Module 22: Curriculum PDF-to-DAG Parser [F23])
-- `context.md` (v1.6.0): Section 1 (Mandatory Hardened Architecture Boundary: PDF Curriculum DAG)
+### 5.3 Root Cause Analysis
+The review framework suffered from **Audit Myopia**: reviewers acted as proofreaders verifying text syntax and arithmetic equality rather than red-team architects challenging system feasibility, cost-efficiency, and hardware limits.
 
 ---
 
-## 6. Item 23: Federated Learning for Misconception Clustering
+## 6. Actionable Scope Expansions for Future Review Rounds
 
-### 6.1 Architectural Blueprint
-Learner nodes locally detect and embed misconception patterns inside hardware TEE enclaves. Using Differential Privacy ($\epsilon, \delta$) and Secure Aggregation (SecAgg), nodes compute gradient updates without transmitting raw transcripts. A global parameter server aggregates the updates to discover new global misconception clusters in HyperspaceDB.
+To eliminate these systemic blind spots in future review rounds (M3+), we propose four concrete **Review Scope Expansion Gates**:
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                   FEDERATED LEARNING MISCONCEPTION CLUSTERING                          │
-├─────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                         │
-│  ┌─────────────────────────┐   TEE Encrypted Vector  ┌──────────────────────────────┐   │
-│  │ Local Learner Node TEE  ├────────────────────────►│ SecAgg Noise Injector        │   │
-│  │ Misconception Extractor │                         │ (DP Noise N(0, sigma^2))     │   │
-│  └─────────────────────────┘                         └──────────────┬───────────────┘   │
-│                                                                     │                   │
-│                                                                     ▼                   │
-│  ┌─────────────────────────┐   Cluster Update        ┌──────────────────────────────┐   │
-│  │ Global HyperspaceDB     │◄────────────────────────┤ Federated Parameter Server   │   │
-│  │ Misconception Map       │                         │ (Global Centroid Aggregator) │   │
-│  └─────────────────────────┘                         └──────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────┘
+========================================================================================================================
+                                PROPOSED FUTURE REVIEW EXPANSION GATES
+========================================================================================================================
+Gate Name                            Primary Responsibility & Rule Definition                Automated Check Method
+------------------------------------------------------------------------------------------------------------------------
+1. Hardware & Resource Budget Gate   - Validate every model memory calculation against an   - Automated Python script
+   (HRBG)                              official GPU hardware database (A100 80GB, H100 80GB,   verifying VRAM total <=
+                                       A10G 24GB, L4 24GB).                                  GPU VRAM capacity.
+                                     - Rule: VRAM_total > VRAM_gpu => HARD REJECT.          - Zero false-fit claims.
+------------------------------------------------------------------------------------------------------------------------
+2. Strategic Architecture Challenge  - Require Challenger role to formulate at least 3       - Mandatory section in
+   Round (SACR)                        strategic rejection hypotheses per review cycle.        Challenger reports:
+                                     - Evaluate alternative component choices, vendor       "Strategic Rejection
+                                       lock-in, and architectural complexity.                  Hypotheses & Trade-offs".
+------------------------------------------------------------------------------------------------------------------------
+3. Cost-Efficiency & FinOps Audit    - Calculate dollar cost per 1,000 dialogue turns        - FinOps cost matrix matching
+   Gate (CEFG)                         ($/1k turns) for all TEE + GPU infrastructure.         infrastructure specs to
+                                     - Audit economic viability against user growth model.    monetization model.
+------------------------------------------------------------------------------------------------------------------------
+4. End-to-End Latency Bounds Gate    - Validate component latency SLAs against physical      - Network RTT + vLLM TTFT +
+   (ELBG)                              hardware benchmarks (vLLM TTFT + TEE ORAM RTT).         TEE ORAM sum verification.
+========================================================================================================================
 ```
-
-### 6.2 Mathematical Formulation
-The local node clustering loss $\mathcal{L}_{\text{local}}(\mathbf{C}_i)$ over local misconception vectors $\mathbf{m}_j$ and centroids $\mathbf{c}_k$ is:
-
-$\mathcal{L}_{\text{local}}(\mathbf{C}_i) = \sum_{j \in \mathcal{D}_i} \min_{k} d_{\mathbb{B}}(\mathbf{m}_j, \mathbf{c}_k)^2$
-
-Differentially Private (DP) gradient perturbation adding Gaussian noise:
-
-$\Delta \mathbf{W}_{\text{noisy}} = \Delta \mathbf{W} + \mathcal{N}\left(0, \frac{\Delta f^2 \cdot \sigma^2}{\epsilon^2} \mathbf{I}\right)$
-
-Global Secure Aggregation (SecAgg) centroid update across $M$ participating nodes:
-
-$\mathbf{c}_k^{(t+1)} = \mathbf{c}_k^{(t)} + \frac{1}{\sum_{i=1}^M n_i} \sum_{i=1}^M n_i \cdot \Delta \mathbf{c}_{i, k}^{\text{secagg}}$
-
-### 6.3 Database Schemas & DDL
-**HyperspaceDB Global Misconception Cluster Cypher DDL**:
-```cypher
-CREATE CONSTRAINT misconception_cluster_id IF NOT EXISTS FOR (m:MisconceptionCluster) REQUIRE m.cluster_id IS UNIQUE;
-
-MERGE (c:MisconceptionCluster {cluster_id: $cluster_id})
-ON CREATE SET c.description = $desc, c.centroid_vector = $centroid, c.node_count = $count
-ON MATCH SET c.centroid_vector = $centroid, c.node_count = c.node_count + $count;
-```
-
-### 6.4 JSON Schema
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FederatedMisconceptionCLusteringSpec",
-  "type": "object",
-  "properties": {
-    "client_node_id": { "type": "string", "format": "uuid" },
-    "round_number": { "type": "integer", "minimum": 1 },
-    "dp_epsilon": { "type": "number", "maximum": 1.0 },
-    "dp_delta": { "type": "number", "maximum": 1e-5 },
-    "encrypted_centroid_deltas": {
-      "type": "array",
-      "items": { "type": "string" }
-    }
-  },
-  "required": [
-    "client_node_id",
-    "round_number",
-    "dp_epsilon",
-    "dp_delta",
-    "encrypted_centroid_deltas"
-  ],
-  "additionalProperties": false
-}
-```
-
-### 6.5 API Contract
-`POST /api/v1/federated/submit-misconception-gradient`  
-**Headers**: `Content-Type: application/json`, `X-SecAgg-Proof: <Proof>`  
-**Request Body**:
-```json
-{
-  "client_node_id": "51b2e2d9-1834-4a6c-941f-1e967a213904",
-  "round_number": 14,
-  "dp_epsilon": 0.5,
-  "dp_delta": 1e-6,
-  "encrypted_centroid_deltas": ["ENC_BLOB_01", "ENC_BLOB_02"]
-}
-```
-**Response Body (200 OK)**:
-```json
-{
-  "status": "ACCEPTED",
-  "global_round": 14,
-  "participating_nodes": 128
-}
-```
-
-### 6.6 Document Section Mapping
-- `architecture.md` (v1.6.0): §7.4 (Federated Misconception Clustering & Privacy-Preserving FL)
-- `PRD.md` (v1.5.0): Section 4 (Feature F12 Evaluation & F24 Decentralized Learning)
-- `TRD.md` (v1.5.0): §3.8 (Federated Misconception Clustering & SecAgg Architecture)
-- `Roadmap.md` (v1.4.0): Phase 7 (Latent KT, RL Reward & Benchmarks)
-- `State.md` (v1.6.0): Section 1 (Subsystem Module 13: Evaluation & Analytics [F12])
-- `context.md` (v1.6.0): Section 2 (Decision 24)
 
 ---
 
-## 7. Direct Section Mapping Matrix Across All 6 Specification Files
+## 7. Exact Evidence Repository: File Paths, Line Numbers & Verbatim Quotes
 
-| Item # | Engine Component | `architecture.md` (v1.6.0) | `PRD.md` (v1.5.0) | `TRD.md` (v1.5.0) | `Roadmap.md` (v1.4.0) | `State.md` (v1.6.0) | `context.md` (v1.6.0) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Item 1** | HyperspaceDB Indexing | §3 | F4, F19.1 | §1.1, §3.2 | Phase 3 | Module 3 [F4, F19] | Decision 2, Decision 13 |
-| **Item 4** | Hamming Binary Embeddings | §3.3 | F4, F19.2 | §3.3 | Phase 3 | Module 3 [F4, F19] | Decision 2 |
-| **Item 7** | NTKT + Agentic BKT Fusion | §4.1, §7 | F3, F8 | §1.1, §2.2 | Phase 3, Phase 6 | Module 5 [F3, F17], Module 9 [F8] | Decision 10 |
-| **Item 18** | Lock-Free Async UA-MCTS | §1, §4.2 | F2, F22.2 | §2.4 | Phase 3 | Module 20 [F22] | Decision 3 |
-| **Item 21** | PDF-to-Curriculum DAG | §3.4 | F23.1 | §4.8 | Phase 3 | Module 22 [F23] | Mandatory Boundary |
-| **Item 23** | Federated Misconception FL | §7.4 | F12, F24 | §3.8 | Phase 7 | Module 13 [F12] | Decision 24 |
+### 7.1 Primary Hardware Error Evidence
+
+#### Evidence Item 1: `TRD.md` Line 55
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\TRD.md`
+- **Line Number**: 55
+- **Verbatim Quote**:
+  > `| **Primary Dialogue (Qwen2.5-32B-Instruct-AWQ)** | 18.50 GB | 7.00 GB | 2.50 GB | 28.00 GB <= 32.00 GB (Fits in 1x NVIDIA A10G 24GB) |`
+- **Finding**: Asserts $28.00\text{ GB} \le 32.00\text{ GB}$ and claims it fits in a $24\text{ GB}$ A10G GPU.
+
+#### Evidence Item 2: `architecture.md` Line 354
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\architecture.md`
+- **Line Number**: 354
+- **Verbatim Quote**:
+  > `- **Target Model Sizing**: Qwen2.5-32B-Instruct-AWQ (~18.5–19.8 GB weight footprint). Leaves ~12–13 GB headroom in 32GB GPU instances (n2d-standard-8 or L4 24GB/48GB pools) for KV cache and execution state.`
+- **Finding**: Cites nonexistent `"L4 48GB pools"`, conflates CPU TEE `n2d-standard-8` as GPU, and claims a `"32GB GPU"`.
+
+#### Evidence Item 3: `State.md` Line 17 & Line 87
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\State.md`
+- **Line Numbers**: 17, 87
+- **Verbatim Quote (Line 17)**:
+  > `Decoupled architecture: Qwen2.5-32B INT4 LLM inference running on standard GCP GPU pools (g2-standard-8), while Stwo M31 proof generation executes in GCP Confidential Space (AMD SEV-SNP TEE)...`
+- **Finding**: Assigns $28.00\text{ GB}$ model inference to single $24\text{ GB}$ L4 `g2-standard-8` instance.
+
+### 7.2 Review Artifact Evidence
+
+#### Evidence Item 4: `reviewer_v2` Approval of TRD.md VRAM Line
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_v2\review_report.md`
+- **Line Numbers**: 26–34
+- **Verbatim Quote**:
+  > `| **3. Decoupled TEE/GPU Architecture** | Standard GPU for V1 LLM inference, TEE for proof/signing, H100 CC as experimental track across PRD, TRD, architecture.md. | Cross-referenced PRD.md §1.2, TRD.md §1.1, architecture.md §1.1, Roadmap.md Phase 1, State.md Mod 1, context.md §1.2. | PASS |`
+- **Finding**: Marked Decoupled TEE/GPU Architecture as `PASS` without verifying GPU VRAM capacity vs model footprint.
+
+#### Evidence Item 5: `challenger_v2` Formula-Only Check
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\challenger_v2\challenge_report.md`
+- **Line Numbers**: 67–83
+- **Verbatim Quote**:
+  > `- Sum of Target SLAs: 15+25+35+45+250+10+350+450+20+20 = 1220 ms (1.22 s).`
+  > `- Text Statement (Line 100): "The system enforces a strict total turn SLA of T_turn <= 1.20s..."`
+- **Finding**: Thoroughly audited latency sums and Poincaré math, but completely overlooked VRAM hardware limits on the same page.
+
+#### Evidence Item 6: `auditor_v2` Structural-Only Verdict
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\auditor_v2\audit_report.md`
+- **Line Numbers**: 91–93
+- **Verbatim Quote**:
+  > `FINAL FORENSIC INTEGRITY VERDICT: VERDICT: CLEAN`
+- **Finding**: Rendered `CLEAN` verdict based solely on file existence, header tags, and lack of placeholder strings, ignoring all domain/hardware math.
+
+#### Evidence Item 7: `reviewer_recheck` Re-Approval
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_recheck\review_report.md`
+- **Line Numbers**: 11–13
+- **Verbatim Quote**:
+  > `VERDICT: APPROVE ... All identified discrepancies, omissions, and latency SLA misalignments have been completely resolved.`
+- **Finding**: Re-approved specs while the $28.00\text{ GB} > 24\text{ GB}$ hardware contradiction was still active in `TRD.md:55`.
+
+#### Evidence Item 8: `challenger_recheck` Math-Only Pass
+- **File Path**: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\challenger_recheck\challenge_report.md`
+- **Line Numbers**: 11–18
+- **Verbatim Quote**:
+  > `Following the targeted remediation pass, all four audit tasks have achieved a 100% PASS rating with zero unresolved defects...`
+- **Finding**: Verified pure mathematical formulas via Python test harnesses without running hardware capacity cross-checks.
 
 ---
-*End of Technical Analysis.*
+
+## 8. Verification Method for this Report
+
+To independently verify the evidence presented in this report:
+
+1. **Verify "reject" Grep Hits**:
+   ```powershell
+   grep_search Query="reject" CaseInsensitive=true SearchPath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_v2"
+   grep_search Query="reject" CaseInsensitive=true SearchPath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\challenger_v2"
+   grep_search Query="reject" CaseInsensitive=true SearchPath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\auditor_v2"
+   grep_search Query="reject" CaseInsensitive=true SearchPath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_recheck"
+   grep_search Query="reject" CaseInsensitive=true SearchPath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\challenger_recheck"
+   ```
+   *Expected Result*: 0 hits in review markdown reports across all 5 directories.
+
+2. **Verify VRAM Calculation Contradiction**:
+   ```powershell
+   view_file AbsolutePath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\TRD.md" StartLine=50 EndLine=60
+   ```
+   *Expected Result*: Confirm Line 55 calculates $18.50 + 7.00 + 2.50 = 28.00\text{ GB}$ and asserts `Fits in 1x NVIDIA A10G 24GB`.
+
+3. **Inspect Review Artifact Verdicts**:
+   ```powershell
+   view_file AbsolutePath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_v2\review_report.md" StartLine=10 EndLine=20
+   view_file AbsolutePath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\auditor_v2\audit_report.md" StartLine=88 EndLine=96
+   view_file AbsolutePath="c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_recheck\review_report.md" StartLine=9 EndLine=15
+   ```
+   *Expected Result*: Confirm all review verdicts focus on structural compliance and math formulas, completely missing hardware resource budget cross-checks.
+
+---
+
+*Report prepared by Explorer Agent (`teamwork_preview_explorer_m1_2`).*

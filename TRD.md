@@ -35,7 +35,7 @@
 | **Efficacy Study Protocol** | **Small-N (N=40) RCT Evaluation Framework** | SRI International-adapted experimental protocol (`docs/efficacy_study_protocol.md`) measuring learning gains, efficiency, calibration, and persistence. | Provides standardized scientific methodology for validating pedagogical impact and metacognitive calibration error reduction. |
 | **Credential Transport & Identity** | **W3C VC / OB3.0 + Standard OAuth 2.0 / DigiLocker** | W3C Verifiable Credentials v2.0 & Open Badges 3.0 wrapper around Stwo STARK proofs $\pi$. Google/GitHub OAuth 2.0 for user authentication; DigiLocker API Setu for Indian DPI integration (700M+ users). | Guarantees standard enterprise HR/ATS interoperability, national credit integration (APAAR/ABC), and zero reliance on Web3 wallets in V1 core. |
 | **Monetization Engine** | **Stripe Billing API & Webhooks** | Stripe Customer Portal, Checkout, and Webhook handlers for tier subscriptions (Free, Pro, Enterprise API). | Provides standard, compliant fiat monetization (USD/INR) for consumer and enterprise users. |
-| **Client PWA Delivery** | **Offline-First PWA (Service Worker + IndexedDB)** | PWA bundle with Service Worker caching (`pwa_sw.js`) and IndexedDB store (`pwa_offline_store`). 256 kbps low-bandwidth budget optimization with Brotli delta compression. | Ensures 100% operational resilience under weak or absent network connectivity, queueing interaction turns locally and syncing upon reconnection. |
+| **Client PWA Delivery** | **Single Adaptive PWA (Vite + Workbox Service Worker + IndexedDB)** | Dual-Tier Vite bundle with dynamic code-splitting. Mobile Lite core shell ($\le 150\text{ KB}$ gzip) pre-cached via Workbox; Desktop Studio chunk ($\sim 1.2\text{ MB}$) runtime cached. Unified IndexedDB DAG store (`pwa_offline_store`). | Ensures 100% operational resilience under weak network connectivity while automatically adapting to device capabilities without duplicating codebases. |
 
 ---
 
@@ -52,7 +52,7 @@ $$M_{\text{GPU}} = M_{\text{weights}} + M_{\text{KV\_cache}} + M_{\text{vLLM\_ru
   $$M_{\text{metadata\_overhead}} \approx 2.25 \text{ GB} \implies M_{\text{weights\_total}} \approx 18.50 \text{ GB}$$
   $$M_{\text{KV\_cache}} (32\text{k max context window}) \approx 7.00 \text{ GB}$$
   $$M_{\text{vLLM\_runtime}} \approx 2.50 \text{ GB}$$
-  $$M_{\text{GPU\_total}} = 18.50 + 7.00 + 2.50 = 28.00 \text{ GB} \le 32.00 \text{ GB (Fits in 1x NVIDIA A10G 24GB [70B requires A100 80GB])}$$
+  $$M_{\text{GPU\_total}} = 18.50 + 7.00 + 2.50 = 28.00 \text{ GB} \le 80.00 \text{ GB (Requires 1x NVIDIA A100 80GB or 1x H100 80GB, or Multi-GPU 2x L4 24GB / 2x A10G 24GB [70B requires A100 80GB])}$$
 
 - **Qwen2.5-70B-Instruct-AWQ (4-bit INT4 quantization)**:
   $$M_{\text{weights}} = 70.6 \times 10^9 \text{ params} \times 0.5 \text{ bytes/param} \approx 35.30 \text{ GB}$$
@@ -186,9 +186,16 @@ Where $\sigma(z) = \frac{1}{1 + e^{-z}}$, $\Delta \text{Agreement}_t$ measures u
 
 ---
 
-### 2.5 Offline Sync Protocol & 256 kbps Bandwidth Specification
+### 2.5 Dual-Tier PWA Architecture, Client Detection & Sync Protocol
 
-#### 1. Client PWA Offline Sync Protocol (`OfflineSyncEnvelope`)
+#### 1. Multi-Signal Detection Protocol
+Client conditionally loads the rich Desktop chunk based on real-time NetworkInformation API and CSS device profiling:
+- `navigator.connection.effectiveType` (loads Studio chunk if `4g`, defaults to Lite if `2g`/`3g`).
+- `navigator.connection.saveData` (defaults to Lite if `true`).
+- `window.innerWidth >= 1024` (desktop breakpoint).
+- **User Override**: 1-click persistent override toggle (`localStorage.getItem('tier_preference')`).
+
+#### 2. Client PWA Offline Sync Protocol (`OfflineSyncEnvelope`)
 
 ```json
 {
@@ -226,10 +233,12 @@ Where $\sigma(z) = \frac{1}{1 + e^{-z}}$, $\Delta \text{Agreement}_t$ measures u
 }
 ```
 
-#### 2. Bandwidth Budget Optimization (256 kbps Target)
-- Target maximum throughput: $256 \text{ kbps} = 32 \text{ KB/s}$.
-- Maximum turn payload size (compressed via Brotli): $\le 2.0 \text{ KB}$.
-- Transmission time per turn at 256 kbps: $t_{\text{transfer}} = \frac{2.0 \text{ KB}}{32 \text{ KB/s}} = 0.0625 \text{ seconds} = 62.5 \text{ ms}$.
+#### 3. Asymmetric Bandwidth Budget Optimization (256 kbps Target)
+- Target maximum throughput for Mobile Lite: $256 \text{ kbps} = 32 \text{ KB/s}$.
+- **Mobile Lite Core Shell**: $\le 150 \text{ KB}$ (gzipped) initial payload load.
+- **Desktop Studio Lazy Chunk**: $\sim 1.0\text{--}1.2 \text{ MB}$ (Three.js, Framer Motion, Monaco Editor).
+- Maximum turn payload size (compressed via Brotli/Protobuf): $\le 1.2 \text{ KB}$.
+- Transmission time per turn at 256 kbps: $t_{\text{transfer}} = \frac{1.2 \text{ KB}}{32 \text{ KB/s}} = 0.0375 \text{ seconds} = 37.5 \text{ ms}$.
 - Delta updates transmit only modified state channels $\Delta S_t$ rather than full dialogue history, keeping network overhead well within low-bandwidth constraints.
 
 ---

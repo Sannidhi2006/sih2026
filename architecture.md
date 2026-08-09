@@ -5,7 +5,7 @@
 **Document Version**: 2.0.0  
 **Status**: Approved Production Specification v2.0  
 **Date**: 2026-08-08  
-**Target Cloud Infrastructure**: GCP Confidential Space (AMD SEV-SNP TEE with Gramine/MirageOS Unikernels, SMT Disabled, Intel/AMD CET Shadow Stacks `-fcf-protection=full`) & Decoupled Cloud GPU Inference Clusters (NVIDIA L4 / A10G / H100 Pools)  
+**Target Cloud Infrastructure**: GCP Confidential Space (AMD SEV-SNP TEE with Gramine/MirageOS Unikernels, SMT Disabled, Intel/AMD CET Shadow Stacks `-fcf-protection=full`) & Decoupled Cloud GPU Inference Clusters (NVIDIA L4 / A10G / A100 / H100 Pools)  
 **Vector Database Infrastructure**: Distributed Milvus Cluster with Origin Tangent Space Hyperbolic Mapping Layer ($\text{Log}_0$)  
 **Core Orchestration**: LangGraph Stateful Cyclic Framework (DeltaChannels $\ge 1.2$) with Lock-Free Asynchronous UA-MCTS & Redpanda Event Streaming  
 **Client Target & Connectivity**: Offline-First Progressive Web App (PWA) with Local Curriculum DAG Caching & 256 kbps Low-Bandwidth Budgeting  
@@ -34,7 +34,7 @@ To reconcile strict privacy guarantees with high-throughput LLM inference, Versi
 
 The **Decoupled Architecture** solves this by establishing two distinct execution zones:
 - **CPU Secure TEE Enclave (GCP Confidential Space)**: AMD SEV-SNP memory encryption, SMT disabled (StackWarp mitigation), Intel/AMD CET Shadow Stacks. Houses LangGraph state management, private session keys, TEE-ORAM vector caches, verification gates, and credential signing engines.
-- **GPU Inference Cluster (Un-enclaved Cloud GPU VM Pool)**: Standard NVIDIA L4 / A10G / H100 instances running vLLM with native Multi-Token Prediction (MTP) and N-gram prompt lookup speculative decoding. Communicates with CPU TEE over dedicated, ephemeral mTLS 1.3 channels.
+- **GPU Inference Cluster (Un-enclaved Cloud GPU VM Pool)**: Standard NVIDIA L4 / A10G / A100 / H100 instances running vLLM with native Multi-Token Prediction (MTP) and N-gram prompt lookup speculative decoding (distinguishing 24GB GPUs [L4, A10G] for lighter tasks/embeddings/speculative lookup from 80GB GPUs [A100, H100] for 32B model single-card hosting). Communicates with CPU TEE over dedicated, ephemeral mTLS 1.3 channels.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -75,7 +75,7 @@ The **Decoupled Architecture** solves this by establishing two distinct executio
                                                   ▼
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                          HIGH-THROUGHPUT GPU INFERENCE POOL                                           │
-│  (Cloud GPU VM Instances: NVIDIA L4 / A10G / H100 with vLLM Engine)                                                    │
+│  (Cloud GPU VM Instances: NVIDIA L4 / A10G / A100 / H100 with vLLM Engine)                                             │
 │  - System 1 Socratic Tutor Model: Qwen2.5-32B-Instruct-AWQ (INT4 Weight Footprint ~18.5-19.8 GB)                      │
 │  - Speculative Decoding: vLLM Native Multi-Token Prediction (MTP) / N-gram Prompt Lookup (--speculative-model ngram)  │
 │  - First-Token Latency SLA <= 450ms, Streaming Speedup 2.09x - 2.45x                                                  │
@@ -288,18 +288,30 @@ impl HardVerificationGate {
 
 ---
 
-## 4. Offline-First PWA Architecture & Sync Protocol (R10)
+## 4. Single Adaptive PWA Architecture & Dual-Tier UX (R10)
 
-### 4.1 Client PWA & Local IndexedDB Architecture
+### 4.1 Adaptive Dual-Tier Philosophy
+To simultaneously support low-connectivity rural environments (256 kbps) and provide an immersive visual experience on high-speed desktop connections, the client is architected as a **Single Adaptive Progressive Web App (PWA)** using Vite dynamic imports. It serves two distinct tiers from a unified codebase:
 
-To support deployment in low-connectivity environments, the client application is structured as an **Offline-First Progressive Web App (PWA)** powered by Workbox Service Workers (`sw.js`) and client-side IndexedDB storage (`idb`).
+1. **Tier 1: Mobile Lite (Data Saver)**: $\le 150\text{ KB}$ (gzip) initial load. Utilizes a semantic text-based accordion DAG, clean streaming chat, KaTeX micro-subset, and pure CSS transforms. Heavy libraries (WebGL, Framer) are strictly excluded.
+2. **Tier 2: Desktop Studio (Rich FX)**: Lazily loads an additional $\sim 1.2\text{ MB}$ chunk. Activates a Split-Pane Learning Studio, interactive Three.js / Canvas 2D Poincaré hyperbolic skill graph, Framer Motion transitions, and a live Feynman visual scratchpad.
+
+### 4.2 Multi-Signal Detection & Dynamic Loading
+The PWA conditionally fetches the `desktop-studio.chunk.js` based on a multi-signal fallback protocol:
+- **Network API**: Evaluates `navigator.connection.effectiveType` (`4g` required for Studio).
+- **Data Saver**: Enforces Lite mode if `navigator.connection.saveData === true`.
+- **Hardware**: Asserts `window.innerWidth >= 1024` and `navigator.hardwareConcurrency >= 4`.
+- **User Override**: A persistent quality toggle in the top navigation bar (`⚡ Lite` $\leftrightarrow$ `✨ Studio`) allows the user to manually override detection heuristics, saving state in `localStorage`.
+
+### 4.3 Unified Local DAG Execution & Delta Sync
+Both tiers share a common Workbox Service Worker (`sw.js`) and IndexedDB local store (`idb`), ensuring 100% offline parity regardless of the active visual tier.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                    OFFLINE-FIRST PWA CLIENT                                      │
+│                             SINGLE ADAPTIVE PWA CLIENT (Vite Core)                               │
 │                                                                                                  │
 │  ┌───────────────────────────┐    Cached Read    ┌────────────────────────────────────────────┐  │
-│  │   Workbox Service Worker  ├──────────────────►│ IndexedDB Storage (idb)                    │  │
+│  │   Workbox Service Worker  ├──────────────────►│ Unified IndexedDB Storage (idb)            │  │
 │  │   (sw.js Lifecycle Host)  │                   │ - curriculum_dag_store (Pre-fetched DAGs)  │  │
 │  └─────────────┬─────────────┘                   │ - offline_action_queue (Pending Transcripts)│  │
 │                │                                 └────────────────────────────────────────────┘  │
@@ -307,35 +319,19 @@ To support deployment in low-connectivity environments, the client application i
 │                ▼                                                                                 │
 │  ┌────────────────────────────────────────────────────────────────────────────────────────────┐  │
 │  │   DELTA SYNCHRONIZATION PROTOCOL ENGINE (256 kbps Bandwidth Envelope)                      │  │
-│  │   - Compressed Binary Protobuf / CBOR Delta Payload Packaging                              │  │
-│  │   - Exponential Backoff Retry with Background Sync API Registration                         │  │
+│  │   - Compressed Binary Protobuf / CBOR Delta Payload Packaging (<= 1.2 KB / turn)           │  │
+│  │   - Exponential Backoff Retry with Background Sync API Registration                        │  │
 │  └──────────────────────────────────────────────┬─────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────┼────────────────────────────────────────────────┘
-                                                  │ 256 kbps Compressed Delta Sync
+                                                  │ Protobuf Compressed Delta Sync
                                                   ▼
                                        API Gateway Endpoint
 ```
 
----
-
-### 4.2 Curriculum DAG Local Caching & Sync Protocol
-
-1. **Pre-fetching Curriculum DAGs**: Upon first authentication, the PWA client downloads gzip-compressed curriculum DAG definitions for selected domains and stores them locally in `curriculum_dag_store`.
-2. **Offline Interactions**: When offline, student interaction transcripts and hesitation metrics are appended to `offline_action_queue` in IndexedDB. Socratic micro-hints are served locally using cached DAG nodes.
-3. **Delta Sync Engine**: When network connectivity is detected, the Background Sync API triggers the `DeltaSyncEngine`:
-   - Extracts queued interactions, packages them into binary Protobuf payloads, and transmits differential state updates $\Delta S_t$ to the server.
-   - Receives server-side progress diffs and updates local IndexedDB state seamlessly.
-
----
-
-### 4.3 256 kbps Bandwidth Budgeting & Low-Connectivity Envelope
-
-The PWA client enforces a strict **256 kbps maximum bandwidth budget**, enabling smooth operation over degraded 2G/3G networks.
-
-#### Bandwidth Optimization Strategies:
-- **Binary Serialization**: Replaces JSON with compact Protocol Buffers (Protobuf) or CBOR, reducing payload sizes by $65\text{--}80\%$.
+### 4.4 Asymmetric Bandwidth Budgeting
+- **Binary Serialization**: Replaces JSON with compact Protocol Buffers (Protobuf) or CBOR.
 - **Differential Telemetry Streaming**: Client streams delta changes rather than full transcripts ($\le 1.2 \text{ KB}$ per interaction turn).
-- **Adaptive Asset Loading**: Static PWA UI assets are cached indefinitely via Service Worker cache storage ($S_{\text{bundle}} \le 1.5 \text{ MB}$ initial download).
+- **Adaptive Asset Loading**: Static PWA UI assets are cached via Service Worker. Mobile Lite shell is strictly bounded to $\le 150 \text{ KB}$, satisfying the 256 kbps bandwidth constraint.
 
 ---
 
@@ -355,7 +351,7 @@ LangGraph enforces **DeltaChannels** differential state serialization. Instead o
 
 ### 5.2 System 1 Tutor with vLLM MTP & N-gram Speculative Decoding
 
-- **Target Model Sizing**: `Qwen2.5-32B-Instruct-AWQ` (~18.5–19.8 GB weight footprint). Leaves ~12–13 GB headroom in 32GB GPU instances (`n2d-standard-8` or L4 24GB/48GB pools) for KV cache and execution state.
+- **Target Model Sizing**: Qwen2.5-32B-Instruct-AWQ (~18.5–19.8 GB weight footprint, total 28.00 GB VRAM requirement with KV cache & runtime). Hosted on 80GB GPU instances (NVIDIA A100 80GB / H100 80GB) leaving ~52 GB headroom, or multi-GPU 24GB pools (L4 24GB / A10G 24GB). (Note: n2d-standard-8 AMD EPYC is CPU host for TEE enclaves).
 - **Speculative Acceleration**: Uses vLLM native Multi-Token Prediction (MTP) or N-gram Prompt Lookup Decoding (`--speculative-model ngram`). N-gram prompt lookup extracts repeating candidate sequences directly from the prompt context, achieving $2.09\times\text{--}2.45\times$ speculative speedup while incurring **zero parameter weight memory footprint**.
 
 ---
