@@ -1,27 +1,27 @@
-# System Architecture Specification v2.0
+# System Architecture Specification v2.1
 
 # Project Title: Self-Sovereign Socratic Engine & Human Capital Economic Protocol
 
-**Document Version**: 2.0.0  
-**Status**: Approved Production Specification v2.0  
-**Date**: 2026-08-08  
+**Document Version**: 2.1.0  
+**Status**: Approved Production Specification v2.1  
+**Date**: 2026-08-11  
 **Target Cloud Infrastructure**: GCP Confidential Space (AMD SEV-SNP TEE with Gramine/MirageOS Unikernels, SMT Disabled, Intel/AMD CET Shadow Stacks `-fcf-protection=full`) & Decoupled Cloud GPU Inference Clusters (NVIDIA L4 / A10G / A100 / H100 Pools)  
-**Vector Database Infrastructure**: Distributed Milvus Cluster with Origin Tangent Space Hyperbolic Mapping Layer ($\text{Log}_0$)  
+**Vector Database Infrastructure**: PostgreSQL (pgvector) Consolidation & GNN Reasoning Layer with Origin Tangent Space Hyperbolic Mapping ($\text{Log}_0$)  
 **Core Orchestration**: LangGraph Stateful Cyclic Framework (DeltaChannels $\ge 1.2$) with Lock-Free Asynchronous UA-MCTS & Redpanda Event Streaming  
 **Client Target & Connectivity**: Offline-First Progressive Web App (PWA) with Local Curriculum DAG Caching & 256 kbps Low-Bandwidth Budgeting  
 **National DPI Federation**: DigiLocker API Setu HMAC-SHA256 Async Webhook Callbacks (700M+ registered users) & B2B University White-Label Portals  
 
 ---
 
-## Executive Summary & Architecture Overview v2.0
+## Executive Summary & Architecture Overview v2.1
 
-Version 2.0 of the System Architecture Specification establishes a strictly decoupled, highly performant, production-ready enterprise baseline for the Self-Sovereign Socratic Engine. This architecture decouples private cognitive evaluation executed inside secure hardware CPU enclaves from high-throughput GPU model inference and distributed vector storage.
+Version 2.1 of the System Architecture Specification establishes a strictly decoupled, highly performant, production-ready enterprise baseline for the Self-Sovereign Socratic Engine. This architecture decouples private cognitive evaluation executed inside secure hardware CPU enclaves from high-throughput GPU model inference and relational vector storage.
 
-Key architectural shifts in Version 2.0:
-1. **Decoupled TEE / GPU Execution (R1)**: Private session handling, memory-safe state serialization, and verification gates operate inside GCP Confidential Space AMD SEV-SNP CPU TEE nodes. Heavy LLM generation (Qwen2.5-32B INT4 AWQ) is offloaded to scalable, high-throughput Cloud GPU pools via encrypted mTLS gRPC channels, eliminating severe TEE memory constraints and GPU virtualization overheads. An experimental track for NVIDIA H100 Hopper Confidential Computing (CC) mode is formally documented.
-2. **Milvus + Hyperbolic Tangent Mapping ($\text{Log}_0$) (R3)**: Production vector indexing leverages a distributed Milvus cluster paired with an explicit origin tangent space projection ($\text{Log}_0(u) = \text{artanh}(\|u\|)\frac{u}{\|u\|}$). Unquantized 32-bit scalar norms $\|u\|$ are preserved to enable exact Poincaré metric reconstruction while using standardized Euclidean vector indexing engines. Legacy HyperspaceDB is relocated to V2 Appendix.
-3. **Hard Verification Gates (R9a)**: Mandatory two-phase verification gates (file-existence audits and BLAKE3/SHA-256 cryptographic content-hash verification) validate all generated artifacts, model checkpoints, and evaluation results before any pipeline self-certifies as complete.
-4. **Offline-First PWA & 256 kbps Bandwidth Budget (R10)**: Client UX is architected as an offline-first Progressive Web App (PWA) using IndexedDB local storage and Workbox Service Workers. Curriculum DAGs are pre-fetched and cached locally, with differential state sync operating strictly within a 256 kbps low-bandwidth envelope for low-connectivity regions. Vernacular multi-language capabilities are relocated to V2 Appendix.
+Key architectural shifts in Version 2.1:
+1. **Decoupled TEE / GPU Execution (R1)**: Private session handling, memory-safe state serialization, and verification gates operate inside GCP Confidential Space AMD SEV-SNP CPU TEE nodes. Heavy LLM generation (Qwen2.5-32B INT4 AWQ) is offloaded to scalable, high-throughput Cloud GPU pools via encrypted mTLS gRPC channels, leveraging **SGLang (RadixAttention)** for optimal multi-turn cache reuse. An experimental track for NVIDIA H100 Hopper CC mode is formally documented.
+2. **PostgreSQL (pgvector) Consolidation & GNN Reasoning Layer (R3)**: Production vector indexing consolidates into PostgreSQL via `pgvector`, eliminating distributed Milvus cluster overhead for workloads under 100M vectors. This enables ACID transactional joins. A **Graph Neural Network (GNN)** layer operates over the curriculum DAG to natively enforce strict topological prerequisites, treating vector similarity purely as the semantic entry retrieval layer. The origin tangent space projection ($\text{Log}_0$) is preserved for hyperbolic embeddings.
+3. **Hard Verification Gates & Deterministic Sycophancy Mitigation (R9a)**: Mandatory two-phase verification gates validate generated artifacts via file-existence audits and BLAKE3/SHA-256 cryptographic content-hashes. Sycophancy detection now exclusively relies on deterministic, external verification (CAS Oracles, Linters), fully deprecating circular LLM self-assessment metrics (e.g., Sycophantic Drift Score).
+4. **Offline-First PWA & 256 kbps Bandwidth Budget (R10)**: Client UX is architected as an offline-first Progressive Web App (PWA) using IndexedDB local storage and Workbox Service Workers. Curriculum DAGs are pre-fetched and cached locally, with differential state sync operating strictly within a 256 kbps low-bandwidth envelope for low-connectivity regions. 
 5. **Clean V1 Main Body & V2 / Future Work Appendix (R2)**: All decentralized compute, cryptographic proving, custom token, escrow, and legacy protocol extensions are relocated to a dedicated "V2 / Future Work Appendix". V1 production infrastructure operates cleanly using standard cloud and enterprise primitives.
 
 ---
@@ -34,7 +34,7 @@ To reconcile strict privacy guarantees with high-throughput LLM inference, Versi
 
 The **Decoupled Architecture** solves this by establishing two distinct execution zones:
 - **CPU Secure TEE Enclave (GCP Confidential Space)**: AMD SEV-SNP memory encryption, SMT disabled (StackWarp mitigation), Intel/AMD CET Shadow Stacks. Houses LangGraph state management, private session keys, TEE-ORAM vector caches, verification gates, and credential signing engines.
-- **GPU Inference Cluster (Un-enclaved Cloud GPU VM Pool)**: Standard NVIDIA L4 / A10G / A100 / H100 instances running vLLM with native Multi-Token Prediction (MTP) and N-gram prompt lookup speculative decoding (distinguishing 24GB GPUs [L4, A10G] for lighter tasks/embeddings/speculative lookup from 80GB GPUs [A100, H100] for 32B model single-card hosting). Communicates with CPU TEE over dedicated, ephemeral mTLS 1.3 channels.
+- **GPU Inference Cluster (Un-enclaved Cloud GPU VM Pool)**: Standard NVIDIA L4 / A10G / A100 / H100 instances running **SGLang** with **RadixAttention** prefix caching for optimal multi-turn Socratic session context reuse (distinguishing 24GB GPUs [L4, A10G] for lighter tasks/embeddings from 80GB GPUs [A100, H100] for 32B model single-card hosting). Communicates with CPU TEE over dedicated, ephemeral mTLS 1.3 channels.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -53,9 +53,9 @@ The **Decoupled Architecture** solves this by establishing two distinct executio
                                 │ Raw Telemetry & Transcripts                               │ Vector Search Queries
                                 ▼                                                           ▼
 ┌───────────────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────────┐
-│        REDPANDA EVENT STREAMING LOG (Upstream)            │   │              DISTRIBUTED MILVUS CLUSTER               │
-│  - Immutable telemetry & dialogue audit log               │   │ - Tangent Space Vector Indexing (Log_0 Mapping)       │
-│  - Asynchronous background analytics ingestion            │   │ - Scalar Norm Payload Storage & Rescaled Poincare Search│
+│        REDPANDA EVENT STREAMING LOG (Upstream)            │   │          POSTGRESQL (pgvector) & GNN LAYER            │
+│  - Immutable telemetry & dialogue audit log               │   │ - ACID Relational Joins & Log_0 Tangent Search        │
+│  - Asynchronous background analytics ingestion            │   │ - DAG-GNN Topological Prerequisite Reasoning          │
 └───────────────────────────────┬───────────────────────────┘   └───────────────────────────┬───────────────────────────┘
                                 │ Stream Ingestion                                          │ Vector Context
                                 └───────────────────────────┬───────────────────────────────┘
@@ -75,9 +75,9 @@ The **Decoupled Architecture** solves this by establishing two distinct executio
                                                   ▼
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                          HIGH-THROUGHPUT GPU INFERENCE POOL                                           │
-│  (Cloud GPU VM Instances: NVIDIA L4 / A10G / A100 / H100 with vLLM Engine)                                             │
+│  (Cloud GPU VM Instances: NVIDIA L4 / A10G / A100 / H100 with SGLang Engine)                                           │
 │  - System 1 Socratic Tutor Model: Qwen2.5-32B-Instruct-AWQ (INT4 Weight Footprint ~18.5-19.8 GB)                      │
-│  - Speculative Decoding: vLLM Native Multi-Token Prediction (MTP) / N-gram Prompt Lookup (--speculative-model ngram)  │
+│  - Prefix Caching: SGLang RadixAttention (Radix Tree KV Cache for perfect multi-turn session reuse)                   │
 │  - First-Token Latency SLA <= 450ms, Streaming Speedup 2.09x - 2.45x                                                  │
 └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -88,10 +88,10 @@ The **Decoupled Architecture** solves this by establishing two distinct executio
 
 1. **Client Request Ingestion**: The PWA client sends compressed dialogue inputs and local hesitation metrics over TLS 1.3 to the API Gateway.
 2. **TEE Session Ingestion**: The API Gateway forwards the request to the CPU TEE enclave (`n2d-standard-8` 32GB). The enclave decrypts the request, validates JWT authorization tokens, and updates the LangGraph session state via `DeltaChannels`.
-3. **Private Retrieval**: The CPU TEE queries the Distributed Milvus Cluster. Vector embeddings mapped via $\text{Log}_0$ are retrieved, and private context shuffling occurs inside the TEE using Path-ORAM / Ring-ORAM ($\le 100\text{ms}$).
+3. **Private Retrieval**: The CPU TEE queries the PostgreSQL (pgvector) cluster and passes semantic candidates through the DAG-GNN prerequisite reasoning layer. Vector embeddings mapped via $\text{Log}_0$ are retrieved, and private context shuffling occurs inside the TEE using Path-ORAM / Ring-ORAM ($\le 100\text{ms}$).
 4. **GPU Inference Dispatch**: The CPU TEE constructs the formatted Socratic prompt context and sends an encrypted gRPC payload over mTLS to the GPU Inference Pool.
-5. **Speculative Token Generation**: The GPU node executes vLLM inference over `Qwen2.5-32B-Instruct-AWQ`. N-gram prompt lookup extracts repeating tokens from context, streaming output tokens back to the CPU TEE with Time-To-First-Token (TTFT) $\le 450\text{ms}$.
-6. **Verification & Response Delivery**: The CPU TEE processes generated tokens, passes them through Hard Verification Gates, signs output payloads with TEE-backed ECDSA key pairs, and streams response chunks back through the Gateway to the PWA client.
+5. **Token Generation**: The GPU node executes SGLang inference over `Qwen2.5-32B-Instruct-AWQ`. RadixAttention achieves near-perfect KV cache reuse for the multi-turn session history, streaming output tokens back to the CPU TEE with Time-To-First-Token (TTFT) $\le 450\text{ms}$.
+6. **Verification & Response Delivery**: The CPU TEE processes generated tokens, passes them through Hard Verification Gates and Deterministic Checkers, signs output payloads with TEE-backed ECDSA key pairs, and streams response chunks back through the Gateway to the PWA client.
 
 ---
 
@@ -103,12 +103,12 @@ The system enforces a strict total turn SLA of $T_{\text{turn}} \le 1.20\text{s}
 | :--- | :--- | :---: | :---: | :--- |
 | **Ingress & Auth** | Gateway Routing, JWT Validation, IP Check | $15 \text{ ms}$ | $30 \text{ ms}$ | Async Rust Gateway (`axum` / `tokio`) |
 | **TEE State Prep** | LangGraph DeltaChannels State Unpack | $25 \text{ ms}$ | $50 \text{ ms}$ | $O(N)$ Differential Serialization |
-| **Vector Retrieval** | Milvus Index Search + Tangent Mapping | $35 \text{ ms}$ | $70 \text{ ms}$ | Tangent Space HNSW Indexing |
+| **Vector Retrieval** | pgvector Search + GNN Topological Routing | $35 \text{ ms}$ | $70 \text{ ms}$ | ACID pgvector Joins & DAG-GNN Pre-computation |
 | **TEE-ORAM Shuffle** | Enclave Path-ORAM Tree Access Shuffling | $45 \text{ ms}$ | $100 \text{ ms}$ | Ring-ORAM Binary Tree in Enclave RAM |
 | **UA-MCTS Rollout** | System 2 Lock-Free Trajectory Planning | $230 \text{ ms}$ | $400 \text{ ms}$ | Atomic `CAS` Operations (Depth/Width $\le 2$) |
 | **GPU Network RTT** | CPU TEE $\leftrightarrow$ GPU Pool mTLS Transfer | $10 \text{ ms}$ | $20 \text{ ms}$ | Dedicated High-Bandwidth Cloud VPC |
-| **GPU TTFT** | vLLM First-Token Generation | $350 \text{ ms}$ | $450 \text{ ms}$ | Qwen2.5-32B AWQ INT4 Pre-warm |
-| **Speculative Stream** | Stream 150 Socratic tokens ($\sim 45$ tok/s) | $450 \text{ ms}$ | $600 \text{ ms}$ | N-gram / MTP Prompt Lookup ($2.09\times$ speedup) |
+| **GPU TTFT** | SGLang First-Token Generation | $350 \text{ ms}$ | $450 \text{ ms}$ | Qwen2.5-32B AWQ INT4 Pre-warm & Radix Cache Hit |
+| **Streaming Output** | Stream 150 Socratic tokens ($\sim 45$ tok/s) | $450 \text{ ms}$ | $600 \text{ ms}$ | SGLang Throughput Optimization |
 | **Verification Gate** | File-existence & SHA-256 hash checks | $20 \text{ ms}$ | $40 \text{ ms}$ | In-memory BLAKE3 / SHA-256 hashing |
 | **Egress Streaming** | Gateway to PWA Client Stream | $20 \text{ ms}$ | $40 \text{ ms}$ | HTTP/2 Chunked Protobuf Streaming |
 | **TOTAL TURN SLA** | **End-to-End System Turn Cycle** | **$1200 \text{ ms}$** | **$1800 \text{ ms}$** | **Coupled Parallel Pipeline Optimization** |
@@ -145,17 +145,17 @@ As an **experimental track** for future unified TEE/GPU deployment, Version 2.0 
 
 ---
 
-## 2. Vector Database Architecture & Hyperbolic Projection Layer (R3)
+## 2. PostgreSQL (pgvector) & DAG-GNN Reasoning Layer (R3)
 
-### 2.1 Distributed Milvus Vector Database Infrastructure
+### 2.1 pgvector Consolidation & Topological Prerequisite Reasoning
 
-Production RAG and curriculum retrieval are powered by a distributed **Milvus** vector database cluster deployed inside the cloud VPC. 
+Production RAG and curriculum retrieval are powered by a **PostgreSQL (pgvector)** database paired with a **Graph Neural Network (GNN)** layer, consolidating vector search directly alongside relational state.
 
-Milvus architecture components:
-- **Proxy Layer**: Stateless target endpoint handling client connections, authentication, query parsing, and result aggregation.
-- **Coordinator Nodes**: Root Coordinator, Data Coordinator, and Index Coordinator managing collection topology and segment allocation.
-- **Worker Nodes**: Query Nodes (executing memory-mapped vector search) and Index Nodes (building HNSW index structures).
-- **Object Storage & Metadata**: MinIO / Cloud Storage backing persistent vector segments, with Etcd managing cluster metadata and consensus.
+#### 1. pgvector Semantic Retrieval
+`pgvector` handles initial semantic entry-point candidate retrieval. By consolidating the vector store into the relational database, we eliminate the operational overhead of a distributed vector cluster, enabling strict ACID transactional joins between user profile metadata and embedding tables.
+
+#### 2. DAG-GNN (Directed Acyclic Graph Neural Network)
+Vector similarity is symmetric and lacks strict partial ordering. To enforce the structural constraint that "Concept A must precede Concept B", semantic candidates retrieved by `pgvector` are passed through a **DAG-GNN** reasoning layer. This explicitly enforces topological flow and acyclicity (via message passing over the DAG structure) to generate mathematically valid personalized learning paths.
 
 ---
 
@@ -163,18 +163,18 @@ Milvus architecture components:
 
 Educational concept hierarchies and skill DAGs exhibit scale-free hyperbolic tree geometries. Standard Euclidean indexing distorts distances near the boundary of the Poincaré disk model $\mathbb{B}^d = \{x \in \mathbb{R}^d : \|x\| < 1\}$ with metric tensor $g_x = \left(\frac{2}{1-\|x\|^2}\right)^2 I_d$.
 
-To utilize high-throughput Euclidean vector engines (Milvus HNSW) without metric distortion, Version 2.0 implements a **Conformal Scaling Tangent Space Adaptation Layer**:
+To utilize high-throughput Euclidean vector engines (pgvector HNSW) without metric distortion, Version 2.1 implements a **Conformal Scaling Tangent Space Adaptation Layer**:
 
 #### 1. Tangent Space Mapping ($\text{Log}_0$):
-Vectors $u \in \mathbb{B}^d$ are projected from the Poincaré disk onto the origin tangent space $T_0\mathbb{B}^d \cong \mathbb{R}^d$ prior to ingestion into Milvus:
+Vectors $u \in \mathbb{B}^d$ are projected from the Poincaré disk onto the origin tangent space $T_0\mathbb{B}^d \cong \mathbb{R}^d$ prior to ingestion into pgvector:
 $$\text{Log}_0(u) = \text{artanh}(\|u\|) \frac{u}{\|u\|}$$
 where $\|u\| = \sqrt{\sum_{i=1}^d u_i^2}$ represents the Euclidean norm clipped to $\|u\| \le 1 - 10^{-7}$.
 
-#### 2. Tangent Indexing in Milvus:
-The mapped tangent vectors $\mathbf{v}_{\text{tangent}} = \text{Log}_0(u)$ are indexed in Milvus using standard Euclidean HNSW (`metric_type: L2` or `IP`).
+#### 2. Tangent Indexing in pgvector:
+The mapped tangent vectors $\mathbf{v}_{\text{tangent}} = \text{Log}_0(u)$ are indexed in pgvector using standard Euclidean HNSW (using the `vector` or `halfvec` type with `vector_l2_ops`).
 
 #### 3. Poincaré Distance Reconstruction:
-Milvus stores the unquantized 32-bit float scalar norm $\|u\|$ as an auxiliary payload attribute. Upon candidate retrieval, tangent vectors $x = \text{Log}_0(u)$ and $y = \text{Log}_0(v)$ are mapped back to Poincaré ball vectors via the inverse exponential map $\text{Exp}_0: \mathbb{R}^d \to \mathbb{B}^d$:
+PostgreSQL stores the unquantized 32-bit float scalar norm $\|u\|$ as a standard relational column. Upon candidate retrieval, tangent vectors $x = \text{Log}_0(u)$ and $y = \text{Log}_0(v)$ are mapped back to Poincaré ball vectors via the inverse exponential map $\text{Exp}_0: \mathbb{R}^d \to \mathbb{B}^d$:
 $$\text{Exp}_0(x) = \text{tanh}(\|x\|) \frac{x}{\|x\|}, \quad \text{for } x \neq \mathbf{0}, \quad \text{Exp}_0(\mathbf{0}) = \mathbf{0}$$
 The exact hyperbolic distance is computed using the $\text{Exp}_0$ mapped ball vectors:
 $$d_{\mathbb{B}}(u, v) = \text{arcosh}\left(1 + 2 \frac{\|\text{Exp}_0(x) - \text{Exp}_0(y)\|^2}{(1 - \|\text{Exp}_0(x)\|^2)(1 - \|\text{Exp}_0(y)\|^2)}\right)$$
@@ -182,29 +182,16 @@ where $x = \text{Log}_0(u)$ and $y = \text{Log}_0(v)$.
 
 *Numerical Stability Constraint*: Distance reconstruction computations MUST use float64 (`f64`) precision or store the residual scalar conformal term $\gamma_u = 1 - \|\text{Exp}_0(x)\|^2$ directly in float64 format to prevent float32 denominator catastrophic cancellation and rounding errors near the boundary $\|u\| \to 1$.
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MilvusHyperbolicCollectionSchema",
-  "type": "object",
-  "properties": {
-    "collection_name": { "type": "string", "enum": ["curriculum_nodes", "epistemic_rag_chunks"] },
-    "vector_dimension": { "type": "integer", "default": 1536 },
-    "metric_type": { "type": "string", "enum": ["L2", "INNER_PRODUCT"] },
-    "index_type": { "type": "string", "enum": ["HNSW", "RHNSW_FLAT"] },
-    "hyperbolic_projection": {
-      "type": "object",
-      "properties": {
-        "mapping_function": { "type": "string", "const": "Log0_artanh_tangent" },
-        "norm_clipping_threshold": { "type": "number", "default": 0.9999999 },
-        "store_scalar_norm": { "type": "boolean", "const": true }
-      },
-      "required": ["mapping_function", "norm_clipping_threshold", "store_scalar_norm"]
-    }
-  },
-  "required": ["collection_name", "vector_dimension", "metric_type", "index_type", "hyperbolic_projection"],
-  "additionalProperties": false
-}
+```sql
+CREATE TABLE curriculum_nodes (
+    node_id UUID PRIMARY KEY,
+    topic_name TEXT NOT NULL,
+    tangent_vector vector(1536),
+    scalar_norm DOUBLE PRECISION NOT NULL,
+    metadata JSONB
+);
+
+CREATE INDEX ON curriculum_nodes USING hnsw (tangent_vector vector_l2_ops);
 ```
 
 ---
@@ -349,10 +336,10 @@ LangGraph enforces **DeltaChannels** differential state serialization. Instead o
 
 ---
 
-### 5.2 System 1 Tutor with vLLM MTP & N-gram Speculative Decoding
+### 5.2 System 1 Tutor with SGLang & RadixAttention
 
 - **Target Model Sizing**: Qwen2.5-32B-Instruct-AWQ (~18.5–19.8 GB weight footprint, total 28.00 GB VRAM requirement with KV cache & runtime). Hosted on 80GB GPU instances (NVIDIA A100 80GB / H100 80GB) leaving ~52 GB headroom, or multi-GPU 24GB pools (L4 24GB / A10G 24GB). (Note: n2d-standard-8 AMD EPYC is CPU host for TEE enclaves).
-- **Speculative Acceleration**: Uses vLLM native Multi-Token Prediction (MTP) or N-gram Prompt Lookup Decoding (`--speculative-model ngram`). N-gram prompt lookup extracts repeating candidate sequences directly from the prompt context, achieving $2.09\times\text{--}2.45\times$ speculative speedup while incurring **zero parameter weight memory footprint**.
+- **RadixAttention Prefix Caching**: The Socratic Engine relies on long, multi-turn dialogue where the system prompt and history act as a massive static prefix. **SGLang** is utilized over vLLM because its Radix Tree-based KV cache management (RadixAttention) natively tracks prefix sequences across multiple API calls without redundant recomputation. This guarantees optimal cache hits during highly-branched Socratic reasoning loops and significantly reduces Time-To-First-Token (TTFT) compared to hash-based chunking.
 
 ---
 
@@ -385,9 +372,10 @@ Cognitive state estimation and skill mastery tracking are anchored by **pyKT**, 
 - **Algebra2005 Benchmark**: AKT achieves AUC $0.844$ (vs DKT $0.775$).
 - **EdNet KT1 Benchmark**: AKT achieves AUC $0.771$.
 
-**Next Token Knowledge Tracing (NTKT)** is scoped strictly to out-of-band evaluation of student dialogue turn perplexity $\text{PPL}(\mathbf{T})$. Derived perplexity signals compute the **Sycophantic Drift Score ($\text{SDS}_t$)**:
-$$\text{SDS}_t = \sigma\left( w_1 \cdot (\text{PPL}(\mathbf{T}_t) - \text{PPL}_{\text{baseline}}) + w_2 \cdot \Delta \text{Agreement}_t - w_3 \cdot \phi_t \right)$$
-When $\text{SDS}_t > 0.65$, System 2 Director adjusts Socratic prompt constraints to halt sycophantic convergence.
+**Next Token Knowledge Tracing (NTKT)** is scoped strictly to out-of-band evaluation of student dialogue turn perplexity $\text{PPL}(\mathbf{T})$. 
+
+**Sycophancy Mitigation via Deterministic Verification:**
+Previous iterations utilized an LLM self-assessed "Sycophantic Drift Score", but this proved vulnerable to circular "meta-sycophancy" (the LLM flattering its own output). In Version 2.1, sycophancy mitigation is exclusively handled via **Deterministic Verification**. The LLM is restricted to subjective pedagogical tone, while all verifiable facts, math, and code are routed entirely through external, non-LLM Oracles (see Section 5.5). When a student proposes a solution, the CAS or Linter acts as the absolute ground truth, completely bypassing the risk of the LLM sycophantically agreeing with a flawed student answer.
 
 ---
 
@@ -445,7 +433,7 @@ Data processing, child telemetry protection, and identity verification operate i
 | **4. Verification Gate Failure** | SHA-256 hash mismatch or zero-byte file | Abort transaction; return `ERR_GATE_FAILED` | Pipeline Auditor |
 | **5. Low-Bandwidth Sync Timeout** | WebSync connection drop under 256 kbps | Queue payload in IndexedDB `offline_action_queue` | Service Worker Sync |
 | **6. DigiLocker Webhook Replay** | Invalid HMAC-SHA256 signature or timestamp | Drop webhook payload; log security alert | DPI Gateway Admin |
-| **7. Sycophantic Flip** | Lock-Free UA-MCTS trajectory entropy check | Reframing input; anchor Tutor to MCTS trajectory | Content Curator |
+| **7. Sycophantic Flip** | Deterministic CAS Oracle / Linter rejection | Absolute rejection of hallucinated math/code | Math Domain SME |
 | **8. StackWarp TEE Breach** | TPM PCR0 check failure or SMT active | Terminate enclave VM; refuse key release | Security Response Team |
 | **9. Symbolic Math Step Mismatch** | CAS Oracle AST equivalence check failure | Intercept step, trigger Socratic re-evaluation hint (`docs/math_verification.md`) | Math Domain SME |
 | **10. DPDP Consent Revocation** | Parental 1-click revocation webhook trigger | Immediate session kill + 24-hr PII purge (`docs/consent_architecture.md`) | Data Protection Officer |
@@ -459,15 +447,15 @@ Data processing, child telemetry protection, and identity verification operate i
 |                             DUAL-TRACK E2E TESTING FRAMEWORK                       |
 +------------------------------------------------------------------------------------+
 | TRACK A: OPAQUE-BOX REQUIREMENT-DRIVEN TESTING (TIERS 1 - 4)                       |
-|   - Tier 1: Unit & Schema Validation Tests (Milvus Log0, Gates, < 5ms)             |
-|   - Tier 2: Integration Tests (Redpanda Log, LangGraph DeltaChannels, GPU mTLS)   |
+|   - Tier 1: Unit & Schema Validation Tests (pgvector Log0, Gates, < 5ms)             |
+|   - Tier 2: Integration Tests (Redpanda Log, LangGraph DeltaChannels, SGLang KV Cache)   |
 |   - Tier 3: DPI Sandbox Integration Tests (DigiLocker Setu Async Webhooks)          |
 |   - Tier 4: Latency SLA Load Tests (First-Token <= 750ms, System Turn <= 1200ms)    |
 +------------------------------------------------------------------------------------+
 | TRACK B: WHITE-BOX ADVERSARIAL AUDITING & EFFICACY RCT (TIER 5)                    |
 |   - Tier 5a: TEE StackWarp (CVE-2025-29943) SMT Injection & PCR0 Quote Verification|
 |   - Tier 5b: Offline PWA Storage Tampering & 256 kbps Throttling Adversarial Audit |
-|   - Tier 5c: AI Agent Sycophancy & Multi-Turn Socratic Prompt Injection Audits     |
+|   - Tier 5c: Deterministic Oracle Bypass & Multi-Turn Socratic Prompt Injection Audits     |
 |   - Tier 5d: Pedagogical Efficacy Study Protocol (N=40 RCT, SRI Model, docs/efficacy_study_protocol.md)|
 +------------------------------------------------------------------------------------+
 ```
