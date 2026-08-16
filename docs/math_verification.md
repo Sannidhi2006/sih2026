@@ -6,6 +6,8 @@ LLMs inherently generate mathematical text probabilistically, making them suscep
 
 This specification defines a **Symbolic / Tool-Verified Math Verification Architecture** where mathematical correctness is deterministically adjudicated by external Computer Algebra Systems (CAS) such as **SymPy**, **Lean 4**, and **Wolfram Engine**.
 
+In the context of the **Living Evidence Graph of Human Capability**, the CAS verification engine acts as the deterministic oracle for **Evidence Vector $v_2$ (Application)** and provides fine-grained ground truth for **Evidence Vector $v_5$ (Failure)** and **Evidence Vector $v_6$ (Recovery)**. Rather than relying on subjective LLM evaluations, step-by-step mathematical reasoning is formally verified, generating un-gameable behavioral evidence records that feed directly into the learner's **Capability Evidence Chain** inside the TEE enclave.
+
 ```
 ┌─────────────────┐       Step Extraction       ┌──────────────────────┐
 │  LLM Socratic   │ ──────────────────────────> │ Intermediate LaTeX / │
@@ -332,29 +334,30 @@ Instead, formulate a Socratic question guiding the student to subtract 7 from 22
 
 ---
 
-## 6. Socratic Evaluation Flow & Student Visibility Control
+## 6. Socratic Evaluation Flow, Evidence Vector Updates & Student Visibility Control
 
-A core pedagogical requirement is maintaining a strict separation between **internal mathematical verification proofs** and **student-facing Socratic dialog**.
+A core pedagogical requirement is maintaining a strict separation between **internal mathematical verification proofs** and **student-facing Socratic dialog**, while channeling verification results into the learner's **Capability Evidence Chain**.
 
-### 6.1 Visibility Control Matrix
+### 6.1 Visibility & Capability Evidence Routing Matrix
 
 ```
        ┌────────────────────────────────────────────────────────┐
        │               Full Math Verification Pipeline           │
        └───────────────────────────┬────────────────────────────┘
                                    │
-         ┌─────────────────────────┴─────────────────────────┐
-         ▼                                                   ▼
-┌───────────────────────────────┐           ┌───────────────────────────────┐
-│ Internal System Engine View   │           │ Student UI Layer View         │
-│ (Hidden / Logged Only)        │           │ (Publicly Rendered)           │
-├───────────────────────────────┤           ├───────────────────────────────┤
-│ • Full SymPy AST & Code       │           │ • Socratic Prompts            │
-│ • Intermediate Solutions      │           │ • Conceptual Scaffolding      │
-│ • Numerical Ground Truth      │           │ • Encouraging Feedback        │
-│ • Proof Validation Logs       │           │ • Hint Dialogs                │
-└───────────────────────────────┘           └───────────────────────────────┘
+         ┌─────────────────────────┼─────────────────────────┐
+         ▼                         ▼                         ▼
+┌───────────────────────────────┐ ┌─────────────────────────┐ ┌───────────────────────────────┐
+│ Internal System Engine View   │ │ Capability Evidence Chain│ │ Student UI Layer View         │
+│ (Hidden / Logged Only)        │ │ (Living Evidence Graph) │ │ (Publicly Rendered)           │
+├───────────────────────────────┤ ├─────────────────────────┤ ├───────────────────────────────┤
+│ • Full SymPy AST & Code       │ │ • v2 Application Step   │ │ • Socratic Prompts            │
+│ • Intermediate Solutions      │ │ • v5 Error Detection    │ │ • Conceptual Scaffolding      │
+│ • Numerical Ground Truth      │ │ • v6 Recovery Gradient  │ │ • Encouraging Feedback        │
+│ • Proof Validation Logs       │ │ • Hardware Attestation  │ │ • Hint Dialogs                │
+└───────────────────────────────┘ └─────────────────────────┘ └───────────────────────────────┘
 ```
 
 1. **Proof & CAS Invisibility**: Students NEVER see SymPy code, raw proof objects, numerical answer dumps, or system error messages.
 2. **Socratic Alignment**: The system uses CAS ground truth solely to determine *if* the student's reasoning is mathematically valid, selecting hints based on the exact step where the algebraic branch diverged.
+3. **Capability Evidence Generation**: Each emitted `MathVerificationEventV2` directly scores **Evidence Vector $v_2$ (Application)** for procedural accuracy, records misconceptions under **Evidence Vector $v_5$ (Failure)**, and measures self-correction under **Evidence Vector $v_6$ (Recovery)**, maintaining an unalterable behavioral record without answer leaking.

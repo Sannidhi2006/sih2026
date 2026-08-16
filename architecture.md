@@ -7,7 +7,7 @@
 **Date**: 2026-08-11  
 **Target Cloud Infrastructure**: GCP Confidential Space (AMD SEV-SNP TEE with Gramine/MirageOS Unikernels, SMT Disabled, Intel/AMD CET Shadow Stacks `-fcf-protection=full`) & Decoupled Cloud GPU Inference Clusters (NVIDIA L4 / A10G / A100 / H100 Pools)  
 **Vector Database Infrastructure**: PostgreSQL (pgvector) Consolidation & GNN Reasoning Layer with Origin Tangent Space Hyperbolic Mapping ($\text{Log}_0$)  
-**Core Orchestration**: LangGraph Stateful Cyclic Framework (DeltaChannels $\ge 1.2$) with Lock-Free Asynchronous UA-MCTS & Redpanda Event Streaming  
+**Core Orchestration**: LangGraph Stateful Cyclic Framework (Standard Checkpointing & Channel Reducers) with Lock-Free Asynchronous UA-MCTS & Redpanda Event Streaming  
 **Client Target & Connectivity**: Offline-First Progressive Web App (PWA) with Local Curriculum DAG Caching & 256 kbps Low-Bandwidth Budgeting  
 **National DPI Federation**: DigiLocker API Setu HMAC-SHA256 Async Webhook Callbacks (700M+ registered users) & B2B University White-Label Portals  
 
@@ -65,7 +65,7 @@ The **Decoupled Architecture** solves this by establishing two distinct executio
 │  (GCP Confidential Space: AMD SEV-SNP RAM Encryption, SMT-Disabled StackWarp Defense, CET Shadow Stacks `-fcf-protection=full`)│
 │                                                                                                                       │
 │  ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  │
-│  │       LANGGRAPH MULTI-AGENT STATE ENGINE (DeltaChannels >= 1.2 Differential State Serialization)                 │  │
+│  │       LANGGRAPH MULTI-AGENT STATE ENGINE (LangGraph Standard Checkpointing & Channel Reducers)                 │  │
 │  │  - System 2 Director RL (Lock-Free Async UA-MCTS: Depth <= 2, Width <= 2, Timeout <= 400ms)                    │  │
 │  │  - TEE-ORAM Private RAG Buffer (Path-ORAM / Ring-ORAM inside Enclave RAM, Latency <= 100ms)                      │  │
 │  │  - Hard Verification Gate Engine (File-Existence Audit + SHA-256/BLAKE3 Content-Hash Validation)                 │  │
@@ -87,7 +87,7 @@ The **Decoupled Architecture** solves this by establishing two distinct executio
 ### 1.2 End-to-End Data Flow & Communication Protocols
 
 1. **Client Request Ingestion**: The PWA client sends compressed dialogue inputs and local hesitation metrics over TLS 1.3 to the API Gateway.
-2. **TEE Session Ingestion**: The API Gateway forwards the request to the CPU TEE enclave (`n2d-standard-8` 32GB). The enclave decrypts the request, validates JWT authorization tokens, and updates the LangGraph session state via `DeltaChannels`.
+2. **TEE Session Ingestion**: The API Gateway forwards the request to the CPU TEE enclave (`n2d-standard-8` 32GB). The enclave decrypts the request, validates JWT authorization tokens, and updates the LangGraph session state via channel reducers and AsyncRedisSaver.
 3. **Private Retrieval**: The CPU TEE queries the PostgreSQL (pgvector) cluster and passes semantic candidates through the DAG-GNN prerequisite reasoning layer. Vector embeddings mapped via $\text{Log}_0$ are retrieved, and private context shuffling occurs inside the TEE using Path-ORAM / Ring-ORAM ($\le 100\text{ms}$).
 4. **GPU Inference Dispatch**: The CPU TEE constructs the formatted Socratic prompt context and sends an encrypted gRPC payload over mTLS to the GPU Inference Pool.
 5. **Token Generation**: The GPU node executes SGLang inference over `Qwen2.5-32B-Instruct-AWQ`. RadixAttention achieves near-perfect KV cache reuse for the multi-turn session history, streaming output tokens back to the CPU TEE with Time-To-First-Token (TTFT) $\le 450\text{ms}$.
@@ -102,7 +102,7 @@ The system enforces a strict total turn SLA of $T_{\text{turn}} \le 1.20\text{s}
 | Pipeline Phase | Subsystem / Operation | SLA Target (ms) | Hard Ceiling (ms) | Primary Optimization Strategy |
 | :--- | :--- | :---: | :---: | :--- |
 | **Ingress & Auth** | Gateway Routing, JWT Validation, IP Check | $15 \text{ ms}$ | $30 \text{ ms}$ | Async Rust Gateway (`axum` / `tokio`) |
-| **TEE State Prep** | LangGraph DeltaChannels State Unpack | $25 \text{ ms}$ | $50 \text{ ms}$ | $O(N)$ Differential Serialization |
+| **TEE State Prep** | LangGraph Redis State Unpack | $25 \text{ ms}$ | $50 \text{ ms}$ | $O(N)$ Differential Serialization |
 | **Vector Retrieval** | pgvector Search + GNN Topological Routing | $35 \text{ ms}$ | $70 \text{ ms}$ | ACID pgvector Joins & DAG-GNN Pre-computation |
 | **TEE-ORAM Shuffle** | Enclave Path-ORAM Tree Access Shuffling | $45 \text{ ms}$ | $100 \text{ ms}$ | Ring-ORAM Binary Tree in Enclave RAM |
 | **UA-MCTS Rollout** | System 2 Lock-Free Trajectory Planning | $230 \text{ ms}$ | $400 \text{ ms}$ | Atomic `CAS` Operations (Depth/Width $\le 2$) |
@@ -320,19 +320,25 @@ Both tiers share a common Workbox Service Worker (`sw.js`) and IndexedDB local s
 - **Differential Telemetry Streaming**: Client streams delta changes rather than full transcripts ($\le 1.2 \text{ KB}$ per interaction turn).
 - **Adaptive Asset Loading**: Static PWA UI assets are cached via Service Worker. Mobile Lite shell is strictly bounded to $\le 150 \text{ KB}$, satisfying the 256 kbps bandwidth constraint.
 
+### 4.5 Local Decay Tracking & Timed-Feynman State Machine
+The client Service Worker evaluates local concept decay $M(t)$ against cached timestamps $t_{\text{last\_interaction}}$. 
+- When $M(t) < 0.50 \cdot M_0$, the local UI raises an ambient micro-quiz banner.
+- When the learner clicks "Start Timed Feynman Reflection", a local high-resolution countdown timer ($30\text{s}\text{--}300\text{s}$, default $120\text{s}$) initializes in Web Worker isolation.
+- Upon submission or timer expiration, the reflection payload is packed into `timed_reflection_events` with `telemetry_source: "explicit_timed_feynman"`, signed locally, and queued in IndexedDB `pwa_offline_store` for Redpanda ingestion.
+
 ---
 
 ## 5. Multi-Agent Socratic Engine & Trajectory Planner
 
-### 5.1 Tri-Agent Architecture & LangGraph Core DeltaChannels
+### 5.1 Tri-Agent Architecture & LangGraph Core State Engine
 
-The pedagogical engine operates via a tri-agent workflow managed by **LangGraph Core ($\ge 1.2$)**:
+The pedagogical engine operates via a tri-agent workflow managed by **LangGraph Core ($\ge 1.2$)**, continuously measuring and recording empirical observations across the **7 Evidence Vectors** ($v_1$ Questioning, $v_2$ Application, $v_3$ Transfer, $v_4$ Explanation, $v_5$ Failure, $v_6$ Recovery, $v_7$ Time):
 
-1. **System 1 Socratic Tutor**: Interactive dialogue agent executing Qwen2.5-32B INT4 AWQ over GPU pools, crafting pedagogical questions without revealing direct answers.
-2. **System 2 Director RL**: Strategic trajectory planner running inside the CPU TEE enclave. Uses Lock-Free Asynchronous UA-MCTS to select optimal pedagogical actions.
-3. **Red Team BKT Verifier Pool**: Background auditing pipeline checking student transcripts for sycophancy, guessing, or conceptual errors.
+1. **System 1 Socratic Tutor**: Interactive dialogue agent executing Qwen2.5-32B INT4 AWQ over GPU pools, crafting pedagogical questions without revealing direct answers, eliciting inquiry ($v_1$) and causal explanation ($v_4$).
+2. **System 2 Director RL**: Strategic trajectory planner running inside the CPU TEE enclave. Uses Lock-Free Asynchronous UA-MCTS to select optimal pedagogical actions based on POMDP capability state and evidence gaps.
+3. **Red Team BKT Verifier Pool**: Background auditing pipeline checking student transcripts for sycophancy, guessing, or conceptual errors, providing rigorous ground truth for failure engagement ($v_5$) and recovery gradients ($v_6$).
 
-LangGraph enforces **DeltaChannels** differential state serialization. Instead of writing full dialogue state snapshots $S_t$ ($O(N^2)$ write bloat), checkpointers store state diffs $\Delta S_t = S_t \setminus S_{t-1}$, converting I/O traffic over 50-turn sessions to flat $O(N)$ linear complexity.
+LangGraph enforces standard differential channel updates via native reducers (`typing.Annotated`) and `AsyncRedisSaver`. Instead of writing full dialogue state snapshots $S_t$ ($O(N^2)$ write bloat), checkpointers store state diffs $\Delta S_t = S_t \setminus S_{t-1}$, converting I/O traffic over 50-turn sessions to flat $O(N)$ linear complexity.
 
 ---
 
@@ -358,19 +364,30 @@ pub struct UAMCTSNode {
 }
 ```
 
-#### PUCT Selection Formula:
+#### PUCT Selection Formula & Empirical Benchmark Justification:
 $$U(s, a) = Q(s, a) + c_{\text{puct}} \cdot P(s, a) \cdot \frac{\sqrt{N(s)}}{1 + N(s, a)} + \gamma \cdot \sigma_{\text{entropy}}(s, a) + \beta \cdot \sigma^2(\text{logits})$$
-Execution bounds: $\text{Depth}_{\max} \le 2$, $\text{Width}_{\max} \le 2$, $T_{\text{timeout}} \le 400\text{ms}$.
+Execution bounds: $\text{Depth}_{\max} \le 2$, $\text{Width}_{\max} \le 2$, $T_{\text{timeout}} \le 230\text{ms}$ (hard ceiling $400\text{ms}$).
+
+**Empirical Benchmark Justification (`docs/research/mcts_benchmark_report.md`)**:
+- Across 100 benchmark episodes per config (3,249 total decisions) evaluated against 5 cognitive student archetypes in `scripts/benchmark_mcts.py`:
+  - **Baseline Config B ($D=2, W=2$)**: Achieved Mean Latency of $10.59\text{ms}$ (P50 $9.45\text{ms}$, P95 $17.84\text{ms}$, P99 $26.64\text{ms}$, Max $30.73\text{ms}$), Mean Nodes $7.0$, Peak Memory $510.97\text{KB}$, with **0.0% SLA violations** against the $230\text{ms}$ target (consuming only $4.6\%$ of allowable budget).
+  - **Deep/Wide Configurations ($D=3, W=2\text{--}3$ and $D=4, W=2$)**: Config D ($D=3, W=2$, Mean Latency $19.76\text{ms}$, P99 $48.68\text{ms}$), Config E ($D=3, W=3$, Mean Latency $23.09\text{ms}$, P99 $50.49\text{ms}$), and Config F ($D=4, W=2$, Mean Latency $21.81\text{ms}$, P99 $62.45\text{ms}$) demonstrated higher cumulative rewards ($+0.098$ to $+0.310$) and competence gains ($+0.183$ to $+0.264$) while maintaining 100% SLA compliance ($<63\text{ms}$ P99 latency), validating adaptive expansion for complex STEM nodes.
 
 ---
 
-### 5.4 pyKT Knowledge Tracing Mastery Engine & Scoped NTKT Perplexity Engine
+### 5.4 pyKT Capability & Evidence Tracing Engine & Scoped NTKT Perplexity Engine
 
-Cognitive state estimation and skill mastery tracking are anchored by **pyKT**, integrating Bayesian Knowledge Tracing (BKT), Deep Knowledge Tracing (DKT), and Attentive Knowledge Tracing (AKT) as the primary mastery signal:
+Cognitive state estimation and capability demonstration tracking are anchored by **pyKT**, integrating Bayesian Knowledge Tracing (BKT), Deep Knowledge Tracing (DKT), and Attentive Knowledge Tracing (AKT) to estimate competence probabilities $P(L_k)$ across the 7 Evidence Vectors:
 - **ASSISTments2009 Benchmark**: AKT achieves AUC $0.831$ (vs DKT $0.738$, BKT $0.672$).
 - **ASSISTments2015 Benchmark**: AKT achieves AUC $0.792$ (vs DKT $0.725$).
 - **Algebra2005 Benchmark**: AKT achieves AUC $0.844$ (vs DKT $0.775$).
 - **EdNet KT1 Benchmark**: AKT achieves AUC $0.771$.
+
+**Terminal State — Demonstrated Competence:**
+The platform permanently replaces static "mastery" claims with **Demonstrated Competence**, formally defined as:
+> *Evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions.*
+
+A capability node transitions to Demonstrated Competence when $P(L_k) \ge 0.85$, $\min(v_2, v_4, v_6) \ge 0.70$, $v_7 \ge 0.50$, and assessment conditions are verified by TEE attestation and deterministic CAS oracles.
 
 **Next Token Knowledge Tracing (NTKT)** is scoped strictly to out-of-band evaluation of student dialogue turn perplexity $\text{PPL}(\mathbf{T})$. 
 
@@ -381,7 +398,7 @@ Previous iterations utilized an LLM self-assessed "Sycophantic Drift Score", but
 
 ### 5.5 Symbolic Math Verification Engine & Computer Algebra System (CAS) Oracles
 
-For STEM and mathematical curricula, mathematical correctness is deterministically adjudicated by external Computer Algebra Systems (CAS) as specified in [`docs/math_verification.md`](docs/math_verification.md):
+For STEM and mathematical curricula, mathematical correctness is deterministically adjudicated by external Computer Algebra Systems (CAS) as specified in [`docs/math_verification.md`](docs/math_verification.md). CAS Oracles serve as the deterministic ground truth for **Evidence Vector $v_2$ (Application)** and provide precise error characterization for **Evidence Vectors $v_5$ (Failure)** and **$v_6$ (Recovery)**:
 - **SymPy Oracle**: Deterministic algebraic equivalence testing via AST simplification (`sympy.simplify`, `sympy.equals`).
 - **Lean 4 Oracle**: Formal theorem proving and type checking for formal discrete math proofs.
 - **Wolfram Engine Oracle**: Symbolic calculus and differential equation step verification.
@@ -409,7 +426,7 @@ Under UGC and NCrF regulations, direct automated credit deposits into student Ac
 
 ### 6.3 Standardized W3C Verifiable Credentials & OB3.0 Envelopes
 
-Mastered skills and completed curriculum DAG nodes are packaged into W3C Verifiable Credentials v2.0 and Open Badges 3.0 (OB3.0) JSON-LD envelopes signed by TEE-backed ECDSA key pairs (`did:key`).
+Nodes with Demonstrated Competence and their capability evidence chains are packaged into W3C Verifiable Credentials v2.0 and Open Badges 3.0 (OB3.0) JSON-LD envelopes signed by TEE-backed ECDSA key pairs (`did:key`), representing **Evidence-Backed Capability Profiles**.
 
 ---
 
@@ -420,6 +437,21 @@ Data processing, child telemetry protection, and identity verification operate i
 - **Multi-Lingual Notice Engine**: Pre-consent notices presented in English + 22 Scheduled Indian Languages with itemized granular toggles.
 - **Zero-Targeting Child Telemetry**: Telemetry pipeline enforces real-time field suppression and prompt anonymization for minor users under DPDP §9(2).
 - **1-Click Revocation API**: Synchronous session teardown and 24-hour asynchronous PII purge upon parent/user consent revocation.
+
+---
+
+### 6.5 Employer Semantic Capability Query API Engine
+
+The platform provides a comprehensive **Employer Semantic Capability Query API** that fundamentally redesigns talent evaluation from static certificate verification to semantic capability graph exploration:
+
+1. **Natural Language Capability Queries**: Enterprise recruiters query the Living Evidence Graph using expressive natural language (e.g., *"Find candidates who demonstrate strong independent reasoning in distributed consensus failure recovery, with high error recovery gradients and unassisted transfer"*).
+2. **Multi-Vector Evidence Filtering**: Recruiters filter candidate pools across precise Evidence Vector distributions:
+   - High Transfer Capability ($v_3 \ge 0.80$)
+   - High Explanatory / Reverse-Teaching Insight ($v_4 \ge 0.85$)
+   - Rapid Unassisted Failure Recovery ($v_6 \ge 0.80$)
+   - Longitudinal Retention Stability ($v_7 \ge 0.75$)
+3. **Capability Evidence Chain Inspection**: Employers inspect cryptographically attested interaction subgraphs showing actual problem contexts, cognitive friction levels ($\phi$), counter-arguments handled, and Feynman reverse-teaching transcripts.
+4. **Privacy-Preserving Selective Disclosure**: Candidates cryptographically authorize selective subgraph disclosures via W3C VC envelopes, allowing recruiters to verify real capability without exposing private interaction history.
 
 ---
 
@@ -447,8 +479,8 @@ Data processing, child telemetry protection, and identity verification operate i
 |                             DUAL-TRACK E2E TESTING FRAMEWORK                       |
 +------------------------------------------------------------------------------------+
 | TRACK A: OPAQUE-BOX REQUIREMENT-DRIVEN TESTING (TIERS 1 - 4)                       |
-|   - Tier 1: Unit & Schema Validation Tests (pgvector Log0, Gates, < 5ms)             |
-|   - Tier 2: Integration Tests (Redpanda Log, LangGraph DeltaChannels, SGLang KV Cache)   |
+|   - Tier 1: Unit & Schema Validation Tests (pgvector Log0, Gates, Timed-Feynman, < 5ms) |
+|   - Tier 2: Integration Tests (Redpanda Log, Distinct Metric Segregation, LangGraph) |
 |   - Tier 3: DPI Sandbox Integration Tests (DigiLocker Setu Async Webhooks)          |
 |   - Tier 4: Latency SLA Load Tests (First-Token <= 750ms, System Turn <= 1200ms)    |
 +------------------------------------------------------------------------------------+
@@ -459,6 +491,9 @@ Data processing, child telemetry protection, and identity verification operate i
 |   - Tier 5d: Pedagogical Efficacy Study Protocol (N=40 RCT, SRI Model, docs/efficacy_study_protocol.md)|
 +------------------------------------------------------------------------------------+
 ```
+
+#### Automated Test Suite Reference:
+- **`tests/test_timed_feynman_telemetry_gate.py`**: Validates trigger independence, ambient pop-quiz thresholds, countdown timer expiration, distinct telemetry metric emission (`source="explicit_timed_feynman"`), and DPDP minor differential privacy.
 
 ---
 
@@ -489,15 +524,17 @@ All decentralized compute, Web3 tokenomics, Cairo/STARK zero-knowledge provers, 
 - Proving substrate executing over the Mersenne 31 prime field $M31 = 2^{31} - 1$.
 - 32-bit SIMD AVX-512 vectorization delivers sub-second Cairo 1.0 felt range micro-proof generation ($\le 1.0\text{s}$).
 
-#### A3.2 Cairo 1.0 Prover Interface (`skill_mastery.cairo`):
+#### A3.2 Cairo 1.0 Prover Interface (`demonstrated_competence.cairo`):
 ```cairo
 #[starknet::interface]
-pub trait IStwoM31SkillMasteryVerifier<TContractState> {
+pub trait IStwoM31DemonstratedCompetenceVerifier<TContractState> {
     fn verify_stwo_circle_stark_proof(
         ref self: TContractState,
         learner_pubkey: felt252,
         skill_node_id: felt252,
         demonstrated_score: felt252,
+        evidence_vector_mask: felt252,
+        assessment_condition_hash: felt252,
         tee_attestation_hash: felt252,
         proof_bytes: Array<felt252>
     ) -> bool;
@@ -513,7 +550,7 @@ pub trait IStwoM31SkillMasteryVerifier<TContractState> {
 - Automated backend engine routes $3.0\%$ of revenue to market-buy SKP tokens for burn or curriculum creator royalties.
 
 #### A4.2 Smart Contract Escrows & Learner Data DAO
-- **Cross-Chain Escrows**: Bounty funds locked in `EmployerEscrowVault.sol` (EVM Polygon) or `employer_escrow.rs` (Solana Anchor), released upon verification of credential proofs.
+- **Cross-Chain Escrows**: Bounty funds locked in `EmployerEscrowVault.sol` (EVM Polygon) or `employer_escrow.rs` (Solana Anchor), released upon cryptographic verification of capability evidence chains.
 - **Learner Data DAO**: Protocol paying quarterly token dividends to learners contributing anonymized training trajectories (`ILearnerDataDAO.sol`).
 
 ---

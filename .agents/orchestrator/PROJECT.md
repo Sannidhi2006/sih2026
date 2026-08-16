@@ -1,23 +1,39 @@
-# Project: SIH Educational Platform Documentation Update (R1, R2, R3)
+# Project: Smitrace Pivot — Living Evidence Graph of Human Capability
 
 ## Architecture
-Documentation cleanup and formal review analysis sprint for the SIH Educational Platform (v2.0):
-- **Core Document VRAM/GPU Fixes (R1)**: `TRD.md`, `architecture.md`, `State.md`, `PRD.md`. Correct VRAM comparison for Qwen2.5-32B-Instruct-AWQ (28.00 GB) vs GPU hardware menu (A100/H100 80GB vs A10G/L4 24GB), remove nonexistent L4 48GB references, synchronize GPU pool descriptions.
-- **Review Process Blind Spots Analysis (R2)**: Create `.agents/review_blind_spots_analysis.md` documenting VRAM-vs-hardware blind spot and zero-reject/no-strategic-judgment blind spot with per-document matrix, citations, line numbers, and scope expansion recommendations.
-- **Roadmap Diagram Vertical Conversion (R3)**: `Roadmap.md` ASCII phase diagram conversion from horizontal table to vertical top-to-bottom stacked layout preserving all 8 phase details and V2 Appendix box.
+- **Paradigm Shift**: Fully executed pivot from "proof of knowledge", static credentials, and "certificate wallets" to a **Living Evidence Graph of Human Capability** and **Capability Evidence Chains**.
+- **Core Philosophy**: Acknowledged and enforced across all specifications that internal mental knowledge cannot be directly observed; instead, the system builds and surfaces verifiable empirical evidence accumulated across the **7 Evidence Vectors**:
+  1. Questioning ($v_1$)
+  2. Application ($v_2$)
+  3. Transfer ($v_3$)
+  4. Explanation ($v_4$)
+  5. Failure ($v_5$)
+  6. Recovery ($v_6$)
+  7. Time ($v_7$)
+- **Terminal Node State**: Universally replaced `MASTERED` with `Demonstrated Competence` (*Evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions*).
+- **Skill Vault**: Explicitly and universally defined as a *Living evidence graph of human capability*.
+- **Credentials/Certificates**: Transformed into *Evidence-backed capability profiles*.
+- **Employer Product**: Fully redesigned from certificate parsing to semantic capability queries over the living evidence graph (**Employer Semantic Capability Query API** with natural language queries, multi-vector filtering, decay-adjusted scoring, and capability subgraph inspection).
 
 ## Milestones
 | # | Name | Scope | Dependencies | Status |
 |---|------|-------|-------------|--------|
-| 1 | VRAM Budget & GPU Hardware Alignment (R1) | Fix `TRD.md`, `architecture.md`, `State.md`, `PRD.md` | none | DONE |
-| 2 | Review Process Blind Spots Formal Analysis (R2) | Create `.agents/review_blind_spots_analysis.md` | none | DONE |
-| 3 | Roadmap Diagram Layout Conversion (R3) | Convert `Roadmap.md` phase diagram to vertical | none | DONE |
-| 4 | Quality Gate & Multi-Agent Verification | Reviewer, Challenger, Forensic Auditor verification | M1, M2, M3 | DONE |
+| 1 | Multi-Agent Discovery & Audit | Comprehensive analysis of all docs (`PRD.md`, `TRD.md`, `architecture.md`, `idea.md`, `docs/*`, `Roadmap.md`, `ToDo.md`, `State.md`, `context.md`, `validation_report.md`, `src/`) for legacy terminology, philosophy mismatch, and employer API gaps | none | DONE |
+| 2 | Core Architecture & System Specs Redesign | Worker updates to `architecture.md`, `TRD.md`, `PRD.md`, `idea.md`, and `docs/*` (`pedagogical_spec.md`, `efficacy_study_protocol.md`, `consent_architecture.md`, `math_verification.md`) | M1 | DONE |
+| 3 | Project Governance & Employer API Realignment | Worker updates to `Roadmap.md`, `ToDo.md`, `State.md`, `context.md`, `validation_report.md`, and codebase UI/engine components in `src/` | M2 | DONE |
+| 4 | Multi-Agent Review, Adversarial Challenge & Forensic Integrity Audit | 2 Reviewers + 2 Challengers + 1 Forensic Auditor gate verification of 100% acceptance criteria | M3 | DONE |
 
-## Code Layout & Conventions
-- `TRD.md` — Technical Requirements Document (v2.0)
-- `architecture.md` — System Architecture Document (v2.0)
-- `State.md` — System Readiness Index & Hardware Specifications (v2.0)
-- `PRD.md` — Product Requirements Document (v2.0)
-- `.agents/review_blind_spots_analysis.md` — Formal Analysis of Review Process Blind Spots
-- `Roadmap.md` — Execution Roadmap & Phase Diagram (v2.0)
+## Interface Contracts
+### Evidence Vector Model
+- Every capability claim in the evidence graph is backed by a tuple of observations over $(v_1, \dots, v_7)$ where:
+  - $v_1$ = Questioning (probing depth, query formation)
+  - $v_2$ = Application (problem execution, task completion, CAS verification)
+  - $v_3$ = Transfer (cross-domain synthesis, isomorphism mapping)
+  - $v_4$ = Explanation (Feynman technique, PoTI evaluation)
+  - $v_5$ = Failure (productive struggle, error characterization)
+  - $v_6$ = Recovery (self-correction without spoon-feeding)
+  - $v_7$ = Time (temporal decay resistance, Weibull/Ebbinghaus retention)
+
+### Employer Semantic Capability Query API
+- Input: Natural language capability query / semantic capability filter over $v_1 \dots v_7$, temporal retention decay window, and assessment condition requirements.
+- Output: Attested capability graph subgraph with capability evidence chains, longitudinal demonstrations, and confidence intervals ($t_{\text{query}} \le 150\text{ms}$).

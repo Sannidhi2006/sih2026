@@ -137,6 +137,7 @@ Learner (Child)         Platform API        Parent / Guardian       DigiLocker /
       "items": {
         "type": "string",
         "enum": [
+          "TELEMETRY_COMPETENCE_EVIDENCE_TRACKING",
           "TELEMETRY_MASTERY_TRACKING",
           "SOCRATIC_TUTOR_INTERACTION",
           "SYMBOLIC_MATH_VERIFICATION",
@@ -195,12 +196,12 @@ Learner (Child)         Platform API        Parent / Guardian       DigiLocker /
 ### 4.2 Data Retention & Purge Schedule
 
 ```
-  Session Telemetry         Aggregated Mastery State        Audit Consent Records
-   [ Active Storage ]            [ Analytic Warehouse ]          [ Immutable Ledger ]
-        │                              │                              │
-        │ Retained: 30 Days            │ Retained: 365 Days           │ Retained: Mandatory 7 Years
-        ▼                              ▼                              ▼
-  Automated Daily Purge          Anonymized & Rolled Up          WORM Storage (Write-Once-Read-Many)
+  Session Telemetry         Aggregated Capability Evidence State        Audit Consent Records
+   [ Active Storage ]                  [ Analytic Warehouse ]                [ Immutable Ledger ]
+        │                                       │                                     │
+        │ Retained: 30 Days                     │ Retained: 365 Days                  │ Retained: Mandatory 7 Years
+        ▼                                       ▼                                     ▼
+  Automated Daily Purge                   Anonymized & Rolled Up                 WORM Storage (Write-Once-Read-Many)
 ```
 
 1. **Active Session Telemetry (Redis / PostgreSQL)**: Retained for **30 days** post-session for tutor context recovery, then purged.
@@ -213,7 +214,7 @@ Learner (Child)         Platform API        Parent / Guardian       DigiLocker /
 
 ### 5.1 Architecture & Token Exchange
 
-The system integrates with India's **DigiLocker** platform (national digital document wallet) and **APAAR (Automated Permanent Academic Account Registry)** / **ABC (Academic Bank of Credits)** to verify parental identity and learner academic binding.
+The system integrates with India's **DigiLocker** platform (national digital document repository) and **APAAR (Automated Permanent Academic Account Registry)** / **ABC (Academic Bank of Credits)** to verify parental identity, bind learner academic accounts, and securely route W3C Verifiable Credential packages representing **Evidence-Backed Capability Profiles**.
 
 ```
 ┌─────────────────┐       OAuth2 / OIDC       ┌────────────────────────┐

@@ -1,23 +1,20 @@
-## 2026-08-07T12:50:13Z
-You are Reviewer 2 (teamwork_preview_reviewer).
+## 2026-08-16T08:24:49Z
+You are Reviewer 2 (Governance, State & Employer Product Focus).
 Your working directory is: c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_2
-Create your working directory and maintain progress.md with your liveness heartbeat.
+Project scope document: c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\orchestrator\PROJECT.md
 
 Your Mission:
-Conduct an independent review of the upgraded project specification document suite at project root (`c:\Users\Vinyas G M\OneDrive\Desktop\SIH`):
-- `architecture.md` (v1.5.0)
-- `PRD.md` (v1.4.0)
-- `TRD.md` (v1.4.0)
-- `State.md` (v1.5.0)
-- `context.md` (v1.5.0)
-- `Roadmap.md` (v1.3.0)
-- `review_analysis.md` (v1.0.0)
+Perform an independent, rigorous review of the Governance and Employer Product specifications:
+1. `Roadmap.md`
+2. `ToDo.md`
+3. `State.md`
+4. `context.md`
+5. `validation_report.md`
+6. Codebase changes in `src/components/feynman/`, `src/engines/`
 
-Examine:
-1. Math notation safety: Verify single-dollar `$..$` LaTeX notation ONLY across all files (verify zero `$$` instances).
-2. ASCII diagram box alignment and unicode character integrity.
-3. Mermaid sequence diagram syntax and correctness.
-4. Compliance of adopted/modified proposals with R1 fact-check verifications.
+Evaluate:
+1. Employer Product API: Are employer search APIs and value propositions redesigned for semantic capability queries over the Living Evidence Graph rather than certificate parsing?
+2. Governance Alignment: Are all Roadmap deliverables (D4.5, D7.1, D7.4), ToDo tasks, State readiness indices (Module 17), and context decision registers (Decision 18, CLM-018..020) synchronized?
+3. Codebase Conformance: Do UI components and backend engines correctly reflect `Demonstrated Competence` and `COMPETENCE_GATE_THRESHOLD`?
 
-Write your review report to `c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\reviewer_2\review.md` and handoff report to `handoff.md`.
-Notify parent main agent via send_message when complete.
+Document your findings, review verdict (PASS/FAIL), and rationale in `review_report.md` and `handoff.md`. Send a message when done.

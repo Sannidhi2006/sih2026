@@ -1,11 +1,12 @@
 # Progress Log
 
-Last visited: 2026-08-09T05:56:00Z
+Last visited: 2026-08-14T12:56:00Z
 
-- Initialized ORIGINAL_REQUEST.md, BRIEFING.md, progress.md.
-- Completed line-by-line inspection of TRD.md, architecture.md, State.md, and PRD.md.
-- Identified all VRAM/GPU bugs, non-existent hardware references, and GCP instance type misattributions.
-- Formulated surgical edit plan for all 4 core documents.
-- Written comprehensive analysis report to analysis.md.
-- Written 5-component hard handoff report to handoff.md.
-- Milestone 1 Explorer investigation task complete.
+- Initialized Milestone 1 exploration on LangGraph standard checkpointing architecture.
+- Analyzed LangGraph v0.2+ / 1.x core primitives: `BaseCheckpointSaver`, `AsyncRedisSaver`, `MemorySaver`, `SqliteSaver`.
+- Documented channel reducer mechanics: `Annotated[Sequence[BaseMessage], add_messages]`, typed dictionary state mutations, partial return deltas.
+- Proved $O(N)$ linear memory scaling vs naive $O(N^2)$ full state re-serialization over 50+ turns ($96.25\%$ reduction).
+- Explained why `DeltaChannels` was a fictitious hallucination and mapped out native replacements across all 7 core documents.
+- Formulated concrete Python code architecture for `StateGraph` + `AsyncRedisSaver`.
+- Completed `analysis.md`, `analysis_langgraph.md`, and `handoff.md`.
+- Milestone 1 LangGraph Exploration task complete and verified.

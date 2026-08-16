@@ -1,21 +1,32 @@
 # System Context & Active Decision Log v2.0
 
-# Project Title: Self-Sovereign Socratic Engine & Human Capital Economic Protocol
+# Project Title: Self-Sovereign Socratic Engine & Living Evidence Graph of Human Capability
 
-**Document Version**: 2.0.0  
-**Status**: Approved Production Context Baseline v2.0  
-**Current Active Phase**: Phase 1 Initiation & Implementation Setup (v2.0 Architectural Baseline)  
-**Last Updated**: 2026-08-08T18:30:00Z  
+**Document Version**: 2.1.0  
+**Status**: Approved Production Context Baseline v2.1 (Living Evidence Graph & 7 Evidence Vectors)  
+**Current Active Phase**: Phase 1 Initiation & Implementation Setup (v2.1 Architectural Baseline)  
+**Last Updated**: 2026-08-16T08:00:00Z  
 
 ---
 
 ## 1. Executive Summary & Active System Context v2.0
 
-The active system context and decision baseline have been fully updated to Version 2.0. This baseline aligns the system architecture, component boundaries, verification gates, and review processes with an enterprise production environment while relocating all decentralized compute, custom tokens, cryptographic proving circuits, escrows, and legacy extensions to a dedicated V2 / Future Work Appendix.
+The active system context and decision baseline have been fully updated to Version 2.1. This baseline aligns the system architecture, component boundaries, verification gates, and review processes with an enterprise production environment while relocating all decentralized compute, custom tokens, cryptographic proving circuits, escrows, and legacy extensions to a dedicated V2 / Future Work Appendix.
 
-Version 2.0 establishes an uncheatable, privacy-preserving Socratic learning engine by decoupling private cognitive evaluation from high-throughput GPU model inference and vector retrieval. Private evaluation, session keys, state serialization, and verification gates operate inside secure hardware CPU enclaves (**GCP Confidential Space AMD SEV-SNP with Gramine/MirageOS unikernels**, SMT disabled for StackWarp CVE-2025-29943 defense, and Intel/AMD CET Shadow Stacks). Heavy LLM generation is offloaded to un-enclaved Cloud GPU inference clusters (**Qwen2.5-32B INT4 AWQ** running on NVIDIA L4 / A10G / H100 pools via vLLM with native Multi-Token Prediction and N-gram prompt lookup speculative decoding, delivering $\le 350\text{ms}$ target / $450\text{ms}$ ceiling TTFT, $t_{\text{first\_token}} \le 750\text{ms}$ streaming target, and total turn SLA $\le 1200\text{ms}$ target / $1800\text{ms}$ ceiling). An experimental track for NVIDIA H100 Hopper Confidential Computing mode is formally documented.
+Version 2.1 establishes an uncheatable, privacy-preserving Socratic learning engine anchored in a **Living Evidence Graph of Human Capability** and **Capability Evidence Chains**. Recognizing that internal mental knowledge and cognitive states cannot be directly observed or proven, the platform accumulates verifiable empirical evidence across the **7 Evidence Vectors**:
+1. $v_1$ **Questioning**: Probing depth, curiosity, hypothesis formulation, and Socratic inquiry.
+2. $v_2$ **Application**: Direct problem execution, task completion, and deterministic CAS-verified calculation.
+3. $v_3$ **Transfer**: Cross-domain synthesis and isomorphism mapping across the topological concept DAG.
+4. $v_4$ **Explanation**: Active teaching, Feynman protocol, reverse-teaching Turing Novice personas, and PoTI scoring.
+5. $v_5$ **Failure**: Productive struggle, misconception taxonomy categorization, and error characterization.
+6. $v_6$ **Recovery**: Unassisted self-correction, hint absorption rate, and autonomous reasoning repair.
+7. $v_7$ **Time**: Retention decay resistance, longitudinal stability, and spaced evaluation recurrence.
 
-Vector search utilizes a distributed **Milvus** vector database cluster paired with an origin tangent space hyperbolic projection layer ($\text{Log}_0(u) = \text{artanh}(\|u\|)\frac{u}{\|u\|}$), preserving Poincaré tree hierarchy metrics while using standard Euclidean HNSW indices. Client interactions operate under an **Offline-First Progressive Web App (PWA)** model using Workbox Service Workers and local IndexedDB DAG caching, maintaining a strict **256 kbps low-bandwidth budget**. National DPI federation delivers credentials to **700M+ registered DigiLocker user accounts** via API Setu HMAC-SHA256 async webhooks (`/api/v1/digilocker/callback`) and B2B University White-Label Accreditation Adapters for UGC Academic Bank of Credits. STEM step correctness is deterministically adjudicated by a **Symbolic Math Verification Engine** (`docs/math_verification.md`). Statutory privacy and child protection comply with the **DPDP Consent Architecture** (`docs/consent_architecture.md`). Pedagogical efficacy is validated via a Small-N ($N=40$) RCT under the **Efficacy Study Protocol** (`docs/efficacy_study_protocol.md`). All workflow outputs are validated by **Hard Verification Gates** (file-existence audits and BLAKE3/SHA-256 cryptographic content-hash verification) before any pipeline self-certifies as complete. Architectural governance is hardened under an **Internal Review Process (R11)** featuring explicit review criteria, an escalation protocol, and a structured Claim Register.
+Binary "mastery" (`MASTERED`) is universally superseded by `Demonstrated Competence` (*Evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions*). The learner's **Skill Vault** is explicitly defined as their **Living evidence graph of human capability**. Static certificates and "certificate wallets" are superseded by **Evidence-backed capability profiles** wrapping cryptographic Capability Evidence Chains. Employers discover and evaluate talent via the **Employer Semantic Capability Query API**, executing sub-150ms natural language queries over the living capability graph.
+
+Private capability attestation, session keys, state serialization, and verification gates operate inside secure hardware CPU enclaves (**GCP Confidential Space AMD SEV-SNP with Gramine/MirageOS unikernels**, SMT disabled for StackWarp CVE-2025-29943 defense, and Intel/AMD CET Shadow Stacks). Heavy LLM generation is offloaded to un-enclaved Cloud GPU inference clusters (**Qwen2.5-32B INT4 AWQ** running on NVIDIA L4 / A10G / H100 pools via vLLM with native Multi-Token Prediction and N-gram prompt lookup speculative decoding, delivering $\le 350\text{ms}$ target / $450\text{ms}$ ceiling TTFT, $t_{\text{first\_token}} \le 750\text{ms}$ streaming target, and total turn SLA $\le 1200\text{ms}$ target / $1800\text{ms}$ ceiling). An experimental track for NVIDIA H100 Hopper Confidential Computing mode is formally documented.
+
+Vector search utilizes a distributed **Milvus** vector database cluster paired with an origin tangent space hyperbolic projection layer ($\text{Log}_0(u) = \text{artanh}(\|u\|)\frac{u}{\|u\|}$), preserving Poincaré tree hierarchy metrics while using standard Euclidean HNSW indices. Client interactions operate under an **Offline-First Progressive Web App (PWA)** model using Workbox Service Workers and local IndexedDB DAG caching, maintaining a strict **256 kbps low-bandwidth budget**. National DPI federation delivers Evidence-Backed Capability Profiles to **700M+ registered DigiLocker user accounts** via API Setu HMAC-SHA256 async webhooks (`/api/v1/digilocker/callback`) and B2B University White-Label Accreditation Adapters for UGC Academic Bank of Credits. STEM step correctness is deterministically adjudicated by a **Symbolic Math Verification Engine** (`docs/math_verification.md`). Statutory privacy and child protection comply with the **DPDP Consent Architecture** (`docs/consent_architecture.md`). Pedagogical efficacy is validated via a Small-N ($N=40$) RCT under the **Efficacy Study Protocol** (`docs/efficacy_study_protocol.md`). All workflow outputs are validated by **Hard Verification Gates** (file-existence audits and BLAKE3/SHA-256 cryptographic content-hash verification) before any pipeline self-certifies as complete. Architectural governance is hardened under an **Internal Review Process (R11)** featuring explicit review criteria, an escalation protocol, and a structured Claim Register.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────┐
@@ -25,14 +36,15 @@ Vector search utilizes a distributed **Milvus** vector database cluster paired w
 │ Enclave TEE & Security   │ GCP SEV-SNP Memory-Safe Unikernels (SMT Off, CET, PCR0 Quote) │
 │ Experimental GPU TEE     │ NVIDIA H100 Hopper Confidential Computing Mode (PCIe IDE)     │
 │ Vector Retrieval DB      │ Distributed Milvus Cluster + Log0 Tangent Hyperbolic Layer    │
+│ Capability Substrate     │ Living Evidence Graph across 7 Vectors + Demonstrated Competence│
 │ System 1 Tutor Engine    │ Qwen2.5-32B INT4 + vLLM MTP / N-gram (TTFT <= 350ms, t_token <= 750ms)│
 │ Dialogue Privacy & RAG   │ Decoupled TEE-ORAM (Path/Ring-ORAM in SEV-SNP, <= 100ms)      │
 │ Hard Verification Gates  │ Phase 1 File Audit + Phase 2 BLAKE3/SHA-256 Content-Hash Check│
 │ Offline PWA & Sync       │ IndexedDB Local DAG Store + Workbox + 256 kbps Budget         │
-│ DPI Distribution         │ DigiLocker API Setu Async Webhooks (700M+ Users) + HEI Adapters│
+│ DPI Distribution         │ DigiLocker API Setu Webhooks Delivering Capability Profiles   │
 │ Review & Governance      │ R11 Internal Review Process + Structured Claim Register       │
-│ Monetization & Auth      │ Web2 SaaS Stripe APIs + OAuth2 / JWT Authentication           │
-│ Multi-Agent Engine       │ LangGraph DeltaChannels (>= 1.2, O(N) diff checkpointer)      │
+│ Employer Product & SaaS  │ Employer Semantic Capability Query API & Stripe Fiat SaaS     │
+│ Multi-Agent Engine       │ LangGraph Standard Checkpointing & Channel Reducers           │
 │ Trajectory Planner       │ Lock-Free Async UA-MCTS (Depth<=2, Width<=2, Timeout<=230ms)   │
 │ Symbolic Math Engine     │ CAS Oracles (SymPy/Lean 4/Wolfram, docs/math_verification.md) │
 │ DPDP Consent Architecture│ Verifiable Parental Consent & 22-Lang Notice (docs/consent_arch.md)│
@@ -59,31 +71,31 @@ Vector search utilizes a distributed **Milvus** vector database cluster paired w
 - **Enforcement**: Process self-certification is blocked unless cryptographic hashes match signed manifests and zero-byte or placeholder dummy content is absent.
 
 ### Decision 4: Offline-First PWA Architecture & 256 kbps Bandwidth Budget
-- **Description**: Client application is built as an offline-first Progressive Web App using Workbox Service Workers and client-side IndexedDB (`curriculum_dag_store` and `offline_action_queue`).
+- **Description**: Client application is built as an offline-first Progressive Web App using Workbox Service Workers and client-side IndexedDB (`curriculum_dag_store` and `offline_action_queue`) caching the local Living Evidence Graph.
 - **Low-Bandwidth Envelope**: Enforces a strict 256 kbps bandwidth budget using compressed Protobuf/CBOR binary delta payloads, enabling seamless operation over degraded networks.
 
 ### Decision 5: Qwen2.5-32B INT4 AWQ & vLLM Native MTP / N-gram Decoding
 - **Description**: System 1 Socratic Tutor powered by `Qwen2.5-32B-Instruct-AWQ` (~18.5–19.8 GB weight footprint), preserving ~12–13 GB headroom for KV cache and execution state.
 - **Speculative Acceleration**: Uses vLLM native Multi-Token Prediction (MTP) or N-gram prompt lookup decoding (`--speculative-model ngram`), achieving $2.09\times\text{--}2.45\times$ speedups without allocating memory for a standalone draft model.
 
-### Decision 6: LangGraph DeltaChannels Differential State Management
-- **Description**: Multi-turn dialogue persistence powered by **LangGraph Core ($\ge 1.2$)** with `DeltaChannels` checkpointers backed by Redis.
+### Decision 6: LangGraph Standard Checkpointing & Differential State Management
+- **Description**: Multi-turn dialogue persistence powered by **LangGraph Core ($\ge 1.2$)** with standard checkpointers (`AsyncRedisSaver` / `BaseCheckpointSaver`) and native channel reducers (`typing.Annotated[Sequence[BaseMessage], add_messages]`).
 - **Scaling Optimization**: Serializes state diffs $\Delta S_t$, converting state checkpointer write bloat from quadratic $O(N^2)$ to flat linear $O(N)$ over 50+ turns, preserving the $\le 1.20\text{s}$ turn SLA.
 
 ### Decision 7: Lock-Free Asynchronous UA-MCTS Trajectory Planner
 - **Description**: System 2 Director trajectory planning driven by multi-threaded, lock-free UA-MCTS using atomic Compare-And-Swap (`CAS`) operations on Rust `UAMCTSNode` pointers.
 - **Selection Formula & Bounds**: Integrates PUCT with token entropy and logit variance weighting under strict execution bounds ($\text{Depth} \le 2, \text{Width} \le 2, T_{\text{timeout}} \le 230\text{ms}$).
 
-### Decision 8: DigiLocker 700M+ Async Webhooks & B2B University ABC Adapters
-- **Description**: Delivers W3C VC / OB3.0 credentials directly to student APAAR accounts across **700M+ registered DigiLocker users** via API Setu **HMAC-SHA256 authenticated async webhook callbacks** (`/api/v1/digilocker/callback`).
+### Decision 8: DigiLocker 700M+ Async Webhooks & Evidence-Backed Capability Profiles
+- **Description**: Delivers Evidence-Backed Capability Profiles (W3C VC v2.0 / Open Badges 3.0 wrapping 7-vector Capability Evidence Chains) directly to student APAAR accounts across **700M+ registered DigiLocker users** via API Setu **HMAC-SHA256 authenticated async webhook callbacks** (`/api/v1/digilocker/callback`).
 - **UGC Compliance**: Direct automated ABC credit deposits are gated behind B2B University White-Label Portals and empanelled accreditation adapters.
 
 ### Decision 9: Internal Review Process Hardening & Governance (R11)
 - **Description**: Establishes a rigorous review process for technical claims and architectural changes based on Feasibility, Evidence Basis, and Scope for V1.
 - **Governance Tooling**: Employs a structured Claim Register tracking claim state (`ACCEPTED`, `DEFERRED`, `REJECTED`) and an explicit escalation workflow.
 
-### Decision 10: Enterprise Web2 Monetization & Authentication
-- **Description**: B2B enterprise candidate verification and platform SaaS subscriptions billed via Stripe payment APIs in fiat (USD/INR). Client authentication handled via OAuth2 / JWT and TLS 1.3 session encryption.
+### Decision 10: Employer Semantic Capability Query API & Stripe Fiat Monetization
+- **Description**: Enables enterprise employers to search candidate Living Evidence Graphs using natural language capability queries and multi-vector filters (e.g. 7-vector depth, cross-domain transfer, failure recovery, longitudinal stability) rather than parsing static certificates ($t_{\text{query}} \le 150\text{ms}$). Subscription tiers and query usage are billed via Stripe fiat APIs (USD/INR). Client authentication handled via OAuth2 / JWT and TLS 1.3 session encryption.
 
 ### Decision 11: Decoupled Hardware TEE-ORAM Private RAG Retrieval
 - **Description**: Replaces legacy homomorphic PIR with **TEE-ORAM** (Path-ORAM / Ring-ORAM inside AMD SEV-SNP CPU TEE memory), achieving sub-100ms (~10–50ms) access-pattern hidden retrieval.
@@ -92,17 +104,27 @@ Vector search utilizes a distributed **Milvus** vector database cluster paired w
 - **Description**: Formalized 5-tier testing suite: Tiers 1–4 Opaque-box requirement testing (unit, event log, DPI sandbox, load), Tier 5 White-box adversarial testing (TEE StackWarp injection, offline storage tampering, prompt injection).
 
 ### Decision 13: Symbolic Math Verification Engine & CAS Oracles
-- **Description**: STEM step correctness is deterministically checked by external Computer Algebra System (CAS) Oracles (SymPy, Lean 4, Wolfram Engine) as specified in [`docs/math_verification.md`](docs/math_verification.md), eliminating LLM arithmetic hallucinations.
+- **Description**: STEM step correctness is deterministically checked by external Computer Algebra System (CAS) Oracles (SymPy, Lean 4, Wolfram Engine) as specified in [`docs/math_verification.md`](docs/math_verification.md), eliminating LLM arithmetic hallucinations and operationalizing Vector 2 (Application).
 
 ### Decision 14: DPDP-Compliant Consent Architecture & Parental Consent Gateway
-- **Description**: Enforces India's DPDP Act 2023 compliance (`docs/consent_architecture.md`), including Section 9 Verifiable Parental Consent (VPC) for minor users ($<18$), 22 Scheduled Language notices, zero-targeting telemetry, and 1-click revocation.
+- **Description**: Enforces India's DPDP Act 2023 compliance (`docs/consent_architecture.md`), including Section 9 Verifiable Parental Consent (VPC) for minor users ($<18$), 22 Scheduled Language notices, zero-targeting telemetry, purpose-bound capability tracking scope, and 1-click revocation.
 
 ### Decision 15: Small-N (N=40) RCT Efficacy Study Protocol
-- **Description**: Establishes a standardized experimental protocol adapted from SRI International (`docs/efficacy_study_protocol.md`) to evaluate Socratic AI tutoring gains, learning efficiency, metacognitive calibration error reduction, and persistence.
+- **Description**: Establishes a standardized experimental protocol adapted from SRI International (`docs/efficacy_study_protocol.md`) to evaluate Socratic AI tutoring gains across all 7 Evidence Vectors, learning efficiency, metacognitive calibration error reduction, and persistence.
 
 ### Decision 16: Single Adaptive PWA with Dynamic Tier Loading & Asymmetric Budgets
 - **Description**: Frontend is a unified codebase serving a Mobile Lite tier ($\le 150\text{ KB}$ gzip) for 256 kbps environments and lazily loading a Desktop Studio chunk ($\sim 1.2\text{ MB}$) based on multi-signal `NetworkInformation` API detection and user overrides.
 - **Offline Parity**: Both tiers share the identical IndexedDB `curriculum_dag_store` and sync via $\le 1.2\text{ KB}$ Protobuf deltas.
+
+### Decision 17: Explicit Timed-Feynman Reflection Mode & Telemetry Metric Segregation
+- **Description**: Extends passive ambient decay pop-quizzes ($M(t) < 0.50 \cdot M_0$) with an explicit, voluntary Timed-Feynman Reflection mode ($30\text{s}\text{--}300\text{s}$ countdown) callable on-demand for any concept node, operationalizing Vector 4 (Explanation) and Vector 6 (Recovery).
+- **Telemetry Segregation**: Emits dedicated Redpanda telemetry events with `telemetry_source: "explicit_timed_feynman"`, capturing duration, elaboration depth, PoTI score, and decay mitigation delta $\Delta M(t)$, preventing pollution of ambient passive pop-quiz analytics.
+
+### Decision 18: Living Evidence Graph of Human Capability & 7 Evidence Vectors
+- **Description**: Replaces obsolete "proof of knowledge", static credentials, and "certificate wallets" with a **Living Evidence Graph of Human Capability**. Recognizes that internal mental knowledge cannot be directly observed; instead, continuously constructs verifiable **Capability Evidence Chains** over $(v_1, \dots, v_7)$: (1) Questioning, (2) Application, (3) Transfer, (4) Explanation, (5) Failure, (6) Recovery, (7) Time.
+- **Skill Vault**: Formally defined as the *Living evidence graph of human capability*.
+- **Terminal State**: Replaces `MASTERED` universally with `Demonstrated Competence` (*Evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions*).
+- **Profiles**: Replaces static certificates with *Evidence-backed capability profiles*.
 
 ---
 
@@ -180,6 +202,10 @@ The Architectural Claim Register tracks all technical claims, their empirical ev
 | `CLM-014` | DPDP Consent Architecture | Architecture §6.4 / TRD §1.1 | India DPDP Act 2023 §9 (`docs/consent_architecture.md`) | **ACCEPTED** | V1 Baseline | 2026-08-08T18:30:00Z |
 | `CLM-015` | Efficacy Study Protocol | Architecture §8 / TRD §1.1 | SRI International AI Tutor Framework (`docs/efficacy_study_protocol.md`) | **ACCEPTED** | V1 Baseline | 2026-08-08T18:30:00Z |
 | `CLM-016` | Single Adaptive PWA Dual-Tier | Architecture §4 / Context §2 | NetworkInformation API; Vite dynamic import benchmarks | **ACCEPTED** | V1 Baseline | 2026-08-08T18:57:00Z |
+| `CLM-017` | Explicit Timed-Feynman Mode & Telemetry Segregation | PRD §3 (F6/F14/F16), TRD §2.5, Arch §4.5 | Active recall / elaborative interrogation literature (Dunlosky et al., 2013); Redpanda telemetry schema | **ACCEPTED** | V1 Baseline | 2026-08-14T13:30:00Z |
+| `CLM-018` | Living Evidence Graph & 7 Evidence Vectors | Architecture §1.5 / Context §2.18 | Verification of 7 evidence vectors; Dunlosky (2013), Bloom (1984) | **ACCEPTED** | V1 Baseline | 2026-08-16T08:00:00Z |
+| `CLM-019` | Demonstrated Competence Terminal State | Architecture §5.4 / PRD §2 | Observable capability demonstration definition; CBE Standards | **ACCEPTED** | V1 Baseline | 2026-08-16T08:00:00Z |
+| `CLM-020` | Employer Semantic Capability Query API | Architecture §7 / PRD §3 (F18) | Natural language graph retrieval benchmarks; GraphQL query SLA $\le 150\text{ms}$ | **ACCEPTED** | V1 Baseline | 2026-08-16T08:00:00Z |
 
 ---
 
@@ -187,13 +213,13 @@ The Architectural Claim Register tracks all technical claims, their empirical ev
 
 | Relative File Path | Document Name & Purpose | State / Status | Baseline Version |
 | :--- | :--- | :--- | :---: |
-| `PRD.md` | Product Requirements Document (Vision, Personas, Features F1-F19, SLAs) | `APPROVED_BASELINE` | 2.0.0 |
-| `TRD.md` | Technical Requirements Document (Stack Matrix, Code Schemas) | `SPEC_UPDATED` | 2.0.0 |
-| `architecture.md` | System Architecture Specification (Decoupled TEE/GPU, Milvus, Gates, PWA, V2 Appx) | `APPROVED_BASELINE` | 2.0.0 |
-| `Roadmap.md` | Project Implementation Roadmap (7 Phases, Deliverables D1.1-D7.4) | `APPROVED_BASELINE` | 2.0.0 |
-| `State.md` | System Readiness Index (SRI 25 Modules, Readiness Matrix) | `ACTIVE_LOG` | 2.0.0 |
-| `context.md` | System Context & Active Decision Log (Boundaries, Decisions 1-15, R11 Governance) | `APPROVED_BASELINE` | 2.0.0 |
-| `validation_report.md` | Independent Architectural Validation & Verification Report | `APPROVED_BASELINE` | 2.0.0 |
+| `PRD.md` | Product Requirements Document (Vision, Personas, Features F1-F19, SLAs) | `APPROVED_BASELINE` | 2.1.0 |
+| `TRD.md` | Technical Requirements Document (Stack Matrix, Code Schemas) | `SPEC_UPDATED` | 2.1.0 |
+| `architecture.md` | System Architecture Specification (Decoupled TEE/GPU, Milvus, Gates, PWA, V2 Appx) | `APPROVED_BASELINE` | 2.1.0 |
+| `Roadmap.md` | Project Implementation Roadmap (8 Phases, Deliverables D1.1-D8.3) | `APPROVED_BASELINE` | 2.1.0 |
+| `State.md` | System Readiness Index (SRI 17 Modules, Readiness Matrix) | `ACTIVE_LOG` | 2.1.0 |
+| `context.md` | System Context & Active Decision Log (Boundaries, Decisions 1-18, R11 Governance) | `APPROVED_BASELINE` | 2.1.0 |
+| `validation_report.md` | Independent Architectural Validation & Verification Report | `APPROVED_BASELINE` | 2.1.0 |
 | `docs/math_verification.md` | Symbolic / Tool-Verified Math Checking Specification (CAS Oracles) | `APPROVED_BASELINE` | 2.0.0 |
 | `docs/consent_architecture.md` | DPDP-Compliant Consent Architecture (Age-Gate, VPC, 22-Lang Notice) | `APPROVED_BASELINE` | 2.0.0 |
 | `docs/efficacy_study_protocol.md` | Efficacy Study Protocol (Small-N N=40 RCT Methodological Framework) | `APPROVED_BASELINE` | 2.0.0 |
@@ -203,7 +229,7 @@ The Architectural Claim Register tracks all technical claims, their empirical ev
 ## 5. Operational Directives for Implementation Workers
 
 1. **Strict Non-Cheating & Integrity Mandate**: All code implementations must be genuine. Hardcoded test results, facade implementations, or circumventing verification steps will trigger immediate rejection by Forensic Auditors.
-2. **v2.0 Architectural Fidelity**: All implementation code authored in `src/` must adhere strictly to the Decoupled TEE/GPU, Milvus `Log_0` tangent mapping, Hard Verification Gates, and Offline PWA 256 kbps budget specified in `architecture.md` v2.0 and `context.md` v2.0.
+2. **v2.1 Architectural Fidelity**: All implementation code authored in `src/` must adhere strictly to the Living Evidence Graph across the 7 Evidence Vectors, terminal state Demonstrated Competence, Decoupled TEE/GPU, Milvus `Log_0` tangent mapping, Hard Verification Gates, and Offline PWA 256 kbps budget specified in `architecture.md` v2.1 and `context.md` v2.1.
 3. **Claim Register Governance**: Any proposed modification to the architectural baseline must be submitted via the R11 Claim Register escalation workflow and approved prior to code implementation.
 
 ---
@@ -220,7 +246,7 @@ All legacy V1 mentions of decentralized compute networks, Web3 tokenomics, Cairo
 ---
 
 ### Appendix B2: Cryptographic Proving & Zero-Knowledge Circuits
-- **StarkWare Stwo M31 Circle STARKs**: Mersenne 31 prime field ($p = 2^{31} - 1$) proving substrate using 32-bit AVX-512 SIMD vector registers for sub-second felt range micro-proof generation (`skill_mastery.cairo`).
+- **StarkWare Stwo M31 Circle STARKs**: Mersenne 31 prime field ($p = 2^{31} - 1$) proving substrate using 32-bit AVX-512 SIMD vector registers for sub-second felt range micro-proof generation (`skill_mastery.cairo` legacy circuit reference).
 
 ---
 

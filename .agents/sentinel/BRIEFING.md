@@ -1,23 +1,24 @@
-# BRIEFING — 2026-08-08T18:10:37Z
+# BRIEFING — 2026-08-16T08:35:30Z
 
 ## Mission
-Perform Project Sentinel oversight: spawn Orchestrator to execute major v2.0 specification cleanup and de-risking of SIH project (R1-R12: TEE decoupling, blockchain removal to V2, Milvus+hyperbolic projection, pyKT adoption, 4 new docs, verification gates & anti-cheat, offline support, review hardening, and document updates to v2.0), run crons, and trigger mandatory Victory Auditor on completion.
+Redesign Smitrace architecture, landing page, credential model, and employer product to pivot from "proof of knowledge" and "certificate wallets" to a "Living Evidence Graph of Human Capability" across PRD.md, TRD.md, architecture.md, idea.md, pedagogical_spec.md, efficacy_study_protocol.md, ToDo.md, Roadmap.md, State.md, and context.md.
 
 ## 🔒 My Identity
 - Archetype: sentinel
 - Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\sentinel
-- Orchestrator: 34553685-c08f-4398-9fa5-4508cd407a92
-- Victory Auditor: fcab392a-2774-4d1e-8428-b8a1ea55d965
+- Orchestrator: 897135b1-c86d-4b12-a75e-36b64d892174
+- Victory Auditor: 4372e207-f9ec-4432-88a3-3ec75a79e0f8
 
 ## 🔒 Key Constraints
 - No technical decisions — relay only
 - Victory Audit is MANDATORY before reporting completion
 - Must not write code or make architectural decisions directly
+- User rule: always maintain PRD.md, TRD.md, architecture.md, ToDo.md/Roadmap.md, State.md, context.md
 
 ## User Context
-- **Last user request**: Major specification cleanup and de-risking of SIH project (v2.0): ground specs in proven tech, remove V1 scope bloat, create 4 new foundational docs, update all existing docs to v2.0.
+- **Last user request**: Redesign Smitrace architecture, landing page, credential model, and employer product to pivot from "proof of knowledge" and "certificate wallets" to a "Living Evidence Graph of Human Capability".
 - **Pending clarifications**: none
-- **Delivered results**: 11 v2.0 specification documents (7 rewritten root core files + 4 new standalone files in `docs/`), verified by internal review swarm and confirmed by independent Victory Auditor.
+- **Delivered results**: Complete Living Evidence Graph redesign across all 13 core specification documents, governance records, source code badges, and employer API contracts; independent 3-phase Victory Audit confirmed (VICTORY CONFIRMED) with 25/25 tests passing.
 
 ## Project Status
 - **Phase**: complete
@@ -28,11 +29,19 @@ Perform Project Sentinel oversight: spawn Orchestrator to execute major v2.0 spe
 - **Retry count**: 0
 
 ## Artifact Index
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\ORIGINAL_REQUEST.md — Original User Request
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\victory_auditor\victory_audit_report.md — Victory Audit Report
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\architecture.md — Master Architecture v1.6.0
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\PRD.md — Product Requirements v1.5.0
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\TRD.md — Technical Requirements v1.5.0
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\State.md — System Readiness Index v1.6.0
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\context.md — Active Context v1.6.0
-- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\Roadmap.md — Implementation Roadmap v1.4.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\ORIGINAL_REQUEST.md — Verbatim user request record
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\orchestrator\handoff.md — Project Orchestrator Victory Claim Handoff
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\.agents\victory_auditor_pivot\victory_audit_report.md — Independent Victory Audit Report (Verdict: VICTORY CONFIRMED)
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\PRD.md — Product Requirements Document v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\TRD.md — Technical Requirements Document v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\architecture.md — Master Architecture Specification v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\idea.md — Master Product & Vision Spec v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\docs\pedagogical_spec.md — Pedagogical & Socratic Engine Specification v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\docs\efficacy_study_protocol.md — Efficacy Study Protocol v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\docs\consent_architecture.md — Self-Sovereign Consent & Privacy Spec v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\docs\math_verification.md — Mathematical Rigor & Verification Spec v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\Roadmap.md — Strategic Implementation Roadmap v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\ToDo.md — System Task Index v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\State.md — System State & Readiness Index v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\context.md — Active Context & Architectural Memory v2.1.0
+- c:\Users\Vinyas G M\OneDrive\Desktop\SIH\validation_report.md — Master Validation & Audit Attestation v2.1.0

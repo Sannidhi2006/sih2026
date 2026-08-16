@@ -51,3 +51,86 @@ The ASCII phase diagram in `Roadmap.md` lines 18–34 currently uses a horizonta
 - [ ] The phase diagram in Roadmap.md is vertically oriented (phases stacked top-to-bottom, not side-by-side in columns).
 - [ ] All 8 phase names, week ranges, and topic summaries from the original horizontal diagram are preserved.
 - [ ] The V2 Appendix box remains at the bottom of the diagram.
+
+## Follow-up — 2026-08-14T12:53:22Z
+
+Refactor the codebase to replace all remaining `DeltaChannels` references with the standard LangGraph checkpointing mechanism, and either justify or revise the current Depth≤2/Width≤2 MCTS configuration.
+
+Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH
+Integrity mode: development
+
+## Requirements
+
+### R1. LangGraph Checkpointing
+Replace all uses of `DeltaChannels` with LangGraph's standard checkpointing mechanism.
+
+### R2. MCTS Configuration Benchmark
+Revisit the Depth≤2/Width≤2 MCTS configuration. Write a benchmark script to compare it with alternative configurations, and use the results to justify keeping the current config or adopting a new one.
+
+## Acceptance Criteria
+
+### LangGraph Checkpointing
+- [ ] No references to `DeltaChannels` exist in the codebase.
+- [ ] Checkpointing logic uses standard LangGraph mechanics and the application still runs successfully.
+
+### MCTS Configuration
+- [ ] A benchmark script is created that compares the Depth≤2/Width≤2 configuration against at least one other configuration.
+- [ ] The benchmark script runs without errors and produces comparative metrics.
+
+## Follow-up — 2026-08-14T13:23:51Z
+
+Extend the existing decay pop-quiz mechanism into an explicit, optional timed-reflection / timed-Feynman mode with its own logged metric. Update both backend telemetry tracking and the PWA frontend UI to support triggering this mode.
+
+Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH
+Integrity mode: development
+
+## Requirements
+
+### R1. Backend Telemetry & Logic
+Implement the timed-reflection / timed-Feynman mode as an extension to the existing decay pop-quiz mechanism. It must log its own specific telemetry metric distinguishing it from ambient pop-quizzes.
+
+### R2. Frontend PWA Update
+Add UI components to the PWA frontend allowing learners to explicitly trigger this timed-reflection mode.
+
+## Acceptance Criteria
+
+### Backend Verification
+- [ ] A programmatic test (extending existing tests like `test_area4_decay_poti_edge_cases.py` or a new test) passes, verifying that triggering the explicit mode correctly logs the new telemetry metric.
+
+### Frontend Verification
+- [ ] The PWA source code successfully includes the new trigger UI, wired to the backend.
+
+## Follow-up — 2026-08-16T08:13:27Z
+
+# Teamwork Project Prompt — Draft
+
+> Status: Step 3 — Determine Integrity Mode
+> Goal: Craft prompt → get user approval → delegate to teamwork_preview
+
+Redesign the Smitrace architecture, landing page, credential model, and employer product to pivot from "proof of knowledge" and "certificate wallets" to a "Living Evidence Graph of Human Capability". 
+
+Working directory: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH`
+
+## Requirements
+
+### R1. Shift the Core Philosophy
+We cannot see what someone knows inside their mind. The system must not claim that someone "learned" or possesses abstract "knowledge". Instead, it must build and surface **evidence** accumulated through questioning, application, transfer, explanation, failure, recovery, and time.
+
+### R2. Terminology & Concept Replacement
+Update the following concepts across the documentation (`PRD.md`, `TRD.md`, `architecture.md`, `idea.md`, `pedagogical_spec.md`, `efficacy_study_protocol.md`):
+- **"Cryptographic proof of competence" / "Proof of knowledge"** $\rightarrow$ "Proof of demonstrated capability" / "Cryptographically verifiable attestation of demonstrated capability" / "Capability Evidence Chain"
+- **"MASTERED"** $\rightarrow$ "Demonstrated Competence" (Defined as: *Evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions.*)
+- **"Certificate Wallet"** $\rightarrow$ "Living evidence graph of human capability"
+- **"Certificates"** $\rightarrow$ "Evidence-backed capability profiles"
+
+### R3. Employer Product Redesign
+Revise the employer search APIs and value proposition in the documentation. Employers should query the living evidence graph for capabilities, not certificates (e.g., *"Find me someone who can independently reason about graph algorithms"*, *"Find me someone who is excellent at AI-assisted software engineering"*, or *"Find me someone who demonstrated these capabilities repeatedly over the last 12 months"*).
+
+## Acceptance Criteria
+
+### Verification
+- [ ] No claims of "proof of knowledge", "certificates", or "certificate wallets" remain.
+- [ ] The term "MASTERED" is entirely replaced by "Demonstrated Competence" as the terminal node state.
+- [ ] The "Skill Vault" is explicitly defined as a "living evidence graph of human capability".
+- [ ] The documentation explicitly lists the 7 evidence vectors: questioning, application, transfer, explanation, failure, recovery, and time.
+- [ ] The employer product specs reflect semantic capability queries rather than certificate parsing.
