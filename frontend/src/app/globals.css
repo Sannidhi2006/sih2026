@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==========================================================================
+     Theme 1: Light (Clean Editorial Slate & Paper)
+     ========================================================================== */
+  :root,
+  [data-theme="light"],
+  .light {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8fafc;
+    --border-color: #e2e8f0;
+    --border-subtle: #f1f5f9;
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    
+    --accent-primary: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-subtle: #eff6ff;
+    --accent-text: #1e40af;
+    
+    --success-color: #059669;
+    --success-subtle: #ecfdf5;
+    --success-text: #065f46;
+    
+    --warning-color: #d97706;
+    --warning-subtle: #fffbeb;
+    --warning-text: #92400e;
+    
+    --danger-color: #dc2626;
+    --danger-subtle: #fef2f2;
+    --danger-text: #991b1b;
+    
+    --badge-bg: #f1f5f9;
+    --badge-text: #334155;
+    --badge-border: #cbd5e1;
+    
+    --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 20px -5px rgba(37, 99, 235, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(226, 232, 240, 0.8);
+  }
+
+  /* ==========================================================================
+     Theme 2: Dark (Midnight Obsidian Space)
+     ========================================================================== */
+  [data-theme="dark"],
+  .dark {
+    --bg-primary: #0a0d14;
+    --bg-secondary: #111622;
+    --bg-card: #161c2a;
+    --bg-card-hover: #1c2436;
+    --border-color: #232c3f;
+    --border-subtle: #171f2e;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --accent-primary: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --accent-subtle: rgba(56, 189, 248, 0.12);
+    --accent-text: #7dd3fc;
+    
+    --success-color: #10b981;
+    --success-subtle: rgba(16, 185, 129, 0.12);
+    --success-text: #6ee7b7;
+    
+    --warning-color: #f59e0b;
+    --warning-subtle: rgba(245, 158, 11, 0.12);
+    --warning-text: #fcd34d;
+    
+    --danger-color: #ef4444;
+    --danger-subtle: rgba(239, 68, 68, 0.12);
+    --danger-text: #fca5a5;
+    
+    --badge-bg: #1a2233;
+    --badge-text: #cbd5e1;
+    --badge-border: #2a364f;
+    
+    --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 4px 12px 0 rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 25px -5px rgba(56, 189, 248, 0.2);
+    --glass-bg: rgba(22, 28, 42, 0.85);
+    --glass-border: rgba(35, 44, 63, 0.7);
+  }
+
+  /* ==========================================================================
+     Theme 3: Solarized (Solarized Deep Teal / Ethan Schoonover)
+     ========================================================================== */
+  [data-theme="solarized"],
+  .solarized {
+    --bg-primary: #002b36;
+    --bg-secondary: #073642;
+    --bg-card: #083c4a;
+    --bg-card-hover: #0c4857;
+    --border-color: #155566;
+    --border-subtle: #0a4352;
+    
+    --text-primary: #fdf6e3;
+    --text-secondary: #93a1a1;
+    --text-muted: #657b83;
+    
+    --accent-primary: #268bd2;
+    --accent-hover: #2aa198;
+    --accent-subtle: rgba(38, 139, 210, 0.16);
+    --accent-text: #6cb6eb;
+    
+    --success-color: #859900;
+    --success-subtle: rgba(133, 153, 0, 0.15);
+    --success-text: #b0c922;
+    
+    --warning-color: #b58900;
+    --warning-subtle: rgba(181, 137, 0, 0.15);
+    --warning-text: #e0b429;
+    
+    --danger-color: #dc322f;
+    --danger-subtle: rgba(220, 50, 47, 0.15);
+    --danger-text: #f06865;
+    
+    --badge-bg: #094757;
+    --badge-text: #eee8d5;
+    --badge-border: #1a6478;
+    
+    --shadow-subtle: 0 1px 3px 0 rgba(0, 15, 20, 0.5);
+    --shadow-card: 0 4px 12px 0 rgba(0, 15, 20, 0.6);
+    --shadow-glow: 0 0 25px -5px rgba(38, 139, 210, 0.25);
+    --glass-bg: rgba(7, 54, 66, 0.85);
+    --glass-border: rgba(21, 85, 102, 0.7);
+  }
+
+  /* ==========================================================================
+     Theme 4: Tokyo Night (Folke Tokyo Storm / Indigo Dusk)
+     ========================================================================== */
+  [data-theme="tokyo-night"],
+  .tokyo-night {
+    --bg-primary: #1a1b26;
+    --bg-secondary: #24283b;
+    --bg-card: #1f2335;
+    --bg-card-hover: #292e42;
+    --border-color: #2f354f;
+    --border-subtle: #24283b;
+    
+    --text-primary: #c0caf5;
+    --text-secondary: #9aa5ce;
+    --text-muted: #565f89;
+    
+    --accent-primary: #7aa2f7;
+    --accent-hover: #bb9af7;
+    --accent-subtle: rgba(122, 162, 247, 0.15);
+    --accent-text: #93b5fa;
+    
+    --success-color: #9ece6a;
+    --success-subtle: rgba(158, 206, 106, 0.15);
+    --success-text: #b9e887;
+    
+    --warning-color: #e0af68;
+    --warning-subtle: rgba(224, 175, 104, 0.15);
+    --warning-text: #f0c587;
+    
+    --danger-color: #f7768e;
+    --danger-subtle: rgba(247, 118, 142, 0.15);
+    --danger-text: #fa9db0;
+    
+    --badge-bg: #292e42;
+    --badge-text: #c0caf5;
+    --badge-border: #3b4261;
+    
+    --shadow-subtle: 0 1px 3px 0 rgba(10, 11, 16, 0.5);
+    --shadow-card: 0 4px 12px 0 rgba(10, 11, 16, 0.6);
+    --shadow-glow: 0 0 25px -5px rgba(122, 162, 247, 0.25);
+    --glass-bg: rgba(31, 35, 53, 0.85);
+    --glass-border: rgba(47, 53, 79, 0.7);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  .glass-card {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Custom Clean Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}

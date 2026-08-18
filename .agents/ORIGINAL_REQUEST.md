@@ -51,3 +51,153 @@ The ASCII phase diagram in `Roadmap.md` lines 18–34 currently uses a horizonta
 - [ ] The phase diagram in Roadmap.md is vertically oriented (phases stacked top-to-bottom, not side-by-side in columns).
 - [ ] All 8 phase names, week ranges, and topic summaries from the original horizontal diagram are preserved.
 - [ ] The V2 Appendix box remains at the bottom of the diagram.
+
+## Follow-up — 2026-08-14T12:53:22Z
+
+Refactor the codebase to replace all remaining `DeltaChannels` references with the standard LangGraph checkpointing mechanism, and either justify or revise the current Depth≤2/Width≤2 MCTS configuration.
+
+Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH
+Integrity mode: development
+
+## Requirements
+
+### R1. LangGraph Checkpointing
+Replace all uses of `DeltaChannels` with LangGraph's standard checkpointing mechanism.
+
+### R2. MCTS Configuration Benchmark
+Revisit the Depth≤2/Width≤2 MCTS configuration. Write a benchmark script to compare it with alternative configurations, and use the results to justify keeping the current config or adopting a new one.
+
+## Acceptance Criteria
+
+### LangGraph Checkpointing
+- [ ] No references to `DeltaChannels` exist in the codebase.
+- [ ] Checkpointing logic uses standard LangGraph mechanics and the application still runs successfully.
+
+### MCTS Configuration
+- [ ] A benchmark script is created that compares the Depth≤2/Width≤2 configuration against at least one other configuration.
+- [ ] The benchmark script runs without errors and produces comparative metrics.
+
+## Follow-up — 2026-08-14T13:23:51Z
+
+Extend the existing decay pop-quiz mechanism into an explicit, optional timed-reflection / timed-Feynman mode with its own logged metric. Update both backend telemetry tracking and the PWA frontend UI to support triggering this mode.
+
+Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH
+Integrity mode: development
+
+## Requirements
+
+### R1. Backend Telemetry & Logic
+Implement the timed-reflection / timed-Feynman mode as an extension to the existing decay pop-quiz mechanism. It must log its own specific telemetry metric distinguishing it from ambient pop-quizzes.
+
+### R2. Frontend PWA Update
+Add UI components to the PWA frontend allowing learners to explicitly trigger this timed-reflection mode.
+
+## Acceptance Criteria
+
+### Backend Verification
+- [ ] A programmatic test (extending existing tests like `test_area4_decay_poti_edge_cases.py` or a new test) passes, verifying that triggering the explicit mode correctly logs the new telemetry metric.
+
+### Frontend Verification
+- [ ] The PWA source code successfully includes the new trigger UI, wired to the backend.
+
+## Follow-up — 2026-08-16T08:13:27Z
+
+# Teamwork Project Prompt — Draft
+
+> Status: Step 3 — Determine Integrity Mode
+> Goal: Craft prompt → get user approval → delegate to teamwork_preview
+
+Redesign the Smitrace architecture, landing page, credential model, and employer product to pivot from "proof of knowledge" and "certificate wallets" to a "Living Evidence Graph of Human Capability". 
+
+Working directory: `c:\Users\Vinyas G M\OneDrive\Desktop\SIH`
+
+## Requirements
+
+### R1. Shift the Core Philosophy
+We cannot see what someone knows inside their mind. The system must not claim that someone "learned" or possesses abstract "knowledge". Instead, it must build and surface **evidence** accumulated through questioning, application, transfer, explanation, failure, recovery, and time.
+
+### R2. Terminology & Concept Replacement
+Update the following concepts across the documentation (`PRD.md`, `TRD.md`, `architecture.md`, `idea.md`, `pedagogical_spec.md`, `efficacy_study_protocol.md`):
+- **"Cryptographic proof of competence" / "Proof of knowledge"** $\rightarrow$ "Proof of demonstrated capability" / "Cryptographically verifiable attestation of demonstrated capability" / "Capability Evidence Chain"
+- **"MASTERED"** $\rightarrow$ "Demonstrated Competence" (Defined as: *Evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions.*)
+- **"Certificate Wallet"** $\rightarrow$ "Living evidence graph of human capability"
+- **"Certificates"** $\rightarrow$ "Evidence-backed capability profiles"
+
+### R3. Employer Product Redesign
+Revise the employer search APIs and value proposition in the documentation. Employers should query the living evidence graph for capabilities, not certificates (e.g., *"Find me someone who can independently reason about graph algorithms"*, *"Find me someone who is excellent at AI-assisted software engineering"*, or *"Find me someone who demonstrated these capabilities repeatedly over the last 12 months"*).
+
+## Acceptance Criteria
+
+### Verification
+- [ ] No claims of "proof of knowledge", "certificates", or "certificate wallets" remain.
+- [ ] The term "MASTERED" is entirely replaced by "Demonstrated Competence" as the terminal node state.
+- [ ] The "Skill Vault" is explicitly defined as a "living evidence graph of human capability".
+- [ ] The documentation explicitly lists the 7 evidence vectors: questioning, application, transfer, explanation, failure, recovery, and time.
+- [ ] The employer product specs reflect semantic capability queries rather than certificate parsing.
+
+## Follow-up — 2026-08-18T10:49:01+05:30
+
+Scaffold the initial polyglot monorepo for Phase 1 Sprint 1 (TASK-001) of the Self-Sovereign Socratic Engine, setting up the directory structures for Python, Rust, Cairo 1.0, and Terraform.
+
+Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH
+Integrity mode: development
+
+## Requirements
+
+### R1. Polyglot Directory Structure
+Create the foundational directory layout for Python, Rust, Cairo 1.0, and Terraform components as outlined in the project's specification.
+
+### R2. Core Stubs and Manifests
+Initialize basic package manifests (`Cargo.toml` for Rust, `Scarb.toml` for Cairo, and `__init__.py` for Python) so each sub-project is recognized by its respective toolchain.
+
+## Acceptance Criteria
+
+### Automated Verification
+- [ ] A programmatic verification script (`scripts/verify_scaffold.py`) is created and successfully runs, asserting the existence of all required scaffolding directories.
+- [ ] The Rust workspaces can be parsed successfully by `cargo metadata` without errors.
+- [ ] The Cairo package can be parsed successfully by `scarb metadata` without errors.
+
+
+## Follow-up — 2026-08-18T11:31:20+05:30
+
+# Teamwork Project Prompt
+
+Build a production-ready Next.js frontend for a Socratic learning platform. It must include the Learner flow (Socratic chat interface, capability evidence skill graph) and the Employer flow (semantic search of candidate capabilities). The UI/UX must be high-quality and production-ready.
+
+Working directory: c:\Users\Vinyas G M\OneDrive\Desktop\SIH\frontend
+Integrity mode: development
+
+## Requirements
+
+### R1. Production-Ready UI/UX & Theming
+The frontend must have a polished, premium, and responsive design suitable for production use. It MUST include a theme switcher that allows the user to choose between multiple professional themes (e.g., Light, Dark, Solarized, Tokyo Night). Do NOT use harsh neon colors; stick to sophisticated, curated color palettes.
+
+### R2. Tech Stack (Next.js & Tailwind CSS v3)
+The application must be built using Next.js and React. For styling and theming, use **Tailwind CSS v3** combined with `next-themes` to implement the theme switcher.
+
+### R3. Core Flows
+Implement the following core interfaces:
+1. Socratic chat interface for the Learner.
+2. Capability evidence skill graph for the Learner.
+3. Semantic search interface for the Employer to find candidate capabilities.
+
+### R4. Rich Mock Data
+Populate the UI with a rich set of hardcoded mock data (learners, skills, chat history) that makes the application look complete and realistic before the real backend is connected.
+
+### R5. Micro-Interactions & Animations (Framer Motion)
+The UI must feel highly dynamic and fluid:
+- **Chat Interface:** Include subtle 'thinking' skeleton loaders, smooth streaming text appearance, and an audio waveform visualizer when the AI 'speaks'.
+- **Pop-Quizzes:** Implement the Decay Pop-Quiz mechanism as glassmorphic slide-over panels that blur the background to create focus without completely losing context.
+- **Screen Switches & Buttons:** Use `framer-motion` for fluid layout transitions (e.g., skill nodes expanding into detail views), micro-interactions on hover/tap, and seamless routing.
+
+## Acceptance Criteria
+
+### Build & Code Quality
+- [ ] `npm run build` completes successfully without errors.
+- [ ] `npm run lint` completes without errors.
+
+### Visual & Functional (Agent-as-Judge)
+- [ ] The UI looks premium and production-ready (uses a consistent design system, good typography, spacing, and modern aesthetics).
+- [ ] The Socratic chat interface is functional (user can type messages and see simulated mock responses).
+- [ ] The skill graph renders visually and displays at least 10 mock capability nodes.
+- [ ] The Employer search interface is functional and displays at least 3 mock candidate profiles in the search results.

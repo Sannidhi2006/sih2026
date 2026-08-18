@@ -6,14 +6,14 @@
 
 ## 1. Study Overview & Research Questions
 
-This document outlines the protocol for a **Small-N (N = 40 learners)** randomized controlled trial (RCT) / quasi-experimental study designed to evaluate the pedagogical efficacy, learning velocity, metacognitive calibration, and engagement metrics of the Socratic AI Tutoring Platform.
+This document outlines the protocol for a **Small-N (N = 40 learners)** randomized controlled trial (RCT) / quasi-experimental study designed to evaluate the pedagogical efficacy, learning velocity, metacognitive calibration, and multidimensional evidence vector progression of the Socratic AI Tutoring Platform.
 
 ### 1.1 Core Research Questions (RQs)
 
-- **RQ1 (Learning Gains)**: Does Socratic AI tutoring lead to statistically significant higher learning gains compared to standard self-study / static practice in target math domains?
-- **RQ2 (Learning Efficiency)**: How does time-on-task per mastered concept compare between treatment and control groups?
+- **RQ1 (Learning Gains & Capability Demonstration)**: Does Socratic AI tutoring lead to statistically significant higher demonstrated competence compared to standard self-study / static practice in target math domains?
+- **RQ2 (Learning Efficiency)**: How does time-on-task per concept with Demonstrated Competence compare between treatment and control groups?
 - **RQ3 (Metacognitive Calibration)**: Does interaction with the Socratic tutor reduce overconfidence (illusion of competence) measured via pre/post calibration error?
-- **RQ4 (Engagement & Persistence)**: Does Socratic interaction increase problem completion rate and reduce drop-off rates during challenging tasks?
+- **RQ4 (Multi-Vector Evidence Growth & Persistence)**: Does Socratic interaction produce balanced growth across the 7 Evidence Vectors (questioning $v_1$, application $v_2$, transfer $v_3$, explanation $v_4$, failure struggle $v_5$, recovery $v_6$, and temporal retention $v_7$)?
 
 ---
 
@@ -32,7 +32,7 @@ This document outlines the protocol for a **Small-N (N = 40 learners)** randomiz
 
 - **Total Sample ($N$)**: 40 students (Grade 9 Algebra & Linear Equations).
 - **Control Group ($n_C = 20$)**: Students receive traditional digital problem sets with static step-by-step text answer keys upon submission.
-- **Treatment Group ($n_T = 20$)**: Students interact with the Socratic AI Tutor providing dynamic adaptive hints, POMDP difficulty adjustments, and verified math checking.
+- **Treatment Group ($n_T = 20$)**: Students interact with the Socratic AI Tutor providing dynamic adaptive hints, POMDP difficulty adjustments, verified CAS math checking, and Timed Feynman reflection.
 - **Study Duration**: 4 weeks (16 total study hours per student).
 
 ---
@@ -44,9 +44,9 @@ Week 1: Onboarding, IRB/Parental Consent (DPDP v2.0 Flow), Baseline Pre-Assessme
   │
 Week 2-3: Active Learning Phase (4 Sessions/Week, 45 Min/Session)
   │       • Control: Static Practice
-  │       • Treatment: Socratic AI Tutor
+  │       • Treatment: Socratic AI Tutor (Accumulating v1..v6 Evidence)
   │
-Week 4: Post-Assessment, Delayed Retention Test (1 Week Later), Exit Surveys
+Week 4: Post-Assessment, Delayed Retention Test (1 Week Later for v7), Exit Surveys
 ```
 
 ---
@@ -62,9 +62,9 @@ The study targets **Algebra & Linear Equations (Grade 9 Standards)**:
 
 ### 3.2 Assessment Instrumentation
 
-1. **Pre-Assessment ($A_{\text{pre}}$)**: 25-item validated test measuring baseline conceptual and procedural mastery (Rasch model calibrated, difficulty $\beta \in [-2.0, +2.0]$).
-2. **Post-Assessment ($A_{\text{post}}$)**: 25-item parallel form test assessing immediate post-intervention mastery.
-3. **Delayed Retention Assessment ($A_{\text{retention}}$)**: 15-item test administered 14 days post-intervention to assess long-term schema retention.
+1. **Pre-Assessment ($A_{\text{pre}}$)**: 25-item validated test measuring baseline conceptual and procedural competence (Rasch model calibrated, difficulty $\beta \in [-2.0, +2.0]$).
+2. **Post-Assessment ($A_{\text{post}}$)**: 25-item parallel form test assessing immediate post-intervention demonstrated competence across application ($v_2$), transfer ($v_3$), and explanation ($v_4$) vectors.
+3. **Delayed Retention Assessment ($A_{\text{retention}}$)**: 15-item test administered 14 days post-intervention to evaluate Evidence Vector $v_7$ (temporal stability & retention decay resistance).
 4. **Metacognition & Confidence Probes**: Item-level 4-point confidence ratings attached to every assessment item:
    - 1 = Guessing | 2 = Somewhat Unsure | 3 = Confident | 4 = Absolutely Certain.
 
@@ -76,8 +76,9 @@ The study targets **Algebra & Linear Equations (Grade 9 Standards)**:
 | :--- | :--- | :--- |
 | **Primary** | Normalized Gain Score ($g$) | $g = \frac{\text{Post}\% - \text{Pre}\%}{100\% - \text{Pre}\%}$ |
 | **Primary** | Hedges' $g$ Effect Size | $g^* = J \times \frac{\bar{X}_T - \bar{X}_C}{s_{\text{pooled}}}$ |
-| **Secondary**| Learning Velocity ($V_L$) | $V_L = \frac{\text{Concepts Mastered}}{\text{Total Time on Task (Hours)}}$ |
+| **Secondary**| Learning Velocity ($V_L$) | $V_L = \frac{\text{Capabilities with Demonstrated Competence}}{\text{Total Time on Task (Hours)}}$ |
 | **Secondary**| Calibration Error ($E_{\text{calib}}$)| $E_{\text{calib}} = \frac{1}{N_{\text{items}}} \sum_{i=1}^{N_{\text{items}}} |\text{Confidence}_{i,\text{norm}} - \text{Accuracy}_i|$ |
+| **Secondary**| Multi-Vector Evidence Growth Index ($\text{EGI}$)| $\text{EGI} = \frac{1}{7} \sum_{j=1}^7 \frac{v_j^{\text{post}} - v_j^{\text{pre}}}{\max(0.01, 1 - v_j^{\text{pre}})}$ |
 | **Secondary**| Persistence Rate ($P_{\text{task}}$) | Proportion of attempted complex problems completed without session abandonment. |
 
 ---
@@ -155,14 +156,15 @@ Because study participants are minors (< 18 years old), the protocol strictly en
 ├───────┼────────────────────────────────────────────────────────────────────────┤
 │ Wk 2  │ • Active Learning Phase 1: Linear Equations module.                    │
 │       │ • Treatment group receives Socratic hints; Control gets static key.   │
+│       │ • Telemetry logging for Evidence Vectors v1, v2, v5, v6.              │
 ├───────┼────────────────────────────────────────────────────────────────────────┤
 │ Wk 3  │ • Active Learning Phase 2: Quadratics & Systems module.                │
-│       │ • Mid-study telemetry & engagement monitoring.                         │
+│       │ • Timed Feynman reflections evaluated for v4 (Explanation) & v3.       │
 ├───────┼────────────────────────────────────────────────────────────────────────┤
 │ Wk 4  │ • Post-Assessment administration.                                      │
 │       │ • Metacognition survey & usability exit interviews.                    │
 ├───────┼────────────────────────────────────────────────────────────────────────┤
-│ Wk 6  │ • Delayed Retention Assessment (14-day follow up).                     │
-│       │ • Final statistical analysis (Hedges' g, Mann-Whitney U, reporting).   │
+│ Wk 6  │ • Delayed Retention Assessment (14-day follow up for Vector v7).       │
+│       │ • Final statistical analysis (Hedges' g, EGI, Mann-Whitney U).         │
 └───────┴────────────────────────────────────────────────────────────────────────┘
 ```

@@ -1,11 +1,11 @@
-# Self-Sovereign Socratic Engine - ToDo & Task Registry v2.0
+# Self-Sovereign Socratic Engine & Living Evidence Graph - ToDo & Task Registry v2.0
 
-# Project Title: Self-Sovereign Socratic Engine & Human Capital Economic Protocol
+# Project Title: Self-Sovereign Socratic Engine & Living Evidence Graph of Human Capability
 
-**Document Version**: 2.0.0  
-**Current Baseline**: Version 2.0 Specification Baseline Complete  
-**Date**: 2026-08-08  
-**Status**: Ready for Phase 1 Software Implementation Kickoff (`src/`)  
+**Document Version**: 2.1.2  
+**Current Baseline**: Version 2.1 Living Evidence Graph Baseline — Phase 1 Sprint 1 Active  
+**Date**: 2026-08-18  
+**Status**: Phase 1 Sprint 1 Implementation In Progress (`TASK-001`, `TASK-002`, `TASK-002b` Complete & Verified)  
 
 ---
 
@@ -13,13 +13,13 @@
 
 | Phase | Milestone Name | Timeline | Total Tasks | Completed | In Progress | Pending | Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Phase 1** | Decoupled TEE/GPU Infra, Milvus + Hyperbolic Layer, Stwo M31 | Weeks 1–4 | 4 | 0 | 0 | 4 | ⏳ Pending Kickoff |
+| **Phase 1** | Decoupled TEE/GPU Infra, Milvus + Hyperbolic Layer, Stwo M31 | Weeks 1–4 | 7 | 3 | 0 | 4 | 🔄 In Progress (Sprint 1 Active) |
 | **Phase 2** | DPDP Consent Architecture & Learner Privacy Management | Weeks 5–7 | 3 | 0 | 0 | 3 | ⏳ Backlog |
 | **Phase 3** | Multi-Agent LangGraph Engine, vLLM Speculative & Turing Novice | Weeks 8–11 | 4 | 0 | 0 | 4 | ⏳ Backlog |
-| **Phase 4** | pyKT Mastery Engine, ZPD Operationalization & Anti-Cheat Suite | Weeks 12–15 | 4 | 0 | 0 | 4 | ⏳ Backlog |
+| **Phase 4** | pyKT Competence Engine, 7 Evidence Vectors, Living Evidence Graph & Anti-Cheat | Weeks 12–15 | 5 | 0 | 0 | 5 | ⏳ Backlog |
 | **Phase 5** | Symbolic Math Verification Engine & PDF Curriculum DAG | Weeks 16–19 | 3 | 0 | 0 | 3 | ⏳ Backlog |
 | **Phase 6** | Single Adaptive PWA Dual-Tier & 256 kbps Low-Bandwidth Sync | Weeks 20–22 | 5 | 0 | 0 | 5 | ⏳ Backlog |
-| **Phase 7** | W3C VC / OB3.0 Envelopes, DigiLocker Setu & Stripe Fiat SaaS | Weeks 23–25 | 3 | 0 | 0 | 3 | ⏳ Backlog |
+| **Phase 7** | Evidence-Backed Capability Profiles, Employer Semantic Query API & DigiLocker | Weeks 23–25 | 4 | 0 | 0 | 4 | ⏳ Backlog |
 | **Phase 8** | Efficacy Study Execution, Hard Verification Gates & Auditing | Weeks 26–28 | 3 | 0 | 0 | 3 | ⏳ Backlog |
 | **V2 Section**| Deferred Blockchain, Decentralized Compute & Smart Contracts | V2 Appendix | 4 | 0 | 0 | 4 | 🛑 Deferred V2 |
 
@@ -27,9 +27,37 @@
 
 ## 2. Phase 1: Decoupled TEE & GPU Infrastructure, Milvus Vector Store & Hyperbolic Projection Layer (Weeks 1–4)
 
+- [x] **Task 1.0 / TASK-001: Polyglot Monorepo Scaffolding & Toolchain Configuration (Foundation)**
+  - [x] Scaffold Python `src/` modular package tree (`api`, `components`, `engines`, `schemas`, `services`, `store`, `telemetry`, `types`, `hyperbolic`, `tracing`, `verification`, `consent`, `credentials`, `core`, `db`) with clean `__init__.py` markers.
+  - [x] Configure Rust workspace root manifest `Cargo.toml` and native crate layout for CAS, UA-MCTS, and TEE modules (`crates/stwo_host_verifier`).
+  - [x] Configure Cairo 1.0 package manifest `Scarb.toml` for Stwo M31 circle STARK capability attestation circuits (`contracts/`, `cairo/`).
+  - [x] Scaffold Terraform cloud infrastructure directory (`infra/terraform/`) for GCP GPU pools and SEV-SNP Confidential Space VMs.
+  - [x] Author and execute automated monorepo integrity verification runner (`scripts/verify_scaffold.py`) passing 100% assertions.
+
+- [x] **Task 1.0b / TASK-002: Next.js Frontend Core Scaffolding, Theming & Types (Frontend Foundation)**
+  - [x] Scaffold Next.js 14.2.15 App Router in `frontend/` with React 18.3.1, TypeScript 5.4.5, Tailwind CSS v3.4.14, and PostCSS.
+  - [x] Implement 4 curated, sophisticated design theme palettes in `src/app/globals.css` (Light Ivory, Dark Obsidian, Solarized Deep Teal, Tokyo Night).
+  - [x] Define complete domain models for 7 Evidence Vectors ($v_1 \dots v_7$), Capability Nodes, Candidate Profiles, Dialectic Socratic Chat, and Decay Recalibration items in `src/types/index.ts`.
+  - [x] Implement rich mock datasets in `src/data/mockData.ts` with 12 Capability Nodes, 3 Candidate Profiles, Dialectic Chat sequences, and Ebbinghaus Recall items.
+  - [x] Implement `ThemeProvider.tsx`, `ThemeSwitcher.tsx`, `Navbar.tsx`, `DecayPopQuizDrawer.tsx`, and root `layout.tsx`.
+
+- [x] **Task 1.0c / TASK-002b: Next.js Frontend Interactive Flows, Animated Components & Routes**
+  - [x] Implement `ThinkingSkeleton.tsx` shimmer/pulse reasoning loader.
+  - [x] Implement `WaveformVisualizer.tsx` 16-bar dynamic audio frequency visualizer with play/pause and speeds.
+  - [x] Implement `FeynmanModeModal.tsx` reverse-teaching modal with 60s/120s timer, reflection prompt, PoTI scoring, and confetti.
+  - [x] Implement `SocraticChat.tsx` interactive chat with streaming simulation, message input, preset inquiry chips, and Feynman trigger.
+  - [x] Implement `NodeDetailModal.tsx` deep capability breakdown with 7 Evidence Vectors radar/bars, Stwo M31 STARK hash, and W3C VC export.
+  - [x] Implement `SkillGraph.tsx` interactive SVG DAG with >=10 nodes, domain badges, prerequisite links, and node selection.
+  - [x] Implement `CandidateCard.tsx` candidate result card with match score, capability badges, and 7-vector sparkline.
+  - [x] Implement `CandidateDossierModal.tsx` candidate dossier with living evidence graph, assessment conditions, and TEE attestation seals.
+  - [x] Implement `EmployerSearch.tsx` NLP search bar with query suggestions, filter presets, 7-vector threshold sliders, and candidate cards for Alice, Bob, Elena.
+  - [x] Implement `DecayPopQuizDrawer.tsx` slide-over drawer with 20s active recall timer, instant feedback, and interactive Ebbinghaus rebound curve ($\Delta S = +0.35$).
+  - [x] Implement page routes: `/` (Home & Socratic Hub), `/learner` (Learner Dialogue), `/graph` (Skill Graph), `/employer` (Employer Search).
+  - [x] Wire global `PopQuizContext.tsx` across the app and verify `next build` passes with 0 errors.
+
 - [ ] **Task 1.1: Decoupled GPU & Confidential TEE Provisioning (D1.1)**
   - [ ] Write Terraform automation scripts launching standard GCP GPU instances (80GB A100/H100 or multi-GPU 2x L4 24GB for Qwen2.5-32B vLLM inference; single `g2-standard-8` L4 24GB for embeddings/lightweight tasks).
-  - [ ] Write Terraform scripts launching GCP Confidential Space `n2d-standard-8` (32 GB) AMD SEV-SNP Confidential VMs for ZK proof generation.
+  - [ ] Write Terraform scripts launching GCP Confidential Space `n2d-standard-8` (32 GB) AMD SEV-SNP Confidential VMs for ZK proof generation and capability attestation.
   - [ ] Enforce hardware SMT disablement (`threads_per_core = 1`) inside TEE enclaves.
   - [ ] Compile minimal Gramine libOS / MirageOS unikernels with Intel/AMD CET Shadow Stacks enabled (`-fcf-protection=full`).
   - [ ] Generate cryptographic image digests for TPM $PCR_0 - PCR_3$ baseline validation.
@@ -42,7 +70,7 @@
 
 - [ ] **Task 1.3: Unified Stwo M31 zk-STARK Prover Toolchain & Cairo 1.0 AIR (D1.3)**
   - [ ] Setup StarkWare Stwo prover repository and build toolchain targeting Mersenne 31 field ($p = 2^{31} - 1$).
-  - [ ] Author Cairo 1.0 Algebraic Intermediate Representation (AIR) constraints for cognitive score verification.
+  - [ ] Author Cairo 1.0 Algebraic Intermediate Representation (AIR) constraints for Capability Evidence Chain attestation and competence verification.
   - [ ] Implement felt boolean range assertions: `assert witness.correct_i * (1 - witness.correct_i) == 0`.
   - [ ] Benchmark AVX-512 SIMD accelerated proof generation to ensure $\le 2.0\text{s}$ SLA ($\approx 0.8\text{--}1.2\text{s}$ target).
 
@@ -62,7 +90,7 @@
   - [ ] Build under-18 telemetry minimization module adding differential privacy noise ($\epsilon = 0.5, \delta = 10^{-6}$) to interaction metrics.
 
 - [ ] **Task 2.2: Purpose-Bound Consent Ledger & Data Revocation Service (D2.2)**
-  - [ ] Develop REST API endpoints managing granular learner consent preferences (analytics, research, mastery tracking).
+  - [ ] Develop REST API endpoints managing granular learner consent preferences (analytics, research, capability tracking across the 7 evidence vectors).
   - [ ] Implement automated data purge worker executing cascading deletion of user session telemetry upon consent withdrawal.
   - [ ] Verify data purge completes across all databases in $\le 5.0$ seconds.
 
@@ -74,8 +102,8 @@
 
 ## 4. Phase 3: Multi-Agent Engine, vLLM Speculative Inference & Socratic Scaffolding (Weeks 8–11)
 
-- [ ] **Task 3.1: LangGraph DeltaChannels State Engine (D3.1)**
-  - [ ] Implement `TypedDict` state schemas utilizing DeltaChannels for differential state updates $\Delta S_t$.
+- [ ] **Task 3.1: LangGraph Standard Checkpointing & State Engine (D3.1)**
+  - [ ] Implement `TypedDict` state schemas utilizing standard LangGraph channel reducers for differential state updates $\Delta S_t$, capturing inquiry depth for **Vector 1 (Questioning)**.
   - [ ] Connect Redis checkpointers for cyclic multi-turn dialogue between Learner and System 1 Socratic Tutor.
   - [ ] Verify flat $O(N)$ state write complexity scaling across 50+ turn sessions.
 
@@ -84,45 +112,54 @@
   - [ ] Configure vLLM native Multi-Token Prediction (MTP) and N-gram prompt lookup decoding (`--speculative-model ngram`).
   - [ ] Verify $t_{\text{first\_token}} \le 1.0\text{s}$, prompt lookup acceptance rate $\alpha \ge 0.75$, and overall turn SLA $\le 1.8\text{s}$.
 
-- [ ] **Task 3.3: Lobotomized Turing Novice & Socratic Deflection Engine (D3.3)**
-  - [ ] Author flawed causal graphs and stubbornness parameter $\sigma \in [0.1, 0.9]$ for reverse-teaching Feynman Protocol.
+- [ ] **Task 3.3: Lobotomized Turing Novice & Timed-Feynman Reflection Engine (D3.3)**
+  - [ ] Author flawed causal graphs and stubbornness parameter $\sigma \in [0.1, 0.9]$ for reverse-teaching Feynman Protocol, operationalizing **Vector 4 (Explanation)** and **Vector 6 (Recovery)**.
   - [ ] Build logit bias tables suppressing helpfulness leakage in the Turing Novice persona.
+  - [ ] Implement timed-reflection session state machine with configurable timer ($30\text{s}\text{--}300\text{s}$).
+  - [ ] Implement PoTI scoring rubric evaluation ($0.30 C_k + 0.35 R_k + 0.25 L_k - 0.40 S_k$) for timed explanations.
 
-- [ ] **Task 3.4: Redpanda Telemetry Logging & Double-Buffered Red Team Queue (D3.4)**
+- [ ] **Task 3.4: Redpanda Telemetry Logging & Distinct Metric Tracking (D3.4)**
   - [ ] Connect Redpanda C++ Kafka event bus for durable out-of-band session telemetry logging.
+  - [ ] Implement distinct telemetry schemas segregating `explicit_timed_feynman` events from `ambient_decay_popquiz` events.
   - [ ] Build asynchronous Red Team adversary communicating over double-buffered Redis queues ($\le 300\text{ms}$ critique injections).
+  - [ ] Build automated unit test suite `tests/test_timed_feynman_telemetry_gate.py`.
 
 ---
 
-## 5. Phase 4: Pedagogical Spec Validation, pyKT Mastery Engine & Anti-Cheat Suite (Weeks 12–15)
+## 5. Phase 4: Pedagogical Spec Validation, pyKT Competence Engine, 7 Evidence Vectors & Anti-Cheat Suite (Weeks 12–15)
 
-- [ ] **Task 4.1: pyKT Deep Knowledge Tracing Integration (D4.1)**
-  - [ ] Integrate pyKT library (Deep Knowledge Tracing DKT / Attentive Knowledge Tracing AKT) as primary mastery signal.
-  - [ ] Train pyKT models on standard benchmark datasets (EdNet, ASSISTments) to predict skill mastery probability $P(L_t)$.
+- [ ] **Task 4.1: pyKT Capability Tracing & 7-Vector Evidence Integration (D4.1)**
+  - [ ] Integrate pyKT library (Deep Knowledge Tracing DKT / Attentive Knowledge Tracing AKT) as primary capability and competence signal across the 7 evidence vectors.
+  - [ ] Train pyKT models on standard benchmark datasets (EdNet, ASSISTments) to predict probability of Demonstrated Competence $P(L_t)$ and continuous capability scores.
   - [ ] Benchmark model accuracy ($\text{AUC} \ge 0.82$, accuracy $\ge 78.5\%$).
 
 - [ ] **Task 4.2: Dialogue-Native NTKT & Sycophantic Drift Score (SDS) (D4.2)**
   - [ ] Implement NTKT causal perplexity transformer head evaluating student turn transcripts.
   - [ ] Compute real-time Sycophantic Drift Score $\text{SDS}_t \in [0, 1]$ to detect sycophancy and answer guessing.
 
-- [ ] **Task 4.3: ZPD Operationalization & Failure-Mode Taxonomy Engine (D4.3)**
+- [ ] **Task 4.3: ZPD Operationalization, Failure & Recovery Vectors (D4.3)**
   - [ ] Implement System 2 Director policy keeping cognitive friction within optimal ZPD bounds ($\phi \in [0.45, 0.65]$).
-  - [ ] Build automated classifier assigning learner errors into a 6-category misconception taxonomy.
+  - [ ] Build automated classifier assigning learner errors into a 6-category misconception taxonomy, operationalizing **Vector 5 (Failure)** and **Vector 6 (Recovery)**.
 
 - [ ] **Task 4.4: Anti-Cheat Prompt Evaluation Suite (~200 Prompts) (D4.4)**
   - [ ] Assemble comprehensive ~200 prompt adversarial anti-cheat evaluation benchmark across 8 attack categories.
   - [ ] Build automated test runner executing anti-cheat suite against Socratic Tutor and verifying $\ge 98.0\%$ deflection rate.
 
+- [ ] **Task 4.5: Living Evidence Graph Engine & Terminal State Manager (D4.5)**
+  - [ ] Implement graph data structures in Milvus/PostgreSQL tracking learner capability nodes across $(v_1, \dots, v_7)$.
+  - [ ] Implement terminal node state transition from in-progress to `Demonstrated Competence` (*Evidence that learner successfully demonstrated defined capabilities under stated assessment conditions*), universally replacing obsolete `MASTERED` enums.
+  - [ ] Implement Capability Evidence Chain linking graph nodes to cryptographically attested interaction transcripts.
+
 ---
 
 ## 6. Phase 5: Symbolic Math Verification Engine & Curriculum DAG Generator (Weeks 16–19)
 
-- [ ] **Task 5.1: Symbolic Computer Algebra System (CAS) Verification Pipeline (D5.1)**
-  - [ ] Build SymPy CAS integration service parsing LaTeX learner math inputs and verifying expression equivalence.
-  - [ ] Connect Lean 4 formal verification bindings for complex multi-step algebraic proof validation ($\le 500\text{ms}$ SLA).
+- [ ] **Task 5.1: Symbolic Computer Algebra System (CAS) Verification Pipeline (Vector 2: Application) (D5.1)**
+  - [ ] Build SymPy CAS integration service parsing LaTeX learner math inputs and verifying expression equivalence ($\le 500\text{ms}$ SLA).
+  - [ ] Connect Lean 4 formal verification bindings for complex multi-step algebraic proof validation.
 
-- [ ] **Task 5.2: Multimodal PDF Curriculum DAG Generator (D5.2)**
-  - [ ] Build multimodal PDF ingestion pipeline using PyMuPDF and LayoutLMv3.
+- [ ] **Task 5.2: Multimodal PDF Curriculum DAG Generator (Vector 3: Transfer) (D5.2)**
+  - [ ] Build multimodal PDF ingestion pipeline using PyMuPDF and LayoutLMv3, extracting concept entities and cross-domain bridges.
   - [ ] Implement Kahn's algorithm ($O(V + E)$) to enforce prerequisite graph topological acyclicity.
 
 - [ ] **Task 5.3: Epistemic RAG Citation & Factuality Defense (D5.3)**
@@ -133,9 +170,10 @@
 
 ## 7. Phase 6: Single Adaptive PWA Dual-Tier Support & Low-Bandwidth Infrastructure (Weeks 20–22)
 
-- [ ] **Task 6.1: Service Worker & IndexedDB Client Storage (D6.1)**
+- [ ] **Task 6.1: Service Worker & IndexedDB Client Storage (Living Evidence Graph Caching) (D6.1)**
   - [ ] Develop unified Workbox Service Worker caching DAG nodes and dialogue state.
-  - [ ] Integrate IndexedDB client database for offline interaction storage.
+  - [ ] Integrate IndexedDB client database for offline capability graph and interaction storage.
+  - [ ] Implement Web Worker isolated countdown timer ($30\text{s}\text{--}300\text{s}$) and local `timed_reflection_events` IndexedDB queuing.
 
 - [ ] **Task 6.2: Low-Bandwidth Transport Engine (256 kbps Budget) (D6.2)**
   - [ ] Build Protobuf serialization constraining turn payload size to $\le 1.2 \text{ KB}$.
@@ -155,26 +193,30 @@
 
 ---
 
-## 8. Phase 7: Credential Envelope, Identity Federation & DigiLocker Setu Gateway (Weeks 23–25)
+## 8. Phase 7: Evidence-Backed Capability Profiles, Employer Semantic Query API & DigiLocker Setu Gateway (Weeks 23–25)
 
-- [ ] **Task 7.1: W3C VC v2.0 / Open Badges 3.0 Payload Engine (D7.1)**
-  - [ ] Build JSON-LD payload generator wrapping Stwo M31 STARK proofs $\pi$, TEE `tee_attestation_hash`, and skill metadata.
+- [ ] **Task 7.1: Evidence-Backed Capability Profile & Open Badges 3.0 Engine (D7.1)**
+  - [ ] Build JSON-LD payload generator wrapping Stwo M31 STARK proofs $\pi$, TEE attestation digest, and 7-vector Capability Evidence Chains into Evidence-Backed Capability Profiles (W3C VC v2.0 / Open Badges 3.0), universally eliminating static certificates.
   - [ ] Verify 100% compliance with official W3C JSON-LD schema validator.
 
 - [ ] **Task 7.2: DigiLocker API Setu Gateway (700M+ Student APAAR IDs) (D7.2)**
-  - [ ] Implement async HMAC-SHA256 authenticated webhook receiver (`/api/v1/digilocker/callback`).
+  - [ ] Implement async HMAC-SHA256 authenticated webhook receiver (`/api/v1/digilocker/callback`) pushing verified Evidence-Backed Capability Profiles.
   - [ ] Connect with 12-digit student APAAR registry on DigiLocker API Setu.
 
 - [ ] **Task 7.3: Stripe Fiat SaaS Monetization Gateway (D7.3)**
-  - [ ] Integrate Stripe checkout & billing API for recruiter subscription management.
-  - [ ] Deploy Web2.5 recruiter GraphQL evaluation query endpoints ($t_{\text{query}} \le 150\text{ms}$).
+  - [ ] Integrate Stripe checkout & billing API for enterprise subscriptions and Employer Semantic Query API access.
+
+- [ ] **Task 7.4: Employer Semantic Capability Query API Engine (D7.4)**
+  - [ ] Build natural language semantic capability query API (GraphQL/REST) querying the Living Evidence Graph.
+  - [ ] Implement multi-vector filtering (e.g. 7-vector depth, cross-domain transfer, longitudinal consistency, Feynman explanation depth, failure recovery).
+  - [ ] Benchmark query latency to guarantee $t_{\text{query}} \le 150\text{ms}$ SLA over large-scale graph subgraphs.
 
 ---
 
 ## 9. Phase 8: Efficacy Study Execution, Hard Verification Gates & Auditing (Weeks 26–28)
 
 - [ ] **Task 8.1: SRI-Style Efficacy Study Protocol Harness (D8.1)**
-  - [ ] Build evaluation harness tracking pre/post test scores for a 30–50 student cohort.
+  - [ ] Build evaluation harness tracking pre/post test scores across the 7 Evidence Vectors for a 30–50 student cohort.
   - [ ] Implement automated calculation of normalized gain scores ($g \ge 0.35$) and Cohen's $d$ effect size.
 
 - [ ] **Task 8.2: Hard Verification Gates Subsystem (D8.2)**
@@ -190,15 +232,15 @@
 
 ## 10. Immediate Sprint Backlog (Sprint 1: Weeks 1–2 Kickoff)
 
-| Priority | Task ID | Description | Target Deliverable | Lead Component |
-| :---: | :---: | :--- | :---: | :--- |
-| 🔴 P0 | `TASK-001` | Scaffold `src/` directory layout with Rust, Cairo 1.0, and Python package stubs | Foundation | Core Repo Structure |
-| 🔴 P0 | `TASK-002` | Author Terraform modules for GPU pools (80GB A100/H100 & 24GB L4/A10G) & GCP Confidential Space (`n2d-standard-8`) | D1.1 | Decoupled Compute Infra |
-| 🔴 P0 | `TASK-003` | Deploy Milvus vector database Docker container & author Python `Log₀` tangent mapping adapter | D1.2 | Milvus Vector Store |
-| 🔴 P0 | `TASK-004` | Setup StarkWare Stwo M31 CLI and build test Cairo 1.0 AIR felt boolean circuit | D1.3 | ZK-STARK Substrate |
-| 🟡 P1 | `TASK-005` | Implement GCP KMS PCR attestation binding and WIF token validation adapter | D1.4 | Attestation Engine |
-| 🟡 P1 | `TASK-006` | Implement initial DPDP consent schema and parental verification data model | D2.1 | Consent Architecture |
-| 🟡 P1 | `TASK-007` | Setup GitHub Actions CI/CD with Cairo compiler, Rust `cargo test`, and Python `pytest` | Tooling | Quality Automation |
+| Priority | Task ID | Description | Target Deliverable | Lead Component | Status |
+| :---: | :---: | :--- | :---: | :--- | :---: |
+| 🟢 P0 | `TASK-001` | Scaffold `src/` directory layout with Rust, Cairo 1.0, and Python package stubs | Foundation | Core Repo Structure | **`COMPLETED`** |
+| 🔴 P0 | `TASK-002` | Author Terraform modules for GPU pools (80GB A100/H100 & 24GB L4/A10G) & GCP Confidential Space (`n2d-standard-8`) | D1.1 | Decoupled Compute Infra | `READY` |
+| 🔴 P0 | `TASK-003` | Deploy Milvus vector database Docker container & author Python `Log₀` tangent mapping adapter | D1.2 | Milvus Vector Store | `READY` |
+| 🔴 P0 | `TASK-004` | Setup StarkWare Stwo M31 CLI and build test Cairo 1.0 AIR felt boolean circuit | D1.3 | ZK-STARK Substrate | `READY` |
+| 🟡 P1 | `TASK-005` | Implement GCP KMS PCR attestation binding and WIF token validation adapter | D1.4 | Attestation Engine | `READY` |
+| 🟡 P1 | `TASK-006` | Implement initial DPDP consent schema and parental verification data model | D2.1 | Consent Architecture | `READY` |
+| 🟡 P1 | `TASK-007` | Setup GitHub Actions CI/CD with Cairo compiler, Rust `cargo test`, and Python `pytest` | Tooling | Quality Automation | `READY` |
 
 ---
 
