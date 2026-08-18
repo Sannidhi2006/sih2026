@@ -174,11 +174,47 @@ These capability evidence records are packaged into **W3C Verifiable Credentials
 - **F10.1 National DPI Integration (700M+ Registered Users)**: Transmits W3C VC evidence envelopes representing capability profiles directly to learner DigiLocker accounts linked to 12-digit student **APAAR IDs** via API Setu **HMAC-SHA256 authenticated async webhook callbacks** (`/api/v1/digilocker/callback`).
 - **F10.2 Academic Bank of Credits (ABC) Adapters**: Formal credit conversion is gated behind chartered university empanelment adapters hosted on B2B University White-Label Portals to comply with UGC regulations.
 
-### Feature 11 (F11): Single Adaptive PWA & Dual-Tier UX
-- **F11.1 Dynamic Tier Loading Engine**: Vite-powered unified codebase that splits delivery into an ultra-lean Mobile Lite core shell ($\le 150\text{ KB}$) and a rich Desktop Studio chunk ($\sim 1.2\text{ MB}$).
-- **F11.2 Multi-Signal Detection**: Client evaluates `navigator.connection.effectiveType`, `navigator.connection.saveData`, screen width breakpoint, and touch capability to gracefully degrade to Lite mode under constrained resources.
-- **F11.3 Unified Local DAG Execution**: Both tiers share a common Workbox Service Worker caching layer (`pwa_sw.js`) and IndexedDB local store (`pwa_offline_store`). Offline actions are queued and synced upon reconnection via Protobuf binary deltas ($\le 1.2\text{ KB}$) within $\le 2.0\text{s}$ without interrupting the active UI.
-- **F11.4 1-Click User Override**: A persistent quality toggle in the top navigation bar (`⚡ Lite (Low Data)` vs `✨ Studio (Rich FX)`) allows users to explicitly override automatic detection.
+### Feature 11 (F11): Production Next.js 14 Frontend & UI/UX Architecture
+
+- **F11.1 Next.js 14 App Router Framework**: Production frontend built with **Next.js 14.2 (App Router)**, React 18, TypeScript 5, and Tailwind CSS v3 with class-based theming and CSS custom properties. Server-rendered layouts combine with interactive client components (`'use client'`) for optimal hydration performance.
+- **F11.2 The 3 Core Interactive Flows**:
+  1. **Learner Socratic Dialectic Hub (`/` & `/learner`)**:
+     - Turn-based dialectic interface enforcing Socratic friction without revealing direct solutions.
+     - `ThinkingSkeleton`: Animated shimmer skeleton displaying real-time cognitive stages (*Epistemic Bounds Checking*, *Deflection DAG Traversal*, *CAS Symbolic Verification*).
+     - `WaveformVisualizer`: 16-bar dynamic audio visualizer simulating neural voice synthesis with playback speed control (0.75x–1.5x) and reactive animation.
+     - Live CAS Symbolic Math badges displaying verified equation equivalents and Lean 4 proof verification latencies.
+     - Quick inquiry chips for instant question formulation and direct Feynman Challenge triggers.
+  2. **Capability Evidence Skill Graph (`/graph`)**:
+     - Interactive SVG-based Directed Acyclic Graph (DAG) visualizing 10+ curriculum nodes across 6 domain categories (Foundations, Cryptography, Cognitive Systems, Software Eng, Machine Learning, Mathematics).
+     - Visual edge connections featuring animated gradient pulses for demonstrated competence pathways and dashed lines for unverified prerequisites.
+     - `NodeDetailModal`: Deep capability breakdown modal displaying the 7 Evidence Vectors ($v_1 \dots v_7$) progress bars, pyKT mastery probability, Stwo M31 Circle STARK proof hash, AMD SEV-SNP $PCR_0$ measurement, and 1-click W3C Verifiable Credential JSON-LD export.
+     - Category filtering, real-time node search, and interactive zoom/pan controls.
+  3. **Employer Semantic Capability Search (`/employer`)**:
+     - Natural Language Processing (NLP) search bar with query suggestions for talent discovery (e.g., Distributed Consensus, ZK Verification, AI-Assisted SWE, Graph Reasoning).
+     - Multi-Vector Threshold Filter Sliders allowing recruiters to filter candidate pools by minimum match score, PoTI score ($v_4$), application score ($v_2$), questioning score ($v_1$), and CAS formal verification requirements ($\ge 30$ proof trails).
+     - `CandidateCard` featuring match score percentages, 95% confidence intervals, 7-vector sparkline distribution, and verified capability badges.
+     - `CandidateDossierModal`: Comprehensive capability dossier with blinded struggle & recovery transcripts, assessment condition logs, TEE attestation envelopes, and W3C VC export.
+- **F11.3 4 Curated Design Theme Palettes**:
+  - Global class-based theming powered by `next-themes` and CSS variable tokens across 4 curated palettes:
+    1. **Slate Light**: Clean editorial paper with crisp slate borders (`--bg-primary: #f8fafc`, `--text-primary: #0f172a`, `--accent-primary: #2563eb`).
+    2. **Obsidian Dark**: Deep midnight space with electric cyan accents (`--bg-primary: #0a0d14`, `--text-primary: #f1f5f9`, `--accent-primary: #38bdf8`).
+    3. **Solarized Teal**: Ethan Schoonover solarized dark teal palette (`--bg-primary: #002b36`, `--text-primary: #fdf6e3`, `--accent-primary: #268bd2`).
+    4. **Tokyo Night**: Folke Tokyo storm dusk palette (`--bg-primary: #1a1b26`, `--text-primary: #c0caf5`, `--accent-primary: #7aa2f7`).
+  - Persistent theme switching with instant dropdown preview and automatic system preference support.
+- **F11.4 Framer Motion Micro-Interactions & Spring Physics**:
+  - Fluid spring physics animations (`stiffness: 280-300`, `damping: 24-26`) across page transitions, modals, slide-overs, and hover states.
+  - Confetti burst effects (`canvas-confetti`) triggered upon achieving Demonstrated Competence ($\text{PoTI} \ge 0.85$).
+- **F11.5 Decay Pop-Quiz Drawer (`PopQuizContext`)**:
+  - Global `PopQuizContext` accessible from any screen via a persistent navbar action or concept decay alert.
+  - Spring-animated slide-over drawer with `backdrop-blur-md bg-background/80`, 20-second active recall timer, multiple-choice questions, and instant feedback.
+  - Interactive SVG Ebbinghaus retention rebound curve visualization demonstrating memory stability restoration ($S = 2.4\text{d} \rightarrow 7.8\text{d}$, $\Delta S = +0.35$).
+- **F11.6 Evidence-Backed Capability Representations**:
+  - Universally supersedes static diplomas and certificate scans with dynamic, cryptographically sealed Capability Evidence Chains.
+  - Every capability representation includes immutable assessment conditions, blinded struggle/recovery transcripts, multi-vector distributions ($v_1 \dots v_7$), and hardware TEE attestation measurements ($PCR_0$).
+- **F11.7 Asymmetric PWA Low-Bandwidth Delivery**:
+  - Unified codebase serving an ultra-lean Mobile Lite core shell ($\le 150\text{ KB}$) and lazily loading richer Desktop Studio chunks ($\sim 1.2\text{ MB}$).
+  - Multi-signal detection evaluating `navigator.connection.effectiveType`, `navigator.connection.saveData`, screen width, and 1-click user override.
+  - Unified IndexedDB store (`pwa_offline_store`) and Protobuf delta synchronization ($\le 1.2\text{ KB}$ per turn) ensuring full 256 kbps bandwidth compliance.
 
 ### Feature 12 (F12): Automated PDF Curriculum DAG Generator
 - **F12.1 Layout & Entity Parsing**: Ingests textbook PDFs using PyMuPDF and LayoutLMv3, extracting concept entities, Bloom's cognitive taxonomy levels, and prerequisite relationships. Kahn's algorithm validates topological acyclicity.

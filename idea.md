@@ -9,8 +9,7 @@ The platform ingests curriculum and domain structures (via API, AI translation, 
 This is no longer just an EdTech product; it is a **self-regulating, mathematically verifiable economic protocol for human capability**.
 
 ## 1. The Core Infrastructure (Privacy & Compute)
-*   **Secure Cloud Enclaves:** To balance massive LLM compute requirements with absolute self-sovereign privacy, the intelligence layer runs in cryptographically sealed cloud environments (e.g., AWS Nitro, GCP Confidential Space).
-*   **Cryptographically Verifiable Capability Attestations:** Raw cognitive telemetry (the user's struggles, biometrics, and errors) is processed inside the enclave. The only data that leaves the enclave to enter the public Skill Vault is a cryptographically attested capability evidence package confirming that the learner successfully demonstrated defined capabilities under the stated assessment conditions across the 7 Evidence Vectors.
+*   **Cryptographically Verifiable Capability Attestations:** Raw cognitive telemetry (the user's struggles, biometrics, and errors) is processed inside the enclave. The only data that leaves the enclave to enter the public Skill Vault is a cryptographically attested capability evidence package providing **Demonstrated Competence** (*evidence that the learner successfully demonstrated defined capabilities under the stated assessment conditions*) across the 7 Evidence Vectors.
 
 ## 2. The Multi-Agent Pedagogical Engine
 The system abandons single-LLM tutors in favor of a Multi-Agent orchestration framework.

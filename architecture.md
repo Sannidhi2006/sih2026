@@ -275,27 +275,80 @@ impl HardVerificationGate {
 
 ---
 
-## 4. Single Adaptive PWA Architecture & Dual-Tier UX (R10)
+## 4. Single Adaptive PWA Architecture & Next.js 14 Frontend Layer (R10)
 
-### 4.1 Adaptive Dual-Tier Philosophy
-To simultaneously support low-connectivity rural environments (256 kbps) and provide an immersive visual experience on high-speed desktop connections, the client is architected as a **Single Adaptive Progressive Web App (PWA)** using Vite dynamic imports. It serves two distinct tiers from a unified codebase:
+### 4.1 Production Next.js 14 Frontend Layer & Route Architecture
+
+The user-facing presentation tier is engineered as a production Next.js 14 App Router application (`frontend/`), combining modular React server components with interactive client boundaries (`'use client'`), full TypeScript typing, and CSS custom property theming.
+
+#### 1. Client-Side Route Map
+```
+/                      -> Landing & Socratic Dialectic Sandbox (Hub)
+├── /learner           -> Dedicated Learner Socratic Dialectic Session
+├── /graph             -> Interactive Capability Evidence Skill Graph (DAG)
+└── /employer          -> Employer Semantic Capability Search & Talent Discovery
+```
+
+#### 2. Component Hierarchy Diagram
+```
+RootLayout (app/layout.tsx)
+├── ThemeProvider (next-themes, data-theme="dark|light|solarized|tokyo-night")
+└── PopQuizProvider (context/PopQuizContext.tsx)
+    ├── Navbar (components/Navbar.tsx)
+    │   ├── Logo & Brand Indicator
+    │   ├── Navigation Links (/learner, /graph, /employer)
+    │   ├── Quick Pop-Quiz Action Trigger
+    │   └── ThemeSwitcher (components/ThemeSwitcher.tsx)
+    ├── Page Host (app/page.tsx, /learner/page.tsx, /graph/page.tsx, /employer/page.tsx)
+    │   ├── SocraticChat (components/SocraticChat.tsx)
+    │   │   ├── ThinkingSkeleton (components/ThinkingSkeleton.tsx)
+    │   │   ├── WaveformVisualizer (components/WaveformVisualizer.tsx)
+    │   │   ├── CAS Invariant Badges (Lean 4 / SymPy)
+    │   │   └── FeynmanModeModal (components/FeynmanModeModal.tsx)
+    │   ├── SkillGraph (components/SkillGraph.tsx)
+    │   │   ├── SVG DAG Viewport (Nodes & Pulsing Edges)
+    │   │   ├── Category & Search Controls
+    │   │   └── NodeDetailModal (components/NodeDetailModal.tsx)
+    │   └── EmployerSearch (components/EmployerSearch.tsx)
+    │       ├── NLP Query Bar & Preset Chips
+    │       ├── Multi-Vector Threshold Sliders (v1..v7, CAS toggle)
+    │       ├── CandidateCard (components/CandidateCard.tsx)
+    │       └── CandidateDossierModal (components/CandidateDossierModal.tsx)
+    ├── DecayPopQuizDrawer (components/DecayPopQuizDrawer.tsx - Global Slide-Over)
+    │   ├── 20s Active Recall Countdown Timer
+    │   ├── Multiple Choice Evaluation
+    │   └── Ebbinghaus Retention Rebound SVG Curve Chart (ΔS = +0.35)
+    └── Footer (components/Footer.tsx)
+```
+
+#### 3. Client State Management Architecture
+- **ThemeProvider**: Context wrapper dynamically switching between 4 curated CSS custom property palettes (`light`, `dark`, `solarized`, `tokyo-night`) without hydration mismatch (`mounted` guard).
+- **PopQuizContext**: Global application context exposing `openPopQuiz(payload?)`, `closePopQuiz()`, and `isPopQuizOpen` state. Allows any component (Navbar, SkillGraph, Learner session, or ambient decay listener) to trigger an active recall pop-quiz with smooth slide-over animations.
+
+#### 4. Living Evidence Graph Frontend Integration
+- All capability nodes bind directly to the 7 Evidence Vectors ($v_1 \dots v_7$), pyKT mastery probability, Stwo M31 Circle STARK proof hash, and AMD SEV-SNP $PCR_0$ hardware measurement.
+- Candidates in Employer Search surface verified subgraphs with blinded struggle/recovery transcripts, eliminating keyword resume hallucination.
+- 1-click W3C Verifiable Credential / Open Badges 3.0 JSON-LD export is embedded in both the Skill Graph and Candidate Dossier modals.
+
+### 4.2 Adaptive Dual-Tier Philosophy & Low-Bandwidth Infrastructure
+To simultaneously support low-connectivity rural environments (256 kbps) and provide an immersive visual experience on high-speed desktop connections, the client is architected as a **Single Adaptive Progressive Web App (PWA)** using dynamic imports:
 
 1. **Tier 1: Mobile Lite (Data Saver)**: $\le 150\text{ KB}$ (gzip) initial load. Utilizes a semantic text-based accordion DAG, clean streaming chat, KaTeX micro-subset, and pure CSS transforms. Heavy libraries (WebGL, Framer) are strictly excluded.
 2. **Tier 2: Desktop Studio (Rich FX)**: Lazily loads an additional $\sim 1.2\text{ MB}$ chunk. Activates a Split-Pane Learning Studio, interactive Three.js / Canvas 2D Poincaré hyperbolic skill graph, Framer Motion transitions, and a live Feynman visual scratchpad.
 
-### 4.2 Multi-Signal Detection & Dynamic Loading
+### 4.3 Multi-Signal Detection & Dynamic Loading
 The PWA conditionally fetches the `desktop-studio.chunk.js` based on a multi-signal fallback protocol:
 - **Network API**: Evaluates `navigator.connection.effectiveType` (`4g` required for Studio).
 - **Data Saver**: Enforces Lite mode if `navigator.connection.saveData === true`.
 - **Hardware**: Asserts `window.innerWidth >= 1024` and `navigator.hardwareConcurrency >= 4`.
 - **User Override**: A persistent quality toggle in the top navigation bar (`⚡ Lite` $\leftrightarrow$ `✨ Studio`) allows the user to manually override detection heuristics, saving state in `localStorage`.
 
-### 4.3 Unified Local DAG Execution & Delta Sync
+### 4.4 Unified Local DAG Execution & Delta Sync
 Both tiers share a common Workbox Service Worker (`sw.js`) and IndexedDB local store (`idb`), ensuring 100% offline parity regardless of the active visual tier.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                             SINGLE ADAPTIVE PWA CLIENT (Vite Core)                               │
+│                             SINGLE ADAPTIVE PWA CLIENT (Vite / Next.js Core)                     │
 │                                                                                                  │
 │  ┌───────────────────────────┐    Cached Read    ┌────────────────────────────────────────────┐  │
 │  │   Workbox Service Worker  ├──────────────────►│ Unified IndexedDB Storage (idb)            │  │
@@ -315,12 +368,12 @@ Both tiers share a common Workbox Service Worker (`sw.js`) and IndexedDB local s
                                        API Gateway Endpoint
 ```
 
-### 4.4 Asymmetric Bandwidth Budgeting
+### 4.5 Asymmetric Bandwidth Budgeting
 - **Binary Serialization**: Replaces JSON with compact Protocol Buffers (Protobuf) or CBOR.
 - **Differential Telemetry Streaming**: Client streams delta changes rather than full transcripts ($\le 1.2 \text{ KB}$ per interaction turn).
 - **Adaptive Asset Loading**: Static PWA UI assets are cached via Service Worker. Mobile Lite shell is strictly bounded to $\le 150 \text{ KB}$, satisfying the 256 kbps bandwidth constraint.
 
-### 4.5 Local Decay Tracking & Timed-Feynman State Machine
+### 4.6 Local Decay Tracking & Timed-Feynman State Machine
 The client Service Worker evaluates local concept decay $M(t)$ against cached timestamps $t_{\text{last\_interaction}}$. 
 - When $M(t) < 0.50 \cdot M_0$, the local UI raises an ambient micro-quiz banner.
 - When the learner clicks "Start Timed Feynman Reflection", a local high-resolution countdown timer ($30\text{s}\text{--}300\text{s}$, default $120\text{s}$) initializes in Web Worker isolation.

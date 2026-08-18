@@ -2,10 +2,10 @@
 
 # Project Title: Self-Sovereign Socratic Engine & Living Evidence Graph of Human Capability
 
-**Document Version**: 2.1.0  
+**Document Version**: 2.1.1  
 **Status**: Approved Production Context Baseline v2.1 (Living Evidence Graph & 7 Evidence Vectors)  
-**Current Active Phase**: Phase 1 Initiation & Implementation Setup (v2.1 Architectural Baseline)  
-**Last Updated**: 2026-08-16T08:00:00Z  
+**Current Active Phase**: Phase 1 Sprint 1 Execution (TASK-001 Foundation Complete, TASK-002–004 Underway)  
+**Last Updated**: 2026-08-18T05:30:00Z  
 
 ---
 
@@ -52,6 +52,39 @@ Vector search utilizes a distributed **Milvus** vector database cluster paired w
 │ Testing Strategy         │ Dual-Track 5-Tier Testing Framework (Tiers 1-4 Opaque, Tier 5) │
 └──────────────────────────┴───────────────────────────────────────────────────────────────┘
 ```
+
+### Monorepo Code Layout Specification (TASK-001 Baseline)
+
+```
+.
+├── src/                     # Core Python backend and PWA frontend modules
+│   ├── api/                 # FastAPI routes (reflection, capability queries, consent)
+│   ├── components/          # PWA UI components (Feynman, chat, timers)
+│   ├── core/                # System configuration, constants, and security adapters
+│   ├── db/                  # Milvus, pgvector, and Redis checkpointer clients
+│   ├── engines/             # Algorithmic engines (pyKT, PoTI evaluator, decay)
+│   ├── hyperbolic/          # Poincaré Log₀ tangent space projection adapter
+│   ├── schemas/             # Pydantic schemas, Protobuf, and JSON-LD envelopes
+│   ├── services/            # Frontend API clients and backend service adapters
+│   ├── store/               # Frontend client state & IndexedDB stores
+│   ├── telemetry/           # Redpanda event definitions & telemetry loggers
+│   ├── tracing/             # pyKT capability tracing & NTKT sycophantic drift heads
+│   ├── types/               # TypeScript & Python shared type interfaces
+│   ├── verification/        # Hard Verification Gates & CAS math oracles
+│   ├── consent/             # DPDP Act 2023 consent ledger & VPC gateway
+│   └── credentials/         # W3C VC v2.0 / OB3.0 & DigiLocker Setu models
+├── crates/                  # Rust workspace (stwo_host_verifier, CAS, UA-MCTS)
+│   ├── Cargo.toml           # Root workspace manifest
+│   └── stwo_host_verifier/  # Stwo M31 Host Verifier SDK for SEV-SNP Enclave
+├── contracts/ & cairo/      # Cairo 1.0 packages (Stwo M31 circle STARK circuits)
+│   ├── Scarb.toml           # Scarb Cairo package manifest
+│   └── src/                 # Demonstrated Competence AIR circuits & traits
+├── infra/terraform/         # Terraform configurations (GCP GPU pools & SEV-SNP VMs)
+├── docs/                    # Architectural specifications & research reports
+├── scripts/                 # Verification, benchmarking & testing harnesses
+└── tests/                   # Pytest test suites & multi-tier E2E testing
+```
+
 
 ---
 
@@ -216,13 +249,58 @@ The Architectural Claim Register tracks all technical claims, their empirical ev
 | `PRD.md` | Product Requirements Document (Vision, Personas, Features F1-F19, SLAs) | `APPROVED_BASELINE` | 2.1.0 |
 | `TRD.md` | Technical Requirements Document (Stack Matrix, Code Schemas) | `SPEC_UPDATED` | 2.1.0 |
 | `architecture.md` | System Architecture Specification (Decoupled TEE/GPU, Milvus, Gates, PWA, V2 Appx) | `APPROVED_BASELINE` | 2.1.0 |
-| `Roadmap.md` | Project Implementation Roadmap (8 Phases, Deliverables D1.1-D8.3) | `APPROVED_BASELINE` | 2.1.0 |
-| `State.md` | System Readiness Index (SRI 17 Modules, Readiness Matrix) | `ACTIVE_LOG` | 2.1.0 |
-| `context.md` | System Context & Active Decision Log (Boundaries, Decisions 1-18, R11 Governance) | `APPROVED_BASELINE` | 2.1.0 |
+| `Roadmap.md` | Project Implementation Roadmap (8 Phases, Deliverables D1.1-D8.3) | `APPROVED_BASELINE` | 2.1.1 |
+| `State.md` | System Readiness Index (SRI 17 Modules, Readiness Matrix) | `ACTIVE_LOG` | 2.1.1 |
+| `context.md` | System Context & Active Decision Log (Boundaries, Decisions 1-18, R11 Governance) | `APPROVED_BASELINE` | 2.1.1 |
 | `validation_report.md` | Independent Architectural Validation & Verification Report | `APPROVED_BASELINE` | 2.1.0 |
 | `docs/math_verification.md` | Symbolic / Tool-Verified Math Checking Specification (CAS Oracles) | `APPROVED_BASELINE` | 2.0.0 |
 | `docs/consent_architecture.md` | DPDP-Compliant Consent Architecture (Age-Gate, VPC, 22-Lang Notice) | `APPROVED_BASELINE` | 2.0.0 |
 | `docs/efficacy_study_protocol.md` | Efficacy Study Protocol (Small-N N=40 RCT Methodological Framework) | `APPROVED_BASELINE` | 2.0.0 |
+| `Cargo.toml` | Root Rust workspace manifest for native computation crates | `IMPLEMENTED_AND_VERIFIED` | 2.1.0 |
+| `contracts/Scarb.toml` | Cairo 1.0 Scarb manifest for Stwo M31 ZK capability circuits | `IMPLEMENTED_AND_VERIFIED` | 2.1.0 |
+| `cairo/Scarb.toml` | Cairo 1.0 Scarb manifest for Stwo M31 ZK capability circuits | `IMPLEMENTED_AND_VERIFIED` | 2.1.0 |
+| `pyproject.toml` | Root Python package manifest & dependencies | `IMPLEMENTED_AND_VERIFIED` | 2.1.0 |
+| `frontend/` | Next.js 14 App Router Frontend, 4 Themes, Socratic Chat, Skill Graph, Employer Search, Pop-Quiz Drawer | `IMPLEMENTED_AND_VERIFIED` | 2.1.0 |
+| `infra/terraform/` | GCP GPU pools and SEV-SNP Confidential Space Terraform modules | `SCAFFOLDED` | 2.1.0 |
+| `scripts/verify_scaffold.py` | Automated monorepo scaffolding integrity test suite | `IMPLEMENTED_AND_VERIFIED` | 2.1.0 |
+
+### 4.1 Production Next.js 14 Frontend Component Directory Map
+
+```
+frontend/
+├── package.json              # Next.js 14.2, React 18.3, Tailwind 3.4, next-themes, framer-motion, lucide-react
+├── tsconfig.json             # Strict TypeScript compiler configuration
+├── tailwind.config.ts        # Custom theme extensions, CSS variable color maps, font definitions
+├── postcss.config.mjs        # PostCSS with Tailwind & Autoprefixer
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx        # HTML wrapper, ThemeProvider, PopQuizProvider, Navbar, Footer
+│   │   ├── page.tsx          # Interactive landing page & Dialectic chat sandbox
+│   │   ├── globals.css       # 4 curated CSS variable theme palettes (light, dark, solarized, tokyo-night)
+│   │   ├── learner/page.tsx  # Dedicated Learner Socratic Dialectic page
+│   │   ├── graph/page.tsx    # Interactive Capability Evidence Skill Graph (DAG)
+│   │   └── employer/page.tsx # Employer Semantic Search & Talent Discovery page
+│   ├── components/
+│   │   ├── ThemeProvider.tsx # next-themes wrapper with mounted state guard
+│   │   ├── ThemeSwitcher.tsx # Dropdown theme selector with live color swatches
+│   │   ├── Navbar.tsx        # Responsive navigation bar with quick pop-quiz trigger
+│   │   ├── Footer.tsx        # Cryptographic attestation badges and standard links
+│   │   ├── SocraticChat.tsx  # Socratic dialectic chat with simulated streaming & CAS badges
+│   │   ├── ThinkingSkeleton.tsx # Shimmer/pulse cognitive stage reasoning loader
+│   │   ├── WaveformVisualizer.tsx # 16-bar dynamic trigonometric audio frequency visualizer
+│   │   ├── FeynmanModeModal.tsx # Timed reverse-teaching challenge modal with PoTI evaluation
+│   │   ├── SkillGraph.tsx    # Interactive SVG DAG with 10+ nodes and pulsing gradient edges
+│   │   ├── NodeDetailModal.tsx # Deep capability modal with 7 Evidence Vectors and W3C VC export
+│   │   ├── EmployerSearch.tsx # NLP talent query bar, multi-vector threshold sliders, candidate grid
+│   │   ├── CandidateCard.tsx # Candidate card with match score and 7-vector sparkline
+│   │   ├── CandidateDossierModal.tsx # Capability dossier with blinded struggle transcripts & TEE seals
+│   │   └── DecayPopQuizDrawer.tsx # Slide-over drawer with 20s timer and Ebbinghaus rebound chart
+│   ├── context/
+│   │   └── PopQuizContext.tsx # Global pop-quiz state manager and drawer trigger
+│   ├── types/                # Strict TypeScript schemas (index.ts, graph.ts, socratic.ts, etc.)
+│   ├── lib/                  # Utilities, Ebbinghaus formula engine, PoTI evaluator
+│   └── data/                 # Rich mock datasets (12 nodes, 3 candidates, transcripts, quizzes)
+```
 
 ---
 
