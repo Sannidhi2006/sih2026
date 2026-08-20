@@ -265,7 +265,7 @@ export const EmployerSearch: React.FC<EmployerSearchProps> = ({
                     onChange={(e) => setRequireCAS(e.target.checked)}
                     className="w-4 h-4 rounded text-accent focus:ring-accent border-border"
                   />
-                  <span>Require >= 30 CAS / Lean 4 Formal Verification Trails</span>
+                  <span>Require &gt;= 30 CAS / Lean 4 Formal Verification Trails</span>
                 </label>
               </div>
             </motion.div>

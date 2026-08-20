@@ -1,0 +1,158 @@
+name: CI / Quality Automation
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # 1. Python Quality, Invariant Gates & Pytest Matrix
+  # ============================================================================
+  test-python:
+    name: Python Quality & Tests (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-cov ruff pymilvus
+
+      - name: Run Ruff Lint Check
+        run: |
+          ruff check .
+
+      - name: Verify Monorepo Scaffold & Toolchain Integrity (TASK-001)
+        run: |
+          python scripts/verify_scaffold.py
+
+      - name: Verify Terminology & Architectural Invariants
+        run: |
+          python scripts/verify_terminology_invariants.py
+
+      - name: Run Pytest Test Suite
+        run: |
+          pytest tests/ scripts/ -v --durations=10
+
+      - name: Run Milvus & Hyperbolic Projection Benchmark Gate (SLA <= 15ms)
+        run: |
+          python scripts/benchmark_milvus_tangent.py
+
+  # ============================================================================
+  # 2. Rust Workspace & Stwo Host Verifier Tests
+  # ============================================================================
+  test-rust:
+    name: Rust Workspace & Stwo Verifier
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.78.0"
+          components: rustfmt, clippy
+
+      - name: Cache Cargo Dependencies & Build Target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Check Rust Formatting
+        run: |
+          cargo fmt --all -- --check
+
+      - name: Run Cargo Clippy Lints
+        run: |
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run Rust Workspace Tests
+        run: |
+          cargo test --workspace --verbose
+
+  # ============================================================================
+  # 3. Cairo 1.0 & Scarb Circle STARK Contract Compilation
+  # ============================================================================
+  test-cairo:
+    name: Cairo 1.0 / Scarb Contract Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Scarb Toolchain
+        uses: software-mansion/setup-scarb@v1
+        with:
+          scarb-version: "2.8.2"
+
+      - name: Build and Verify Demonstrated Competence Contracts
+        run: |
+          cd contracts && scarb build
+          cd ../cairo && scarb build
+
+      - name: Run Cairo Contract Tests
+        run: |
+          cd contracts && scarb test
+
+  # ============================================================================
+  # 4. Next.js Frontend Quality & Production Build Gate
+  # ============================================================================
+  test-frontend:
+    name: Next.js Frontend Lint & Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        run: |
+          npm ci
+
+      - name: Run ESLint
+        run: |
+          npm run lint
+
+      - name: Run Next.js Production Build
+        run: |
+          npm run build
