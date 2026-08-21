@@ -115,3 +115,59 @@ class TestFastAPIRouteHandlers:
         # 2. Verify
         verify_data = verify_w3c_credential({"verifiable_credential": vc})
         assert verify_data["is_valid"] is True
+
+    def test_curriculum_hyperbolic_storage_and_search_endpoints(self):
+        from src.api.main import (
+            HyperbolicSearchRequest,
+            StoreConceptNodeRequest,
+            list_curriculum_nodes,
+            search_curriculum_hyperbolic,
+            store_curriculum_node,
+        )
+        from src.db.milvus_tangent_store import VECTOR_DIMENSION
+
+        # 1. Store node with Poincaré vector (Log0 continuous-to-tangent projection)
+        vec1 = [0.001] * VECTOR_DIMENSION
+        vec1[0] = 0.5  # ||u|| < 1
+        req_store = StoreConceptNodeRequest(
+            concept_id="concept_calculus_limits_01",
+            curriculum_id="curr_math_adv",
+            bloom_level=3,
+            poincare_vector=vec1,
+        )
+        store_res = store_curriculum_node(req_store)
+        assert store_res["status"] == "INDEXED"
+        assert store_res["concept_id"] == "concept_calculus_limits_01"
+
+        # 2. Store second node
+        vec2 = [0.001] * VECTOR_DIMENSION
+        vec2[0] = 0.55
+        req_store_2 = StoreConceptNodeRequest(
+            concept_id="concept_calculus_derivatives_02",
+            curriculum_id="curr_math_adv",
+            bloom_level=4,
+            poincare_vector=vec2,
+        )
+        store_res_2 = store_curriculum_node(req_store_2)
+        assert store_res_2["status"] == "INDEXED"
+
+        # 3. List nodes
+        list_res = list_curriculum_nodes(curriculum_id="curr_math_adv")
+        assert list_res["count"] >= 2
+
+        # 4. Hyperbolic search with exact distance reconstruction
+        query_vec = [0.001] * VECTOR_DIMENSION
+        query_vec[0] = 0.48
+        search_req = HyperbolicSearchRequest(
+            query_vector=query_vec,
+            top_k=2,
+            curriculum_id="curr_math_adv",
+            is_poincare_vector=True,
+        )
+        search_res = search_curriculum_hyperbolic(search_req)
+        assert search_res["result_count"] >= 1
+        top_hit = search_res["results"][0]
+        assert top_hit["concept_id"] in ["concept_calculus_limits_01", "concept_calculus_derivatives_02"]
+        assert "cosine_score" in top_hit
+        assert "exact_hyperbolic_distance" in top_hit
+        assert top_hit["exact_hyperbolic_distance"] is not None

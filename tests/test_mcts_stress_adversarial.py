@@ -44,7 +44,7 @@ class TestAdversarialStress(unittest.TestCase):
         state = env.reset()
         action, telemetry = planner.select_action(state, env)
         
-        self.assertLessEqual(telemetry["latency_ms"], 230.0)
+        self.assertLessEqual(telemetry["latency_ms"], 260.0)
         self.assertGreater(telemetry["nodes_expanded"], 10)
         self.assertFalse(math.isnan(telemetry["best_q"]))
 

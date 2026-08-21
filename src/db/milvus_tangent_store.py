@@ -195,12 +195,15 @@ class MilvusTangentVectorStore:
         collection_name: str = CONCEPT_COLLECTION_NAME,
         alias: str = "default",
         adapter: Optional[PoincareTangentAdapter] = None,
+        use_in_memory_fallback: bool = False,
     ):
         self.collection_name = collection_name
         self.alias = alias
         self.adapter = adapter or PoincareTangentAdapter()
+        self.use_in_memory_fallback = use_in_memory_fallback
         self._collection: Optional[Collection] = None
-        self._is_connected: bool = False
+        self._is_connected: bool = use_in_memory_fallback
+        self._memory_records: Dict[str, ConceptNodeVectorRecord] = {}
 
     @staticmethod
     def build_schema() -> CollectionSchema:
@@ -284,10 +287,14 @@ class MilvusTangentVectorStore:
     def is_connected(self) -> bool:
         return self._is_connected
 
-    def init_collection(self, recreate: bool = False) -> Collection:
+    def init_collection(self, recreate: bool = False) -> Optional[Collection]:
         """
         Initializes or loads the concept_embeddings Collection and creates the HNSW index.
         """
+        if self.use_in_memory_fallback:
+            self._is_connected = True
+            return None
+
         if not self._is_connected:
             raise ConnectionError("Milvus cluster connection not established. Call connect() first.")
 
@@ -320,6 +327,14 @@ class MilvusTangentVectorStore:
         if not records:
             return {"insert_count": 0, "primary_keys": []}
 
+        if self.use_in_memory_fallback:
+            for r in records:
+                self._memory_records[r.concept_id] = r
+            return {
+                "insert_count": len(records),
+                "primary_keys": [r.concept_id for r in records],
+            }
+
         if self._collection is None:
             raise RuntimeError("Collection not initialized. Call init_collection() first.")
 
@@ -349,6 +364,39 @@ class MilvusTangentVectorStore:
         """
         Executes HNSW similarity search over tangent vectors with optional metadata filtering.
         """
+        if self.use_in_memory_fallback:
+            matched_records: List[VectorSearchResult] = []
+            q_vec = np.asarray(query.query_vector, dtype=np.float64)
+            q_norm = float(np.linalg.norm(q_vec))
+            for r in self._memory_records.values():
+                if query.curriculum_id and r.curriculum_id != query.curriculum_id:
+                    continue
+                if query.min_bloom_level is not None and r.bloom_level < query.min_bloom_level:
+                    continue
+                if query.max_bloom_level is not None and r.bloom_level > query.max_bloom_level:
+                    continue
+                
+                t_vec = np.asarray(r.tangent_vector, dtype=np.float64)
+                t_norm = float(np.linalg.norm(t_vec))
+                if q_norm > 0 and t_norm > 0:
+                    cosine_sim = float(np.dot(q_vec, t_vec) / (q_norm * t_norm))
+                else:
+                    cosine_sim = 1.0 if (q_norm == 0 and t_norm == 0) else 0.0
+
+                hyp_dist = self.compute_hyperbolic_distance(q_vec, t_vec)
+                matched_records.append(
+                    VectorSearchResult(
+                        concept_id=r.concept_id,
+                        score=cosine_sim,
+                        scalar_norm=r.scalar_norm,
+                        curriculum_id=r.curriculum_id,
+                        bloom_level=r.bloom_level,
+                        exact_hyperbolic_distance=hyp_dist,
+                    )
+                )
+            matched_records.sort(key=lambda x: x.score, reverse=True)
+            return matched_records[:query.top_k]
+
         if self._collection is None:
             raise RuntimeError("Collection not initialized. Call init_collection() first.")
 

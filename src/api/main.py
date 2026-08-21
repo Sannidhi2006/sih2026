@@ -15,6 +15,7 @@ Exposes REST APIs for:
 from datetime import datetime, timezone
 import json
 from typing import Any, Dict, List, Optional
+import numpy as np
 
 from fastapi import FastAPI, HTTPException, Header, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,6 +26,12 @@ from src.credentials.w3c_credential_engine import (
     CapabilityProfile,
     EvidenceVectorPayload,
     W3CCapabilityCredentialEngine,
+)
+from src.db.milvus_tangent_store import (
+    ConceptNodeVectorRecord,
+    MilvusTangentVectorStore,
+    VECTOR_DIMENSION,
+    VectorSearchQuery,
 )
 from src.db.redis_langgraph_checkpointer import (
     RedisCheckpointerConfig,
@@ -44,6 +51,10 @@ from src.engines.socratic_graph_engine import (
     SocraticDialogueGraph,
 )
 from src.engines.turing_novice_engine import FeynmanReflectionEvaluator
+from src.hyperbolic.poincare_tangent_adapter import (
+    PoincareTangentAdapter,
+    log0_project,
+)
 
 
 # ==============================================================================
@@ -67,11 +78,13 @@ app.add_middleware(
 # Global Engine Singletons
 checkpointer = SocraticRedisCheckpointer(use_in_memory_fallback=True)
 dialogue_graph = SocraticDialogueGraph(checkpointer=checkpointer)
+curriculum_store = MilvusTangentVectorStore(use_in_memory_fallback=True)
 feynman_evaluator = FeynmanReflectionEvaluator()
 capability_estimator = PyktCapabilityEstimator()
 decay_engine = EbbinghausDecayEngine()
 credential_engine = W3CCapabilityCredentialEngine()
 setu_adapter = DigiLockerSetuAdapter()
+poincare_adapter = PoincareTangentAdapter()
 
 
 # ==============================================================================
@@ -123,6 +136,24 @@ class IssueCredentialRequest(BaseModel):
     vector_scores: Dict[str, float]
     assessment_condition_hash: str
     tee_attestation_hash: str
+
+
+class StoreConceptNodeRequest(BaseModel):
+    concept_id: str
+    curriculum_id: str
+    bloom_level: int = Field(..., ge=1, le=6)
+    poincare_vector: Optional[List[float]] = None
+    tangent_vector: Optional[List[float]] = None
+    scalar_norm: Optional[float] = None
+
+
+class HyperbolicSearchRequest(BaseModel):
+    query_vector: List[float]
+    top_k: int = 5
+    curriculum_id: Optional[str] = None
+    min_bloom_level: Optional[int] = None
+    max_bloom_level: Optional[int] = None
+    is_poincare_vector: bool = True
 
 
 # ==============================================================================
@@ -314,4 +345,108 @@ async def handle_setu_webhook(
         "status": "PROCESSED",
         "txn_id": event.txn_id if event else "",
         "apaar_id": event.apaar_id if event else "",
+    }
+
+
+@app.post("/api/v1/curriculum/nodes")
+def store_curriculum_node(req: StoreConceptNodeRequest) -> Dict[str, Any]:
+    """
+    Stores and indexes a curriculum concept node.
+    Performs Log_0 continuous-to-tangent Poincaré projection if poincare_vector is provided.
+    """
+    if req.poincare_vector:
+        record = ConceptNodeVectorRecord.from_poincare_vector(
+            concept_id=req.concept_id,
+            poincare_vector=req.poincare_vector,
+            curriculum_id=req.curriculum_id,
+            bloom_level=req.bloom_level,
+            adapter=poincare_adapter,
+        )
+    elif req.tangent_vector and req.scalar_norm is not None:
+        record = ConceptNodeVectorRecord(
+            concept_id=req.concept_id,
+            tangent_vector=req.tangent_vector,
+            scalar_norm=req.scalar_norm,
+            curriculum_id=req.curriculum_id,
+            bloom_level=req.bloom_level,
+        )
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail="Must provide either poincare_vector or both tangent_vector and scalar_norm",
+        )
+
+    res = curriculum_store.insert_records([record])
+    return {
+        "concept_id": req.concept_id,
+        "curriculum_id": req.curriculum_id,
+        "bloom_level": req.bloom_level,
+        "scalar_norm": record.scalar_norm,
+        "insert_count": res.get("insert_count", 1),
+        "status": "INDEXED",
+    }
+
+
+@app.post("/api/v1/curriculum/hyperbolic-search")
+def search_curriculum_hyperbolic(req: HyperbolicSearchRequest) -> Dict[str, Any]:
+    """
+    Executes hyperbolic similarity search over curriculum nodes in tangent space.
+    Computes exact Poincaré hyperbolic distance d_B(u, w).
+    """
+    query_arr = np.asarray(req.query_vector, dtype=np.float64)
+    if req.is_poincare_vector:
+        norm_u = float(np.linalg.norm(query_arr))
+        if norm_u >= 1.0:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Query vector norm ||u|| = {norm_u:.6f} >= 1.0 is outside the open Poincaré ball",
+            )
+        tangent_vec = poincare_adapter.log0(query_arr).tolist()
+    else:
+        tangent_vec = query_arr.tolist()
+
+    query = VectorSearchQuery(
+        query_vector=tangent_vec,
+        top_k=req.top_k,
+        curriculum_id=req.curriculum_id,
+        min_bloom_level=req.min_bloom_level,
+        max_bloom_level=req.max_bloom_level,
+    )
+
+    results = curriculum_store.search_tangent_vectors(query)
+    return {
+        "top_k": req.top_k,
+        "result_count": len(results),
+        "results": [
+            {
+                "concept_id": r.concept_id,
+                "cosine_score": r.score,
+                "scalar_norm": r.scalar_norm,
+                "curriculum_id": r.curriculum_id,
+                "bloom_level": r.bloom_level,
+                "exact_hyperbolic_distance": r.exact_hyperbolic_distance,
+            }
+            for r in results
+        ],
+    }
+
+
+@app.get("/api/v1/curriculum/nodes")
+def list_curriculum_nodes(curriculum_id: Optional[str] = None) -> Dict[str, Any]:
+    """Lists indexed curriculum concept nodes."""
+    nodes = []
+    for r in curriculum_store._memory_records.values():
+        if curriculum_id and r.curriculum_id != curriculum_id:
+            continue
+        nodes.append(
+            {
+                "concept_id": r.concept_id,
+                "curriculum_id": r.curriculum_id,
+                "bloom_level": r.bloom_level,
+                "scalar_norm": r.scalar_norm,
+            }
+        )
+    return {
+        "count": len(nodes),
+        "nodes": nodes,
     }

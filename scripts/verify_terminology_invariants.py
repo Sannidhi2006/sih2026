@@ -9,7 +9,7 @@ if sys.platform == "win32":
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-EXCLUDE_DIRS = {'.git', '.agents', '__pycache__', 'node_modules', '.venv', 'venv'}
+EXCLUDE_DIRS = {'.git', '.agents', '__pycache__', 'node_modules', '.venv', 'venv', 'target', '.next'}
 EXCLUDE_FILES = {'verify_terminology_invariants.py', 'benchmark_results.json'}
 
 def get_all_target_files():
