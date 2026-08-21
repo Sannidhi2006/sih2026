@@ -1,0 +1,65 @@
+name: Hyperbolic & LangGraph CI
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/hyperbolic/**'
+      - 'src/engines/langgraph_state_engine.py'
+      - 'src/engines/socratic_graph_engine.py'
+      - 'src/db/milvus_tangent_store.py'
+      - 'src/db/redis_langgraph_checkpointer.py'
+      - 'tests/test_poincare_tangent_adapter.py'
+      - 'tests/test_milvus_vector_store.py'
+      - 'tests/test_langgraph_state_engine.py'
+      - 'tests/test_redis_langgraph_checkpointer.py'
+      - 'tests/test_socratic_graph_engine.py'
+      - '.github/workflows/hyperbolic_langgraph_ci.yml'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'src/hyperbolic/**'
+      - 'src/engines/langgraph_state_engine.py'
+      - 'src/engines/socratic_graph_engine.py'
+      - 'src/db/milvus_tangent_store.py'
+      - 'src/db/redis_langgraph_checkpointer.py'
+      - 'tests/test_poincare_tangent_adapter.py'
+      - 'tests/test_milvus_vector_store.py'
+      - 'tests/test_langgraph_state_engine.py'
+      - 'tests/test_redis_langgraph_checkpointer.py'
+      - 'tests/test_socratic_graph_engine.py'
+      - '.github/workflows/hyperbolic_langgraph_ci.yml'
+
+jobs:
+  test-hyperbolic-langgraph:
+    name: Pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pymilvus
+
+      - name: Run Hyperbolic Mapping & LangGraph State Pytest Suite
+        run: |
+          pytest tests/test_poincare_tangent_adapter.py \
+                 tests/test_milvus_vector_store.py \
+                 tests/test_langgraph_state_engine.py \
+                 tests/test_redis_langgraph_checkpointer.py \
+                 tests/test_socratic_graph_engine.py \
+                 -v --tb=short
